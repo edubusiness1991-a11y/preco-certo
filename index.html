@@ -5,90 +5,180 @@
 <meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-pt.png">
 <link rel="alternate" hreflang="pt-BR" href="https://edubusiness1991-a11y.github.io/preco-certo/"><link rel="alternate" hreflang="es" href="https://edubusiness1991-a11y.github.io/preco-certo/es/"><link rel="alternate" hreflang="en" href="https://edubusiness1991-a11y.github.io/preco-certo/en/"><link rel="alternate" hreflang="x-default" href="https://edubusiness1991-a11y.github.io/preco-certo/en/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%23D9465F'/></svg>">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script>var DL=Date.parse("2026-12-31T23:59:59-03:00");if(Date.now()>=DL)document.documentElement.className+=' exp';</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap');
-:root{--choc:#3B2418;--choc2:#2A190F;--cream:#FFF9F2;--rasp:#D9465F;--rasp2:#B8334B;--pink:#FF8A9C;--mint:#2E8B6E;--line:#EBDCCB;--soft:#F7E9DA;--muted:#7A6A5E;--ink2:#5A4434}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--choc:#3B2418;--choc2:#2A190F;--cream:#FFF6EC;--rasp:#D9465F;--rasp2:#B8334B;--pink:#FF8A9C;--pink2:#FFD9DF;--mint:#2E8B6E;--mint2:#A8DCC6;--mint3:#DDF2E8;--mintbg:#EEF7F1;--gold:#F2C14E;--line:#EBDCCB;--soft:#F7E9DA;--muted:#7A6A5E;--ink2:#5A4434;
+--sh1:0 1px 2px rgba(59,36,24,.06),0 8px 24px -12px rgba(59,36,24,.22);--sh2:0 2px 4px rgba(59,36,24,.05),0 24px 48px -24px rgba(59,36,24,.4)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--choc);background:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,video{max-width:100%}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--choc);background:var(--cream);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{max-width:100%}a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 .f{font-family:Fraunces,serif;font-weight:800}
-#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--rasp);z-index:20}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-family:Fraunces,serif;font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}
-.logo i{width:26px;height:26px;border-radius:50%;background:var(--rasp);display:inline-block}
-.langs a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;margin-left:12px}.langs a.on{color:var(--rasp)}
-.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--rasp)}
-h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(38px,5.4vw,60px);line-height:1.02;margin:12px 0 18px;letter-spacing:-.01em}
-h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.8vw,42px);line-height:1.08;margin:8px 0 22px}
-.lead{font-size:19px;color:var(--ink2);max-width:520px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--rasp);color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:18px 28px;border-radius:14px;box-shadow:0 8px 0 var(--rasp2);transition:transform .12s,box-shadow .12s;border:0;cursor:pointer;text-align:center}
-.btn:hover{transform:translateY(2px);box-shadow:0 6px 0 var(--rasp2)}.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--rasp2)}
-.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 14px;flex-wrap:wrap}.price b{font-family:Fraunces,serif;font-size:44px;white-space:nowrap}.price span{color:var(--muted);font-size:14px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:28px 0 56px}
-.hero>div:first-child>*{animation:up .7s both}.hero>div:first-child>*:nth-child(2){animation-delay:.08s}.hero>div:first-child>*:nth-child(3){animation-delay:.16s}.hero>div:first-child>*:nth-child(n+4){animation-delay:.24s}
-.calc{animation:up .8s .3s both}
+html:not(.exp) .ao{display:none!important}html.exp .lo{display:none!important}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--rasp);z-index:30}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:0 0 auto}
+/* faixa de prazo */
+.topbar{background:var(--choc);color:#FFF6EC;font-size:14.5px;font-weight:600;text-align:center;padding:9px 14px;line-height:1.35}
+.topbar b{color:#FFD4DB}.topbar .cd{font-variant-numeric:tabular-nums;font-weight:800;color:#fff;white-space:nowrap}
+.topbar .ico{font-size:18px;margin:-3px 6px 0 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo .ico{font-size:34px}
+.langs a{color:var(--muted);text-decoration:none;font-weight:800;font-size:13px;margin-left:6px;padding:6px 9px;border-radius:9px}.langs a.on{color:var(--rasp);background:#fff;box-shadow:var(--sh1)}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--rasp);display:inline-flex;align-items:center;gap:8px}.kicker .ico{font-size:22px}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(40px,4.9vw,58px);line-height:1;margin:12px 0 16px;letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--rasp)}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.06;margin:10px 0 16px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--ink2);max-width:540px;margin:0 0 18px}
+.sub{font-size:19px;color:var(--ink2);max-width:640px;margin:0 0 30px}
+.center{text-align:center}.center .sub,.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#E25670,var(--rasp));color:#fff;font-weight:800;font-size:19px;text-decoration:none;padding:19px 30px;border-radius:16px;box-shadow:0 7px 0 var(--rasp2),0 18px 30px -14px rgba(217,70,95,.7);transition:transform .12s,box-shadow .12s;border:0;cursor:pointer;text-align:center;line-height:1.2}
+.btn:hover{transform:translateY(2px);box-shadow:0 5px 0 var(--rasp2),0 14px 24px -14px rgba(217,70,95,.7)}.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--rasp2)}
+.btn.big{width:100%;font-size:21px;padding:22px 26px}
+.micro{font-size:14.5px;color:var(--muted);margin:16px 0 0;max-width:540px;display:flex;gap:8px;align-items:flex-start}.micro .ico{font-size:20px;margin-top:1px}
+.center .micro{margin-left:auto;margin-right:auto;justify-content:center}
+/* herói */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:8px 0 64px}
+.hero>*{min-width:0}
+.hero .tx>*{animation:up .7s both}.hero .tx>*:nth-child(2){animation-delay:.08s}.hero .tx>*:nth-child(3){animation-delay:.16s}.hero .tx>*:nth-child(n+4){animation-delay:.24s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.calc{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -24px rgba(59,36,24,.35)}
-.calc h3{font-family:Fraunces,serif;font-size:23px;margin:0 0 4px;line-height:1.2}.calc p.s{margin:0 0 16px;color:var(--muted);font-size:14px}
-.calc label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}
-.calc input{width:100%;font:inherit;font-size:18px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#FFF8E5;color:var(--choc)}
-.calc input:focus{outline:2px solid var(--rasp);border-color:transparent}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.res{margin-top:18px;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px 6px 8px;font-size:14.5px;font-weight:700}
+.chips .ico{font-size:24px}.chips li.pl{background:var(--choc);color:#fff;border-color:var(--choc)}
+.pbox{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 20px;margin:0 0 20px;box-shadow:var(--sh1);max-width:470px}
+.pline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pline .was{font-weight:700;color:var(--muted);font-size:16px}.pline s{text-decoration-thickness:2px;text-decoration-color:var(--rasp)}
+.pline b{font-family:Fraunces,serif;font-size:46px;line-height:1;white-space:nowrap}
+.off{background:var(--mint);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:4px 10px}
+.psub{font-size:14px;color:var(--muted);margin-top:4px}
+.cdl{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;line-height:1.4;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700;color:var(--ink2);flex-wrap:wrap}
+.cdl .ico{font-size:26px}.cdl .cd{font-variant-numeric:tabular-nums;color:var(--rasp);font-weight:800;white-space:nowrap}
+.cwrap{position:relative;animation:up .8s .3s both}
+.hp{position:absolute;border-radius:18px;object-fit:cover;box-shadow:var(--sh2);border:6px solid #fff;z-index:0;display:none}
+.hp1{width:230px;height:290px;top:10px;right:-96px;transform:rotate(6deg)}.hp2{width:200px;height:220px;bottom:-24px;right:-84px;transform:rotate(-6deg)}
+.calc{position:relative;z-index:1;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--sh2)}
+.calc .ch{display:flex;gap:14px;align-items:center;margin-bottom:6px}.calc .ch .ico{font-size:48px}
+.calc h3{font-family:Fraunces,serif;font-size:24px;margin:0;line-height:1.15}.calc p.s{margin:0 0 14px;color:var(--muted);font-size:15px}
+.calc label{display:block;font-size:14.5px;font-weight:700;margin:12px 0 5px;line-height:1.3}
+.calc input{width:100%;font:inherit;font-size:19px;font-weight:700;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FFF8E5;color:var(--choc)}
+.calc input:focus{outline:3px solid rgba(217,70,95,.35);border-color:var(--rasp)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.grid2>div{display:flex;flex-direction:column;justify-content:flex-end}
+.res{margin-top:20px;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
 .res div{padding:14px 16px}.res .a{background:var(--choc);color:#fff}.res .b{background:var(--rasp);color:#fff;transition:background .3s}.res .b.ok{background:var(--mint)}
-.res small{display:block;font-size:12px;opacity:.85;font-weight:600}.res strong{font-family:Fraunces,serif;font-size:28px;line-height:1.15;white-space:nowrap}
-.micro{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:460px}.final .micro,.value .micro{margin:14px auto 0}
-.xtra{font-size:14px;margin:12px 0 0;color:var(--ink2);min-height:1em}.xtra b{color:var(--rasp)}
-.intro{margin:0 0 6px;font-size:15px;opacity:.85}.intro .hint{display:block}
-.ln small{display:block;font-size:12.5px;font-weight:500;opacity:.65}
-.bt{font-size:clamp(17px,2.4vw,22px)!important;color:#FFF6EC!important}.cl{font-family:Manrope,sans-serif!important;font-size:clamp(14px,1.8vw,16px)!important;color:#FFF6EC!important;opacity:0}
-.vd.cl.on{opacity:.75}
-.after{font-weight:700;margin:18px 0 0;max-width:720px;color:var(--ink2)}
-.vs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 14px}.vs div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 22px;min-width:150px}.vs div.k{background:var(--choc);color:#fff;border-color:var(--choc)}.vs small{display:block;font-size:12px;font-weight:700;opacity:.7}.vs b{font-family:Fraunces,serif;font-size:34px;white-space:nowrap}.vs span{font-family:Fraunces,serif;font-size:22px;color:var(--rasp)}
-.value .btn{margin-top:18px}
-.calc .n{font-size:12px;color:var(--muted);margin:12px 0 0}
-/* vídeo */
-.vsl{padding:0 0 56px}.vsl .box{max-width:860px;margin:0 auto;text-align:center}
-.vsl .box.vb{max-width:420px}.vsl video.v{aspect-ratio:9/16}
-.vsl h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 14px}
-.vsl video{width:100%;aspect-ratio:16/9;border-radius:22px;background:var(--choc);display:block;box-shadow:0 24px 50px -28px rgba(59,36,24,.6)}
-/* cena do custo: fixa enquanto rola */
-.story{height:340vh;position:relative;background:var(--choc);color:#FFF6EC}
-.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
-.stage .wrap{width:100%;max-width:620px}
-.story .kicker{color:var(--pink)}
-.story h2{color:#FFF6EC;font-size:clamp(28px,4.4vw,44px);margin-bottom:18px}
-.hint{font-size:13px;opacity:.6;font-weight:700;transition:opacity .3s}
-.ln{display:flex;justify-content:space-between;gap:12px;font-size:clamp(16px,2.2vw,20px);font-weight:700;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);opacity:0;transform:translateX(-26px);transition:opacity .45s,transform .45s}
+.res small{display:block;font-size:13px;opacity:.88;font-weight:600}.res strong{font-family:Fraunces,serif;font-size:30px;line-height:1.15;white-space:nowrap}
+.xtra{font-size:15px;margin:14px 0 0;color:var(--ink2);min-height:1em}.xtra b{color:var(--rasp)}
+.calc .n{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+/* faixa de fotos */
+.strip{overflow:hidden;padding:4px 0 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .tr{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.strip img{width:250px;height:180px;object-fit:cover;border-radius:18px;display:block;box-shadow:var(--sh1);background:var(--soft)}
+.strip img:nth-child(odd){transform:rotate(-1.5deg)}.strip img:nth-child(even){transform:rotate(1.5deg) translateY(6px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* vídeo estilo YouTube */
+.vsl{padding:64px 0 76px}.vsl .vh{text-align:center;max-width:720px;margin:0 auto 26px}.vsl .vh h2{margin-bottom:8px}.vsl .vh p{margin:0;color:var(--ink2)}
+.yt{max-width:900px;margin:0 auto;position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 30px 60px -30px rgba(59,36,24,.75),0 0 0 1px rgba(59,36,24,.08)}
+.yt video,.ytb,.ytb img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yt video{object-fit:contain;background:#000}.yt [hidden]{display:none!important}
+.ytb{border:0;padding:0;margin:0;cursor:pointer;background:#000;font:inherit;color:#fff}
+.ytb img{object-fit:cover;transition:filter .3s,transform .6s}.ytb:hover img{filter:brightness(.92);transform:scale(1.015)}
+.ytb::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 26%,transparent 72%,rgba(0,0,0,.35))}
+.ytt{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ytt .ava{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto}.ytt .ava .ico{font-size:30px}
+.ytp{position:absolute;z-index:2;left:50%;top:50%;width:86px;height:60px;margin:-30px 0 0 -43px;border-radius:18px;background:var(--rasp);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.ytb:hover .ytp{transform:scale(1.08);background:#E8506B}
+.ytp::after{content:'';border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.ytd{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(0,0,0,.82);border-radius:6px;padding:2px 7px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.ytl{position:absolute;z-index:2;left:16px;bottom:13px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+/* ondas */
+.wv{line-height:0;margin-top:-1px}.wv svg{display:block;width:100%;height:56px}
+.sec{padding:72px 0 84px}.white{background:#fff}.cream{background:var(--cream)}.dark{background:var(--choc);color:#FFF6EC}.mintbg{background:var(--mintbg)}
+.dark h2,.dark h3{color:#FFF6EC}.dark .kicker{color:var(--pink)}.dark .sub{color:#EAD8CB}
+/* revelações */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* dores (o caos) */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:8px;padding:0;list-style:none}
+.pgrid li{display:flex;gap:16px;align-items:flex-start;background:var(--cream);border:1.5px solid var(--line);border-radius:20px;padding:20px;font-weight:600;font-size:17.5px;line-height:1.5;opacity:0;transform:translateY(30px) rotate(0);transition:opacity .55s,transform .55s cubic-bezier(.2,1.2,.4,1)}
+.pgrid li .ib{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;position:relative;box-shadow:var(--sh1)}.pgrid li .ib .ico{font-size:38px}
+.pgrid li .ib::after{content:'';position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--rasp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");border:2px solid #fff}
+.pains.in li{opacity:1}
+.pains.in li:nth-child(4n+1){transform:rotate(-1.2deg)}.pains.in li:nth-child(4n+2){transform:rotate(.9deg) translateY(4px)}.pains.in li:nth-child(4n+3){transform:rotate(.6deg)}.pains.in li:nth-child(4n){transform:rotate(-.8deg) translateY(3px)}
+.pains.in li:nth-child(1){transition-delay:0.05s}.pains.in li:nth-child(2){transition-delay:0.17s}.pains.in li:nth-child(3){transition-delay:0.29s}.pains.in li:nth-child(4){transition-delay:0.41s}.pains.in li:nth-child(5){transition-delay:0.53s}
+.after{font-weight:700;margin:28px 0 0;font-size:19px;max-width:760px;color:var(--ink2);display:flex;gap:14px;align-items:center}.after .ico{font-size:44px}
+/* cenas fixas */
+.pin{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.stage>.wrap{width:100%}
+.ph{font-size:13.5px;font-weight:700;opacity:.6;transition:opacity .3s}
+/* cena 1: a conta */
+.story{height:300vh;background:var(--choc);color:#FFF6EC}
+.story .stage>.wrap{max-width:640px}
+.story .kicker{color:var(--pink)}.story h2{color:#FFF6EC;font-size:clamp(28px,4.4vw,44px);margin-bottom:16px}
+.intro{margin:0 0 6px;font-size:16px;opacity:.88}.intro .ph{display:block}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:clamp(17px,2.2vw,20px);font-weight:700;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);opacity:0;transform:translateX(-26px);transition:opacity .45s,transform .45s}
+.ln .ico{font-size:28px;margin-right:10px}.ln span{display:flex;align-items:center}
+.ln small{display:block;font-size:13px;font-weight:500;opacity:.65}
 .ln b{font-family:Fraunces,serif;white-space:nowrap}.ln.on{opacity:1;transform:none}
 .tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-weight:800;font-size:clamp(18px,2.6vw,24px)}
 .tot b{font-family:Fraunces,serif;font-size:clamp(26px,4vw,38px);white-space:nowrap}
-.pr{background:var(--rasp);border-radius:20px;padding:16px 20px;margin-top:10px;opacity:0;transform:scale(.92) translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
-.pr.on{opacity:1;transform:none}.pr small{display:block;font-weight:800;font-size:14px;opacity:.9}.pr b{font-family:Fraunces,serif;font-size:clamp(44px,8vw,72px);line-height:1;white-space:nowrap}
-.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-weight:700;opacity:0;transition:opacity .4s}
-.ch.on{opacity:1}.ch b{font-family:Fraunces,serif;font-size:clamp(28px,4.4vw,40px);position:relative;white-space:nowrap}
-.ch b::after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--rasp);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s .2s}
-.ch.on b::after{transform:scaleX(1)}
-.vd{margin-top:14px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,28px);color:#FFD4DB;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.vd.on{opacity:1;transform:none}
-/* revelações ao entrar na tela */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-section.band{padding:80px 0;border-top:1px solid var(--line)}
-.pains ul{padding:0;max-width:720px;margin:0}
-.pains li{list-style:none;padding:16px 18px 16px 56px;position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;font-weight:600;opacity:0;transform:translateX(-30px);transition:opacity .5s,transform .5s}
-.pains li::before{content:'✕';position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center;transform:scale(0) rotate(-90deg);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
-.pains.in li{opacity:1;transform:none}.pains.in li::before{transform:none}
-.pains.in li:nth-child(1),.pains.in li:nth-child(1)::before{transition-delay:0.10s}.pains.in li:nth-child(2),.pains.in li:nth-child(2)::before{transition-delay:0.28s}.pains.in li:nth-child(3),.pains.in li:nth-child(3)::before{transition-delay:0.46s}.pains.in li:nth-child(4),.pains.in li:nth-child(4)::before{transition-delay:0.64s}.pains.in li:nth-child(5),.pains.in li:nth-child(5)::before{transition-delay:0.82s}
+.pr{background:var(--rasp);border-radius:20px;padding:14px 20px;margin-top:10px;opacity:0;transform:scale(.92) translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pr.on{opacity:1;transform:none}.pr small{display:block;font-weight:800;font-size:15px;opacity:.92}.pr b{font-family:Fraunces,serif;font-size:clamp(42px,7vw,64px);line-height:1;white-space:nowrap}
+.vd{margin-top:14px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,27px);line-height:1.25;color:#FFD4DB;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.vd.on{opacity:1;transform:none}
+.bt{font-size:clamp(17px,2.4vw,22px)!important;color:#FFF6EC!important}
+.cl{font-family:Manrope,sans-serif!important;font-size:clamp(15px,1.8vw,17px)!important;color:#FFF6EC!important}.cl.on{opacity:.8}
+/* cena 2: o bolo rendendo mais */
+.sa{height:300vh;background:var(--cream)}
+.sa .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}.sa .g>*{min-width:0}
+.sa h2{font-size:clamp(28px,3.8vw,44px)}.sa .sub{margin-bottom:22px}
+.st3{display:grid;grid-template-columns:1fr;gap:10px}
+.st{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.st small{font-size:14px;font-weight:700;color:var(--muted);line-height:1.25}.st b{font-family:Fraunces,serif;font-size:30px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st.on{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint3)}.st.mx b{color:var(--mint)}.st.k{background:var(--mint);border-color:var(--mint);color:#fff}.st.k small{color:#E6F5EE}.st.k b{color:#fff}
+.sa .vd{color:var(--rasp);font-size:clamp(19px,2.4vw,24px)}
+.sasvg{width:100%;height:auto;display:block;max-height:62vh}
+.sl{transition:transform .25s}
+.tg{opacity:0;transition:opacity .35s}.tg.on{opacity:1}
+.tgb{fill:var(--choc);transition:fill .4s}.tg.up .tgb{fill:var(--mint)}.tg.mid .tgb{fill:var(--rasp)}
+.tgt{font-family:Fraunces,serif;font-weight:800;font-size:15px;fill:#fff}
+.cn{opacity:0}
+.jl{font:800 15px Manrope,sans-serif;fill:var(--mint)}
+/* cena 3: o negócio fluindo */
+.sb{height:300vh;background:var(--mintbg)}
+.sb .kicker{color:var(--mint)}
+.flow{position:relative;margin:26px 0 22px;--hw:48px}
+.stn{display:flex;justify-content:space-between;position:relative;z-index:1}
+.sn{width:96px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.sn .c{width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid #D5E9DE;display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,1.5,.4,1),border-color .3s,background .3s,box-shadow .3s;position:relative}
+.sn .c .ico{font-size:54px;filter:grayscale(.85) opacity(.55);transition:filter .4s}
+.sn .c::after{content:'';position:absolute;right:-2px;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border:3px solid var(--mintbg);transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.sn.on .c{border-color:var(--mint);background:#fff}.sn.on .c .ico{filter:none}.sn.on .c::after{transform:none}
+.sn.cur .c{transform:scale(1.1);box-shadow:0 0 0 8px rgba(46,139,110,.14),var(--sh1)}
+.sn p{margin:10px -30px 0;font-size:14.5px;font-weight:800;line-height:1.25;color:var(--muted);transition:color .3s}.sn.on p{color:var(--choc)}
+.belt{position:relative;height:58px;margin-top:10px}
+.belt::before{content:'';position:absolute;left:calc(var(--hw) - 20px);right:calc(var(--hw) - 20px);bottom:6px;height:14px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--choc) 0 18px,#5A3422 18px 26px);background-size:26px 100%;background-position:var(--bp,0) 0}
+.belt::after{content:'';position:absolute;left:calc(var(--hw) - 20px);right:calc(var(--hw) - 20px);bottom:0;height:6px;border-radius:0 0 99px 99px;background:rgba(59,36,24,.12)}
+.bx{position:absolute;bottom:18px;left:calc(var(--hw) + var(--s,0) * (100% - var(--hw) * 2));width:42px;height:42px;margin-left:-21px;opacity:0;transition:opacity .25s}
+.bx .ico{width:42px;height:42px}
+.sbg{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.sbg>*{min-width:0}
+.card{background:#fff;border:1.5px solid #D5E9DE;border-radius:22px;padding:22px 24px;box-shadow:var(--sh1)}
+.acard{display:flex;gap:18px;align-items:center;min-height:132px}
+.acard .num{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:var(--mint);color:#fff;font-family:Fraunces,serif;font-size:30px;font-weight:800;display:grid;place-items:center}
+.acard h3{font-family:Fraunces,serif;font-size:25px;margin:0 0 4px;line-height:1.15}.acard p{margin:0;color:var(--ink2);font-size:17px;line-height:1.5}
+.acard .t{transition:opacity .25s,transform .25s}.acard .t.sw{opacity:0;transform:translateY(6px)}
+.meter small{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mint)}
+.mbar{height:14px;border-radius:99px;background:var(--mint3);margin:10px 0 12px;overflow:hidden}.mbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint2),var(--mint));transition:width .35s}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15.5px;font-weight:700;color:var(--ink2)}.mrow b{font-family:Fraunces,serif;font-size:24px;color:var(--choc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow.k b{color:var(--mint);font-size:28px}.mcount{font-weight:800;color:var(--choc);font-size:15px}
 /* produto */
-.prod>*,.chat>*,.hero>*{min-width:0}
-.prod{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
-.xl{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(59,36,24,.55);font-size:14px}
+.prod>*,.chat>*{min-width:0}
+.prod{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:start}
+.xl{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh2);font-size:14.5px}
 .xl .top{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#F3EBE1;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
 .xl .top i{width:10px;height:10px;border-radius:50%;background:#E0CFBD;display:inline-block}.xl .top span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx{display:flex;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2);overflow:hidden;white-space:nowrap}.fx em{font-style:italic;color:var(--mint);font-weight:700}
 .xl table{width:100%;border-collapse:collapse}
-.xl th{background:var(--choc);color:#fff;text-align:left;padding:10px 12px;font-size:12px;font-weight:700}
-.xl td{padding:11px 12px;border-top:1px solid var(--line);white-space:nowrap}
+.xl th{background:var(--choc);color:#fff;text-align:left;padding:10px 12px;font-size:12.5px;font-weight:700}
+.xl td{padding:12px;border-top:1px solid var(--line);white-space:nowrap}
 .xl tbody tr{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .xl td.r{font-weight:800;color:var(--rasp);transition:background .5s}
 .xl.in tbody tr{opacity:1;transform:none}
@@ -97,89 +187,286 @@ section.band{padding:80px 0;border-top:1px solid var(--line)}
 @keyframes pulse{50%{background:#F9BEC8}}
 .tabs{display:flex;gap:2px;padding:6px 8px 0;background:#F3EBE1;border-top:1px solid var(--line);font-size:11.5px;font-weight:700;overflow:hidden;white-space:nowrap}
 .tabs span{padding:6px 10px;border-radius:8px 8px 0 0;color:var(--muted)}.tabs span.on{background:#fff;color:var(--rasp)}
-.legend{font-size:13px;color:var(--muted);margin:12px 2px 0}
+.legend{font-size:14px;color:var(--muted);margin:12px 2px 0}
 .tscroll{overflow-x:auto}
 .pdf{position:relative;height:330px}
 .pdf .pg{position:absolute;width:210px;height:290px;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 22px 40px -26px rgba(59,36,24,.6);padding:20px 18px;font-size:11.5px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pdf .p1{left:50%;top:20px;transform:translateX(-50%) rotate(0)}
 .pdf .p1 ol{padding-left:18px;margin:10px 0 0}.pdf .p1 li{margin-bottom:6px}
 .pdf .cv{left:50%;top:0;transform:translateX(-50%) rotate(0);background:var(--choc);color:#FFF6EC;border:0;display:flex;flex-direction:column;justify-content:space-between}
-.pdf .cv .f{font-size:26px;line-height:1.02}.pdf .cv i{width:44px;height:44px;border-radius:50%;background:var(--rasp);align-self:flex-end;display:block}
+.pdf .cv .f{font-size:26px;line-height:1.02}.pdf .cv .ico{font-size:58px;align-self:flex-end}
 .pdf.in .cv{transform:translateX(-78%) rotate(-7deg)}.pdf.in .p1{transform:translateX(-18%) rotate(5deg)}
 .cap{text-align:center;font-weight:800;margin-top:4px}
 /* conversa */
-.chat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.phone{max-width:340px;width:100%;margin:0 auto;background:#ECE5DD;border-radius:30px;border:8px solid var(--choc);overflow:hidden;box-shadow:0 30px 60px -30px rgba(59,36,24,.6)}
+.chat{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.phone{max-width:340px;width:100%;margin:0 auto;background:#ECE5DD;border-radius:34px;border:9px solid var(--choc);overflow:hidden;box-shadow:var(--sh2)}
 .phone .hd{background:#075E54;color:#fff;padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}.phone .hd i{width:30px;height:30px;border-radius:50%;background:#B9D7D2;display:block}.phone .hd small{display:block;font-weight:500;opacity:.8;font-size:11px}
 .msgs{padding:16px 12px;display:flex;flex-direction:column;gap:8px;min-height:380px}
-.m{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .35s;display:none}
+.m{max-width:82%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .35s;display:none}
 .m.in{background:#fff;border-top-left-radius:4px}.m.out{background:#DCF8C6;margin-left:auto;border-top-right-radius:4px}
 .m.show{display:block}.m.vis{opacity:1;transform:none}
 .typing{display:none;background:#DCF8C6;margin-left:auto;border-radius:14px;padding:10px 14px;width:62px}.typing.show{display:block}
 .typing b{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7A9A86;animation:dot 1s infinite}.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
-/* restantes */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px}.card b{display:block;font-size:18px;margin-bottom:6px}.card p{margin:0;color:var(--ink2);font-size:15.5px}
-.card .ic{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;color:var(--rasp);margin-bottom:12px}
+/* bônus */
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bc{background:#FFF6EC;color:var(--choc);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.bimg{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#FFE3E8,#FDF0E2 55%,#E4F4EC);overflow:hidden}
+.bimg .phd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.bimg .phd .ico{font-size:110px;filter:drop-shadow(0 14px 18px rgba(59,36,24,.2))}.bimg .phd span{font-family:Fraunces,serif;font-weight:800;font-size:21px;line-height:1.15;max-width:300px}
+.bimg.ok .phd,.okit.ok .phd{display:none}html.exp .okit .phd{display:flex!important}.bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blab{display:inline-block;margin:-38px 0 12px;position:relative;z-index:2;background:var(--rasp);color:#fff;font-weight:800;font-size:13px;letter-spacing:.12em;border-radius:99px;padding:7px 14px;box-shadow:0 6px 14px -6px rgba(217,70,95,.8);border:3px solid #FFF6EC}
+.bc .bt2{padding:20px 24px 24px}.bc h3{font-family:Fraunces,serif;font-size:24px;line-height:1.15;margin:0 0 8px;color:var(--choc)!important}.bc p{margin:0;color:var(--ink2);font-size:17px}
+.bnote{margin:28px auto 0;max-width:720px;display:flex;gap:14px;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,212,219,.4);border-radius:18px;padding:16px 20px;font-weight:700;color:#FFE9ED;font-size:16.5px}
+.bnote .ico{font-size:40px}
+/* oferta */
+.offer{max-width:800px;margin:0 auto;background:#fff;border-radius:30px;box-shadow:0 40px 80px -40px rgba(59,36,24,.55),0 0 0 1.5px var(--line);overflow:hidden}
+.okit{position:relative;aspect-ratio:4/3;max-height:420px;width:100%;background:linear-gradient(135deg,#FFE3E8,#FFF6EC 50%,#E4F4EC);overflow:hidden}
+.okit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.okit .phd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2%}.okit .phd .ico{width:18%;height:auto;aspect-ratio:1;filter:drop-shadow(0 14px 18px rgba(59,36,24,.2))}
+.okit .phd .ico:nth-child(2){width:24%}
+.obody{padding:30px 36px 36px}
+.olist h3{font-family:Fraunces,serif;font-size:21px;margin:6px 0 12px;display:flex;align-items:center;gap:10px}.olist h3 .ico{font-size:30px}
+.olist ul{list-style:none;padding:0;margin:0 0 22px}
+.olist li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.olist li .ico{font-size:40px}.olist li b{display:block;font-size:17.5px;line-height:1.3}.olist li span{display:block;color:var(--muted);font-size:15px;line-height:1.45;margin-top:2px}
+.olist li.bo b::before{content:attr(data-l);display:inline-block;font-size:11px;letter-spacing:.1em;background:var(--pink2);color:var(--rasp2);border-radius:99px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.oprice{background:var(--cream);border-radius:22px;padding:24px;text-align:center;margin:6px 0 20px}
+.oprice .reg{font-weight:700;color:var(--muted);font-size:17px}.oprice .reg s{text-decoration-color:var(--rasp);text-decoration-thickness:2px}
+.oprice .now{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:4px 0 2px}.oprice .now small{font-weight:800;font-size:18px;color:var(--rasp)}
+.oprice .now b{font-family:Fraunces,serif;font-size:76px;line-height:1;white-space:nowrap}
+.oprice .ps{font-size:14.5px;color:var(--muted)}
+.oprice .anc{font-size:16px;color:var(--ink2);margin:14px auto 0;max-width:520px}
+.cdt{font-weight:800;font-size:14px;margin:20px 0 10px;color:var(--choc)}
+.cdb{display:flex;justify-content:center;gap:10px}
+.cdb div{background:var(--choc);color:#fff;border-radius:14px;width:78px;padding:10px 0 8px;line-height:1}
+.cdb b{display:block;font-family:Fraunces,serif;font-size:34px;font-variant-numeric:tabular-nums}.cdb small{display:block;font-size:12px;font-weight:700;opacity:.8;margin-top:5px}
+.cdz{font-size:13px;color:var(--muted);margin:10px auto 0;max-width:520px}
+.loss{display:flex;gap:12px;align-items:center;background:#FDE9EC;color:var(--rasp2);border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;margin:0 0 20px;text-align:left}.loss .ico{font-size:36px}.loss b{white-space:nowrap}
+.guar{display:flex;gap:20px;align-items:center;border:2px dashed var(--mint2);background:#F4FBF7;border-radius:22px;padding:20px 22px;margin:0 0 22px}
+.seal{flex:0 0 110px;height:110px;position:relative}
+.seal svg{width:110px;height:110px;display:block}.guar.in .seal svg{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes spin{from{transform:rotate(-140deg) scale(.6)}}
+.guar h3{font-family:Fraunces,serif;font-size:23px;margin:0 0 4px;line-height:1.2}.guar p{margin:0;color:var(--ink2);font-size:16px}
+.ident{text-align:center;font-family:Fraunces,serif;font-weight:700;font-size:19px;margin:18px 0 0;color:var(--ink2)}
+.shop{display:flex;justify-content:center;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);font-weight:700;margin-top:12px}.shop .ico{font-size:20px}
+/* como recebe + faq */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--cream);border-radius:20px;padding:22px;font-weight:600;font-size:16.5px;line-height:1.5;position:relative}
+.steps li .ico{font-size:50px;display:block;margin-bottom:10px}.steps li i{position:absolute;right:18px;top:16px;font-style:normal;font-family:Fraunces,serif;font-weight:800;font-size:30px;color:var(--line)}
 .stag>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.stag.in>*{opacity:1;transform:none}
-.stag.in>*:nth-child(1){transition-delay:0.00s}.stag.in>*:nth-child(2){transition-delay:0.12s}.stag.in>*:nth-child(3){transition-delay:0.24s}.stag.in>*:nth-child(4){transition-delay:0.36s}.stag.in>*:nth-child(5){transition-delay:0.48s}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:0;margin:0}
-.steps li{list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px;counter-increment:s;font-weight:600}
-.steps li::before{content:counter(s);display:block;font-family:Fraunces,serif;font-size:34px;color:var(--rasp);line-height:1;margin-bottom:8px}
-.guar{display:flex;gap:22px;align-items:center;background:var(--choc);color:#fff;border-radius:22px;padding:30px}
-.guar .seal{flex:0 0 104px;height:104px;border-radius:50%;border:3px dashed #F2A9B5;display:grid;place-items:center;font-family:Fraunces,serif;font-size:38px;font-weight:800}
-.guar.in .seal{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes spin{from{transform:rotate(-180deg) scale(.5)}}
-.guar h2{margin:0 0 6px;font-size:28px;color:#fff}.guar p{margin:0;opacity:.9}
-details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer}details p{margin:10px 0 0;color:var(--ink2)}
-.final{text-align:center;padding:90px 0;background:linear-gradient(180deg,var(--cream),#F7E3D3)}.final p{max-width:560px;margin:0 auto 26px;font-size:18px;color:var(--ink2)}
-footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100px}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,242,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:9;transform:translateY(110%);transition:transform .35s}
+.stag.in>*:nth-child(1){transition-delay:0.00s}.stag.in>*:nth-child(2){transition-delay:0.10s}.stag.in>*:nth-child(3){transition-delay:0.20s}.stag.in>*:nth-child(4){transition-delay:0.30s}.stag.in>*:nth-child(5){transition-delay:0.40s}.stag.in>*:nth-child(6){transition-delay:0.50s}
+.faq{max-width:780px;margin:0 auto}
+details{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:0;margin-bottom:10px;transition:box-shadow .2s}
+details[open]{box-shadow:var(--sh1)}
+summary{font-weight:800;cursor:pointer;list-style:none;padding:18px 54px 18px 20px;position:relative;font-size:17.5px}summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:18px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:20px;color:var(--rasp);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 20px 18px;color:var(--ink2);font-size:17px}
+.final{text-align:center;padding:60px 0 90px}.final p{max-width:580px;margin:0 auto 24px;font-size:19px;color:#EAD8CB}
+.final .ficons{display:flex;justify-content:center;gap:14px;margin-bottom:10px}.final .ficons .ico{font-size:56px}
+.final .fp{font-family:Fraunces,serif;font-size:40px;font-weight:800;margin:0 0 18px;color:#fff}.final .fp s{font-size:24px;opacity:.6;margin-right:10px;font-weight:700}
+.final .micro{color:#D8C4B6}.final .fcd{margin-top:14px;font-weight:700;color:#FFD4DB;font-size:15px}.final .fcd .cd{font-variant-numeric:tabular-nums;color:#fff}
+footer{background:var(--choc2);color:#BFA999;font-size:13px;text-align:center;padding:26px 22px 110px;line-height:1.6}footer p{margin:4px auto;max-width:760px}footer a{color:#FFD4DB}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,236,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;z-index:25;transform:translateY(115%);transition:transform .35s}
 .sticky.up{transform:none}
-.sticky .btn{width:100%;padding:14px;font-size:16px;box-shadow:0 5px 0 var(--rasp2)}
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr;gap:30px;padding-top:10px}.sticky{display:block}section.band{padding:60px 0}
-  .res strong{font-size:22px}.res div{padding:12px}
-  .prod,.chat{grid-template-columns:1fr}.guar{flex-direction:column;text-align:center}
+.sticky .btn{width:100%;padding:15px;font-size:17px;box-shadow:0 5px 0 var(--rasp2)}
+.sticky .sc{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:7px}.sticky .sc .cd{color:var(--rasp);font-variant-numeric:tabular-nums}
+@media(min-width:1100px){.hp{display:block}}
+@media(max-width:900px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;gap:34px;padding:4px 0 50px}.sticky{display:block}
+  .sec{padding:54px 0 64px}.wv svg{height:34px}
+  .prod,.chat,.sbg{grid-template-columns:1fr}
+  .sa .g{grid-template-columns:1fr;gap:0}.sa .g>div:first-child{display:contents}.sa .g>div:last-child{order:3;margin:4px 0 10px}.sa .st3{order:4}.sa .vd{order:5}.st3{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st.k{grid-column:1/-1;flex-direction:row!important;align-items:center!important}.st.k b{font-size:26px!important}
+  .st{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:10px 12px;gap:4px;border-radius:14px}.st small{font-size:12.5px}.st b{font-size:17.5px}
+  .sa .sub{display:none}.sa h2{font-size:28px;margin-bottom:10px}.sa .vd{margin-top:10px;font-size:18px}.sasvg{max-height:46vh;margin:0 auto}
+  .steps{grid-template-columns:1fr 1fr}
+  .bgrid{grid-template-columns:1fr}
   .xl{font-size:12.5px}.xl td,.xl th{padding:9px 6px}.xl td:first-child,.xl th:first-child{white-space:normal;min-width:96px}
-  .ln{padding:9px 0}
+  .flow{--hw:26px;margin:16px 0 14px}.sn{width:52px}.sn .c{width:52px;height:52px;border-width:2.5px}.sn .c .ico{font-size:32px}.sn .c::after{width:18px;height:18px;border-width:2px;right:-5px;top:-5px}.sn p{display:none}
+  .sn.cur .c{transform:scale(1.12);box-shadow:0 0 0 5px rgba(46,139,110,.16)}
+  .belt{height:44px;margin-top:6px}.bx,.bx .ico{width:30px;height:30px}.bx{margin-left:-15px;bottom:16px}
+  .acard{min-height:124px;padding:18px;gap:14px;align-items:flex-start}.acard .num{width:44px;height:44px;font-size:24px;border-radius:13px}.acard h3{font-size:21px}.acard p{font-size:16px}
+  .card{padding:16px 18px;border-radius:18px}.mrow b{font-size:20px}.mrow.k b{font-size:23px}.mbar{margin:8px 0 8px}
+  .sb h2{font-size:28px}.sb .sub{font-size:16.5px;margin-bottom:0}
+  .ln{padding:9px 0}.ln small{display:none}.ln .ico{font-size:24px}.story h2{font-size:27px;margin-bottom:10px}.vd{font-size:19px}.pr{padding:12px 18px}
+  .obody{padding:24px 20px 26px}.oprice .now b{font-size:64px}.cdb div{width:68px}.cdb b{font-size:28px}
+  .guar{flex-direction:column;text-align:center}
+  .final .fp{font-size:34px}
+  .ytt{font-size:15px;top:10px;left:12px}.ytt .ava{width:32px;height:32px}.ytt .ava .ico{font-size:25px}.ytp{width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px}.ytp::after{border-width:10px 0 10px 17px}.ytl{display:none}
+  .vsl{padding:46px 0 56px}.yt{border-radius:16px}
+  .strip img{width:190px;height:140px;border-radius:14px}
 }
-@media(max-width:820px){.vd{font-size:19px}.pr{padding:12px 18px}.ln small{display:none}.story h2{font-size:27px;margin-bottom:10px}.vs{gap:10px}.vs div{min-width:0;padding:12px 14px}.vs b{font-size:26px}}
+@media(max-width:560px){
+  .wrap{padding:0 18px}h1{font-size:40px}.lead{font-size:18px}
+  .pline b{font-size:42px}.calc{padding:22px 18px;border-radius:22px}.res strong{font-size:23px}.res div{padding:12px}
+  .steps{grid-template-columns:1fr}.steps li{display:flex;gap:14px;align-items:center;padding:16px 18px}.steps li .ico{font-size:42px;margin:0}.pgrid{grid-template-columns:1fr}
+  .topbar{font-size:13.5px;padding:8px 10px}
+  .chips li{font-size:13.5px;padding:5px 11px 5px 7px}.chips .ico{font-size:21px}
+}
+@media(max-height:760px) and (max-width:900px){.sa h2{font-size:24px}.sasvg{max-height:40vh}.sa .kicker{display:none}.sb .sub{display:none}.sb h2{font-size:24px}.acard{min-height:128px}.acard p{font-size:15px}}
 @media(max-height:700px){.story h2{font-size:23px;margin-bottom:6px}.intro{display:none}.vd{font-size:16px!important;margin-top:8px}.tot{padding:8px 0 2px}.ln{padding:7px 0}.pr b{font-size:42px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.ln,.pr,.ch,.vd,.pains li,.xl tbody tr,.stag>*,.m{opacity:1!important;transform:none!important}.pains li::before,.ch b::after{transform:none!important}.m{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+  .rv,.ln,.pr,.vd,.pgrid li,.xl tbody tr,.stag>*,.m{opacity:1!important;transform:none!important}.tg{opacity:1!important}.m{display:block}
+  .strip{overflow-x:auto}.pin{height:auto!important}.stage{position:relative;height:auto;padding:70px 0}}
 </style>
 <!-- PIXEL: cole aqui o código do Meta Pixel / TikTok Pixel quando criar a conta de anúncios -->
 </head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-cake" viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="27" ry="5" fill="#EBDCCB"/><rect x="9" y="27" width="46" height="26" rx="6" fill="#6B3E26"/>
+    <rect x="9" y="39" width="46" height="4" fill="#F7B8C3"/>
+    <path d="M9 31c0-4 3-7 7-7h32c4 0 7 3 7 7v3c-2 0-2.5 4-4.5 4S48 33 46 33s-1.8 6-4 6-2-6-4.3-6-2 4-4.2 4-2-4-4.4-4-2 6-4.3 6-2-6-4.2-6-2 3.5-4 3.5S16 33 14 33s-2.6 3-5 3z" fill="#FFFDF8"/>
+    <circle cx="32" cy="19" r="5.5" fill="#D9465F"/><path d="M33 14c1-4 4-6.5 8-7" stroke="#2E8B6E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="19" cy="26" r="2" fill="#F7B8C3"/><circle cx="45" cy="26" r="2" fill="#F7B8C3"/></symbol><symbol id="i-slice" viewBox="0 0 64 64"><ellipse cx="32" cy="54" rx="26" ry="5" fill="#EBDCCB"/><path d="M7 33L55 25V50L7 50Z" fill="#6B3E26"/>
+    <path d="M7 40L55 35.5V40L7 44.5Z" fill="#F7B8C3"/><path d="M7 33L48 14c4-1 7 2 7 6v5Z" fill="#FFFDF8"/>
+    <path d="M7 33L55 25v3c-2 0-2 3-4 3s-1.5-2.5-3.5-2.5S46 32 44 32s-1.5-2-3.5-2" fill="#FFFDF8"/>
+    <circle cx="46" cy="14" r="4.5" fill="#D9465F"/></symbol><symbol id="i-brig" viewBox="0 0 64 64"><path d="M13 40h38l-5 15H18Z" fill="#D9465F"/><path d="M17 40l2 15M24 40l1 15M32 40v15M40 40l-1 15M47 40l-2 15" stroke="#B8334B" stroke-width="1.6"/>
+    <circle cx="32" cy="31" r="15" fill="#4A2A1A"/>
+    <g fill="#2A190F"><rect x="24" y="22" width="4" height="1.8" rx=".9" transform="rotate(30 26 23)"/><rect x="34" y="20" width="4" height="1.8" rx=".9" transform="rotate(-20 36 21)"/><rect x="38" y="30" width="4" height="1.8" rx=".9" transform="rotate(60 40 31)"/><rect x="27" y="33" width="4" height="1.8" rx=".9" transform="rotate(-40 29 34)"/><rect x="20" y="30" width="4" height="1.8" rx=".9" transform="rotate(80 22 31)"/><rect x="32" y="38" width="4" height="1.8" rx=".9"/></g>
+    <ellipse cx="26" cy="25" rx="4" ry="2.5" fill="#fff" opacity=".18"/></symbol><symbol id="i-whisk" viewBox="0 0 64 64"><rect x="29" y="40" width="6" height="20" rx="3" fill="#E9A15A"/><rect x="28" y="38" width="8" height="5" rx="2" fill="#5A3422"/>
+    <g fill="none" stroke="#B9AFA6" stroke-width="2.4"><path d="M32 39C18 30 20 6 32 6s14 24 0 33Z"/><path d="M32 39C24 30 25 8 32 8s8 22 0 31Z"/><path d="M32 39V7"/></g></symbol><symbol id="i-coin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#D9A23A"/><circle cx="32" cy="30" r="24" fill="#F2C14E"/><circle cx="32" cy="30" r="17" fill="none" stroke="#D9A23A" stroke-width="2.5"/>
+    <path d="M36.5 23.5c-1-1.5-2.8-2.3-4.8-2.3-3 0-5 1.6-5 3.9 0 5.4 10.4 3 10.4 8.7 0 2.4-2.2 4.1-5.4 4.1-2.2 0-4.2-.9-5.3-2.6M31.8 18v4M31.8 38v4" stroke="#D9A23A" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol><symbol id="i-note" viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="5" fill="#2E8B6E"/><rect x="8" y="20" width="48" height="24" rx="3" fill="#A8DCC6"/>
+    <circle cx="32" cy="32" r="8" fill="#2E8B6E"/><circle cx="15" cy="32" r="3" fill="#2E8B6E"/><circle cx="49" cy="32" r="3" fill="#2E8B6E"/></symbol><symbol id="i-jar" viewBox="0 0 64 64"><rect x="17" y="8" width="30" height="8" rx="3" fill="#E9A15A"/><path d="M14 20c0-2 2-4 4-4h28c2 0 4 2 4 4v34c0 3-3 6-6 6H20c-3 0-6-3-6-6Z" fill="#DDF2E8" stroke="#A8DCC6" stroke-width="2"/>
+    <g fill="#F2C14E" stroke="#D9A23A" stroke-width="1.4"><ellipse cx="25" cy="54" rx="7" ry="3.5"/><ellipse cx="38" cy="54" rx="7" ry="3.5"/><ellipse cx="31" cy="49" rx="7" ry="3.5"/><ellipse cx="38" cy="44" rx="7" ry="3.5"/></g>
+    <rect x="20" y="22" width="4" height="20" rx="2" fill="#fff" opacity=".7"/></symbol><symbol id="i-phone" viewBox="0 0 64 64"><rect x="16" y="4" width="32" height="56" rx="7" fill="#3B2418"/><rect x="19" y="10" width="26" height="44" rx="3" fill="#ECE5DD"/>
+    <rect x="21" y="14" width="15" height="7" rx="3" fill="#fff"/><rect x="27" y="24" width="16" height="7" rx="3" fill="#DCF8C6"/><rect x="21" y="34" width="12" height="7" rx="3" fill="#fff"/>
+    <circle cx="44" cy="48" r="10" fill="#25D366"/><path d="M39.5 52.5l1-3.4a5.6 5.6 0 1 1 2.2 2.2Z" fill="#fff"/><rect x="28" y="6.5" width="8" height="1.6" rx=".8" fill="#6B5446"/></symbol><symbol id="i-box" viewBox="0 0 64 64"><path d="M8 24L32 14L56 24V50L32 60L8 50Z" fill="#F7B8C3"/><path d="M8 24L32 34V60L8 50Z" fill="#F29BAA"/><path d="M32 34L56 24V50L32 60Z" fill="#FFD9DF"/>
+    <path d="M8 24L32 14L56 24L32 34Z" fill="#FFE6EA"/><path d="M20 19L44 29V36L40 37.5V31L16 21Z" fill="#D9465F"/><path d="M20 29L44 19L48 20.6L24 30.6Z" fill="#D9465F" opacity=".85"/>
+    <path d="M32 24c-4-6-11-5-9 0 1.5 3 6 1.5 9 0zm0 0c4-6 11-5 9 0-1.5 3-6 1.5-9 0z" fill="#B8334B"/></symbol><symbol id="i-oven" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="46" rx="7" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><rect x="6" y="10" width="52" height="11" rx="6" fill="#F7E9DA"/>
+    <circle cx="16" cy="15.5" r="2.6" fill="#5A3422"/><circle cx="25" cy="15.5" r="2.6" fill="#5A3422"/><rect x="38" y="13" width="14" height="5" rx="2" fill="#A8DCC6"/>
+    <rect x="12" y="26" width="40" height="24" rx="4" fill="#3B2418"/><rect x="15" y="29" width="34" height="18" rx="3" fill="#E9A15A" opacity=".85"/>
+    <path d="M22 44c0-5 4-8 10-8s10 3 10 8Z" fill="#6B3E26"/><rect x="16" y="26" width="32" height="3" rx="1.5" fill="#B9AFA6"/></symbol><symbol id="i-calc" viewBox="0 0 64 64"><rect x="12" y="4" width="40" height="56" rx="7" fill="#2E8B6E"/><rect x="17" y="10" width="30" height="12" rx="3" fill="#DDF2E8"/>
+    <rect x="30" y="14" width="13" height="4" rx="1" fill="#2E8B6E"/><g fill="#DDF2E8"><rect x="17" y="27" width="8" height="7" rx="2"/><rect x="28" y="27" width="8" height="7" rx="2"/><rect x="17" y="37" width="8" height="7" rx="2"/><rect x="28" y="37" width="8" height="7" rx="2"/><rect x="17" y="47" width="8" height="7" rx="2"/><rect x="28" y="47" width="8" height="7" rx="2"/></g>
+    <rect x="39" y="27" width="8" height="27" rx="2" fill="#D9465F"/></symbol><symbol id="i-pdf" viewBox="0 0 64 64"><path d="M14 4h26l12 12v42c0 1-1 2-2 2H14c-1 0-2-1-2-2V6c0-1 1-2 2-2Z" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><path d="M40 4v10c0 1 1 2 2 2h10Z" fill="#EBDCCB"/>
+    <rect x="18" y="22" width="22" height="3" rx="1.5" fill="#5A3422"/><rect x="18" y="29" width="28" height="2.4" rx="1.2" fill="#EBDCCB"/><rect x="18" y="34" width="26" height="2.4" rx="1.2" fill="#EBDCCB"/><rect x="18" y="39" width="28" height="2.4" rx="1.2" fill="#EBDCCB"/>
+    <rect x="16" y="46" width="20" height="9" rx="3" fill="#D9465F"/><path d="M20 50.5h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-sheet" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><rect x="6" y="10" width="52" height="10" rx="5" fill="#3B2418"/>
+    <path d="M6 31h52M6 42h52M24 20v34M41 20v34" stroke="#EBDCCB" stroke-width="2"/><rect x="42" y="22" width="15" height="8" fill="#FFD9DF"/><rect x="42" y="33" width="15" height="8" fill="#FFD9DF"/>
+    <rect x="25" y="22" width="15" height="8" fill="#FFF1B8"/><rect x="25" y="33" width="15" height="8" fill="#FFF1B8"/><rect x="25" y="44" width="15" height="8" fill="#FFF1B8"/><rect x="42" y="44" width="15" height="8" fill="#DDF2E8"/></symbol><symbol id="i-gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="12" rx="3" fill="#D9465F"/><rect x="11" y="38" width="42" height="20" rx="3" fill="#B8334B"/>
+    <rect x="28" y="26" width="8" height="32" fill="#F2C14E"/><path d="M32 26c-6-10-17-8-14-2 2 4 9 3 14 2zm0 0c6-10 17-8 14-2-2 4-9 3-14 2z" fill="#F2C14E" stroke="#D9A23A" stroke-width="1.5"/></symbol><symbol id="i-menu" viewBox="0 0 64 64"><rect x="12" y="4" width="40" height="56" rx="5" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><rect x="18" y="10" width="28" height="6" rx="3" fill="#D9465F"/>
+    <g fill="#5A3422"><rect x="18" y="23" width="16" height="2.6" rx="1.3"/><rect x="18" y="32" width="14" height="2.6" rx="1.3"/><rect x="18" y="41" width="17" height="2.6" rx="1.3"/><rect x="18" y="50" width="12" height="2.6" rx="1.3"/></g>
+    <g fill="#2E8B6E"><rect x="38" y="22.5" width="8" height="3.6" rx="1.5"/><rect x="38" y="31.5" width="8" height="3.6" rx="1.5"/><rect x="38" y="40.5" width="8" height="3.6" rx="1.5"/><rect x="38" y="49.5" width="8" height="3.6" rx="1.5"/></g></symbol><symbol id="i-cal" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="6" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><rect x="8" y="12" width="48" height="12" rx="6" fill="#D9465F"/>
+    <rect x="18" y="7" width="4" height="10" rx="2" fill="#5A3422"/><rect x="42" y="7" width="4" height="10" rx="2" fill="#5A3422"/>
+    <g fill="#EBDCCB"><rect x="14" y="29" width="8" height="7" rx="2"/><rect x="28" y="29" width="8" height="7" rx="2"/><rect x="14" y="41" width="8" height="7" rx="2"/><rect x="28" y="41" width="8" height="7" rx="2"/></g>
+    <rect x="42" y="29" width="8" height="7" rx="2" fill="#2E8B6E"/><rect x="42" y="41" width="8" height="7" rx="2" fill="#2E8B6E"/></symbol><symbol id="i-caption" viewBox="0 0 64 64"><rect x="6" y="10" width="44" height="34" rx="8" fill="#FFD9DF"/><path d="M14 44l-2 10 11-10Z" fill="#FFD9DF"/>
+    <rect x="13" y="19" width="30" height="3.4" rx="1.7" fill="#D9465F"/><rect x="13" y="27" width="24" height="3.4" rx="1.7" fill="#D9465F" opacity=".6"/>
+    <path d="M50 30c-4-5-12-2-9 4 1.5 3 9 8 9 8s7.5-5 9-8c3-6-5-9-9-4Z" fill="#D9465F"/></symbol><symbol id="i-bill" viewBox="0 0 64 64"><path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4Z" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/>
+    <g fill="#EBDCCB"><rect x="20" y="15" width="24" height="3" rx="1.5"/><rect x="20" y="23" width="18" height="3" rx="1.5"/><rect x="20" y="31" width="21" height="3" rx="1.5"/></g><rect x="20" y="40" width="24" height="5" rx="2" fill="#D9465F"/></symbol><symbol id="i-copy" viewBox="0 0 64 64"><path d="M10 22L26 6h18v18L28 40Z" fill="#FFD9DF"/><circle cx="37" cy="13" r="3" fill="#fff"/><path d="M20 38L36 22h18v18L38 56Z" fill="#D9465F"/><circle cx="47" cy="29" r="3" fill="#fff"/><path d="M33 40h9M30 46h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol><symbol id="i-tired" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="6" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><rect x="8" y="12" width="48" height="12" rx="6" fill="#5A3422"/>
+    <path d="M24 32l16 16M40 32L24 48" stroke="#D9465F" stroke-width="4.5" stroke-linecap="round"/></symbol><symbol id="i-flame" viewBox="0 0 64 64"><path d="M32 6c3 10 16 16 16 31a16 16 0 0 1-32 0c0-8 5-12 7-17 2 5 4 7 6 7 1-7 0-14 3-21Z" fill="#E9A15A"/><path d="M32 30c2 6 8 8 8 15a8 8 0 0 1-16 0c0-4 3-6 4-9 1 2 2 3 3 3 0-3 0-6 1-9Z" fill="#F2C14E"/></symbol><symbol id="i-bubble" viewBox="0 0 64 64"><path d="M8 14c0-4 3-7 7-7h34c4 0 7 3 7 7v24c0 4-3 7-7 7H24l-12 10 2-10c-3-1-6-3-6-7Z" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/>
+    <rect x="29" y="14" width="6" height="17" rx="3" fill="#D9465F"/><circle cx="32" cy="37" r="3.4" fill="#D9465F"/></symbol><symbol id="i-scooter" viewBox="0 0 64 64"><circle cx="16" cy="48" r="8" fill="#3B2418"/><circle cx="48" cy="48" r="8" fill="#3B2418"/><circle cx="16" cy="48" r="3" fill="#EBDCCB"/><circle cx="48" cy="48" r="3" fill="#EBDCCB"/>
+    <path d="M16 46h20l6-16h6" stroke="#5A3422" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 30l6 18" stroke="#5A3422" stroke-width="4" stroke-linecap="round"/>
+    <rect x="8" y="18" width="22" height="20" rx="3" fill="#D9465F"/><path d="M8 25h22" stroke="#B8334B" stroke-width="2"/></symbol><symbol id="i-money" viewBox="0 0 64 64"><rect x="6" y="20" width="44" height="26" rx="4" fill="#2E8B6E" transform="rotate(-8 28 33)"/><rect x="12" y="24" width="44" height="26" rx="4" fill="#A8DCC6"/><circle cx="34" cy="37" r="6" fill="#2E8B6E"/>
+    <circle cx="48" cy="50" r="10" fill="#F2C14E" stroke="#D9A23A" stroke-width="2"/></symbol><symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#2E8B6E"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-wallet" viewBox="0 0 64 64"><rect x="6" y="16" width="50" height="38" rx="7" fill="#5A3422"/><rect x="12" y="10" width="34" height="14" rx="3" fill="#A8DCC6" transform="rotate(-6 29 17)"/><rect x="6" y="20" width="50" height="34" rx="7" fill="#82502F"/>
+    <rect x="38" y="30" width="20" height="14" rx="5" fill="#5A3422"/><circle cx="45" cy="37" r="3" fill="#F2C14E"/></symbol><symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4l22 8v16c0 15-10 26-22 32C20 54 10 43 10 28V12Z" fill="#2E8B6E"/><path d="M21 31l8 8 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-clock" viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#FFFDF8" stroke="#D9465F" stroke-width="4"/><path d="M32 20v14l9 6" stroke="#3B2418" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#D9465F"/></symbol><symbol id="i-mail" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="6" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><path d="M8 18l24 18 24-18" stroke="#D9465F" stroke-width="3.5" fill="none" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 64 64"><rect x="8" y="38" width="10" height="16" rx="2" fill="#F7B8C3"/><rect x="24" y="28" width="10" height="26" rx="2" fill="#D9465F"/><rect x="40" y="16" width="10" height="38" rx="2" fill="#2E8B6E"/><path d="M8 26L24 16l10 6 16-14" stroke="#3B2418" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 <div id="bar"></div>
-<div class="wrap">
-<nav><div class="logo"><i></i>Preço Certo</div><div class="langs"><a class="on" href="./">PT</a><a class="" href="./es/">ES</a><a class="" href="./en/">EN</a></div></nav>
+<div class="topbar lo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><b>Preço de lançamento até 31/12</b> · termina em <span class="cd">—</span></div>
+<div class="cream"><div class="wrap">
+<nav><a class="logo" href="./"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg>Preço Certo</a><div class="langs"><a class="on" href="./">PT</a><a class="" href="./es/">ES</a><a class="" href="./en/">EN</a></div></nav>
 <header class="hero">
-  <div><div class="kicker">Para quem faz bolos e doces com capricho</div><h1>Seu bolo vale mais do que você cobra.</h1><p class="lead">Em 15 minutos você descobre o preço justo de cada receita, com ingredientes, gás, embalagem, as suas horas e o lucro já dentro da conta. Você só digita; a planilha calcula.</p>
-  <div class="price"><b>R$ 27</b><span>pagamento único • acesso na hora pelo e-mail</span></div><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Quero cobrar o preço certo →</a><p class="micro">15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</p></div>
-  <div class="calc" id="calc"><h3>Faça o teste com um doce seu</h3><p class="s">Grátis e sem cadastro. Use os números da última receita que você fez.</p>
+  <div class="tx"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-brig"/></svg> Para quem faz bolos e doces com capricho</div><h1 id="h1" data-b="Quanto o seu bolo deveria custar? A conta leva 15 minutos.">Seu bolo vale mais do que você cobra.</h1><p class="lead">Em 15 minutos você descobre o preço justo de cada receita, com ingredientes, gás, embalagem, as suas horas e o lucro já dentro da conta. Você só digita; a planilha calcula.</p>
+  <ul class="chips"><li class=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-slice"/></svg>Ingredientes</li><li class=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>Gás e luz</li><li class=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg>Embalagem</li><li class=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Suas horas</li><li class="pl"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>Lucro</li></ul>
+  <div class="pbox"><div class="pline"><span class="was lo">De <s>R$ 37</s> por</span><b><span class="lo">R$ 27</span><span class="ao">R$ 37</span></b><span class="off lo">−27%</span></div><div class="psub">pagamento único • acesso na hora pelo e-mail</div>
+    <div class="cdl lo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg><span>Preço de lançamento: até 31/12, com 4 bônus · termina em <span class="cd">—</span></span></div></div>
+  <a class="btn js-buy " href="https://pay.hotmart.com/L109064554P"><span>Quero cobrar o preço certo →</span></a><p class="micro"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</span></p></div>
+  <div class="cwrap"><img class="hp hp1" src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=230&h=290&q=70" srcset="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=230&h=290&q=70 1x, https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=460&h=580&q=60 2x" width="230" height="290" loading="lazy" decoding="async" alt="Bolo de chocolate com cobertura escorrida"><img class="hp hp2" src="https://images.unsplash.com/photo-1630953899906-d16511a72558?auto=format&fit=crop&w=210&h=230&q=70" srcset="https://images.unsplash.com/photo-1630953899906-d16511a72558?auto=format&fit=crop&w=210&h=230&q=70 1x, https://images.unsplash.com/photo-1630953899906-d16511a72558?auto=format&fit=crop&w=420&h=460&q=60 2x" width="210" height="230" loading="lazy" decoding="async" alt="Docinhos de chocolate">
+  <div class="calc" id="calc"><div class="ch"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><div><h3>Faça o teste com um doce seu</h3></div></div><p class="s">Grátis e sem cadastro. Use os números da última receita que você fez.</p>
     <label for="c0">Quanto gastou de ingredientes e embalagem (R$)</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="43">
     <div class="grid2"><div><label for="c1">Quanto tempo levou, contando a limpeza (minutos)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
     <div><label for="c2">Quantas unidades ou fatias rende</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
     <label for="c3">Quanto você cobra hoje por unidade (R$)</label><input id="c3" type="number" inputmode="decimal" min="0" step="any" value="90">
     <div class="res"><div class="a"><small>Preço justo por unidade</small><strong id="o1">—</strong></div><div class="b" id="bx"><small id="o2l">Ficando na mesa</small><strong id="o2">—</strong><small id="o3">em cada unidade</small></div></div>
-    <p class="xtra" id="xt"></p><p class="n">O teste usa um salário de R$ 2.500 por mês, R$ 642 de custos fixos, 5% de perdas, 20% de lucro e 4% de maquininha. Na planilha, esses números são os seus.</p></div>
+    <p class="xtra" id="xt"></p><p class="n">O teste usa um salário de R$ 2.500 por mês, R$ 642 de custos fixos, 5% de perdas, 20% de lucro e 4% de maquininha. Na planilha, esses números são os seus.</p></div></div>
 </header>
 </div>
-<section class="vsl" id="vsl" hidden><div class="wrap"><div class="box rv"><h3>Assista: a conta do bolo em 1 minuto</h3>
-  <video id="vv" controls playsinline preload="metadata" data-poster="vsl-poster-pt.jpg" data-src="vsl-pt.mp4" data-src-v="vsl-pt-v.mp4" data-poster-v="vsl-poster-pt-v.jpg"></video></div></div></section>
-<section class="story" id="story"><div class="stage"><div class="wrap">
-  <div class="kicker">A conta que quase ninguém faz</div><h2>Quanto custa de verdade um bolo de chocolate de 2 kg?</h2><p class="intro">Vamos fazer a conta de um bolo de chocolate de 2 kg, vendido a R$ 90. <span class="hint" id="hint">Role devagar ↓</span></p>
-  <div class="ln" data-i="0"><span>+ Ingredientes e caixa<small>É a parte que todo mundo lembra.</small></span><b>R$ 51,50</b></div><div class="ln" data-i="1"><span>+ Gás, luz e MEI<small>O forno ligado também entra na conta.</small></span><b>R$ 12,04</b></div><div class="ln" data-i="2"><span>+ Suas 3 horas de trabalho<small>Seu tempo é o ingrediente mais caro.</small></span><b>R$ 46,88</b></div><div class="ln" data-i="3"><span>+ Perdas<small>O que fica na panela e no bico de confeitar.</small></span><b>R$ 2,58</b></div>
+<div class="strip" aria-hidden="true"><div class="tr"><img class="" src="https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1630953900113-ab915924aab2?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1709195902163-7eee13e78970?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1702982852429-e0d0b27eb990?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""><img class="" src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=250&h=180&q=70" srcset="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=250&h=180&q=70 1x, https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=500&h=360&q=60 2x" width="250" height="180" loading="lazy" decoding="async" alt=""></div></div>
+<section class="vsl" id="vsl" hidden><div class="wrap"><div class="vh rv"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> Assista: a conta do bolo em 1 minuto</div><h2>Assista antes de decidir</h2><p>Um bolo de verdade, a conta inteira, sem enrolação.</p></div>
+  <div class="yt rv" id="yt"><button class="ytb" id="ytb" type="button" aria-label="Assistir ao vídeo: A conta do bolo em 1 minuto">
+    <img src="vsl-thumb-pt.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+    <span class="ytt"><span class="ava"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg></span><span>A conta do bolo em 1 minuto</span></span><span class="ytp"></span><span class="ytd">1:28</span></button>
+  <video id="vv" controls playsinline preload="none" data-src="vsl-pt.mp4" hidden></video></div></div></section>
+</div>
+<div class="wv" style="background:#FFF6EC" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 38C240 0 520 0 760 26S1220 66 1440 24V64H0Z"/></svg></div>
+<section class="sec white"><div class="wrap pains rv" id="pains"><div class="kicker">Hoje, sem o número certo</div><h2>Talvez você reconheça alguma destas cenas</h2>
+  <ul class="pgrid"><li><span class="ib"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></span><span>Você olha o preço das outras confeiteiras e copia, torcendo para fechar a conta.</span></li><li><span class="ib"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tired"/></svg></span><span>O fim de semana inteiro no fogão, e no fim do mês o dinheiro some.</span></li><li><span class="ib"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span><span>Você soma o leite condensado e o chocolate, mas o gás, a caixa e as suas horas ficam de fora.</span></li><li><span class="ib"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bubble"/></svg></span><span>O cliente diz “tá caro” e você baixa o preço antes de pensar.</span></li><li><span class="ib"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scooter"/></svg></span><span>O iFood leva a comissão, e você vende pelo mesmo preço do WhatsApp.</span></li></ul>
+  <p class="after"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whisk"/></svg><span>Nada disso é falta de talento. É falta de um número claro. E número claro se resolve em 15 minutos.</span></p></div></section>
+<div class="wv" style="background:#FFFFFF" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#3B2418" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div>
+<section class="story pin" id="story"><div class="stage"><div class="wrap">
+  <div class="kicker">A conta que quase ninguém faz</div><h2>Quanto custa de verdade um bolo de chocolate de 2&nbsp;kg?</h2><p class="intro">Vamos fazer a conta de um bolo de chocolate de 2 kg, vendido a R$ 90. <span class="ph" id="hint">Role devagar ↓</span></p>
+  <div class="ln" data-i="0"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-slice"/></svg><span style="display:block">+ Ingredientes e caixa<small>É a parte que todo mundo lembra.</small></span></span><b>R$ 51,50</b></div><div class="ln" data-i="1"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg><span style="display:block">+ Gás, luz e MEI<small>O forno ligado também entra na conta.</small></span></span><b>R$ 12,04</b></div><div class="ln" data-i="2"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span style="display:block">+ Suas 3 horas de trabalho<small>Seu tempo é o ingrediente mais caro.</small></span></span><b>R$ 46,88</b></div><div class="ln" data-i="3"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whisk"/></svg><span style="display:block">+ Perdas<small>O que fica na panela e no bico de confeitar.</small></span></span><b>R$ 2,58</b></div>
   <div class="tot"><span>= Custo real</span><b id="tot">R$ 0,00</b></div>
   <div class="vd bt" id="bt">Vendido a R$ 90, esse bolo custa para você mais do que rende.</div>
   <div class="pr" id="pr"><small>Preço justo</small><b id="prv">R$ 148,68</b></div>
-  <div class="vd" id="vd">São R$ 58,68 por bolo. Num exemplo de 8 bolos por mês, R$ 469,44 que já são seus.</div>
-  <div class="vd cl" id="cl">Ninguém erra de propósito. A conta é que nunca foi feita inteira. Agora ela está aqui.</div>
+  <div class="vd cl" id="cl">Ninguém erra de propósito. A conta é que nunca foi feita inteira. Agora ela está aqui. <b style="color:#FFD4DB">E isso é só um bolo. Continue rolando ↓</b></div>
 </div></div></section>
-<section class="band"><div class="wrap pains rv" id="pains"><h2>Talvez você reconheça alguma destas cenas</h2><ul><li>Você olha o preço das outras confeiteiras e copia, torcendo para fechar a conta.</li><li>O fim de semana inteiro no fogão, e no fim do mês o dinheiro some.</li><li>Você soma o leite condensado e o chocolate, mas o gás, a caixa e as suas horas ficam de fora.</li><li>O cliente diz “tá caro” e você baixa o preço antes de pensar.</li><li>O iFood leva a comissão, e você vende pelo mesmo preço do WhatsApp.</li></ul><p class="after">Nada disso é falta de talento. É falta de um número claro. E número claro se resolve em 15 minutos.</p></div></section>
-<section class="band"><div class="wrap"><div class="rv"><div class="kicker">Por dentro do kit</div><h2>O painel que mostra onde o dinheiro está escapando</h2><p class="lead" style="max-width:720px;margin-bottom:26px">Cadastre seus ingredientes uma vez. Cada receita vira uma ficha técnica que calcula sozinha o custo, o preço por unidade, o lucro e o preço para app de entrega. No painel, o que está abaixo do preço aparece em vermelho, com o valor exato da diferença.</p></div>
+<div class="wv" style="background:#3B2418" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFF6EC" d="M0 38C240 0 520 0 760 26S1220 66 1440 24V64H0Z"/></svg></div>
+<section class="sa pin" id="sa"><div class="stage"><div class="wrap"><div class="g">
+  <div><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg> Agora, com o preço justo</div><h2>O mesmo bolo, rendendo o que vale</h2><p class="sub">Mesma receita, mesmas horas, mesmo forno. Só o preço muda.</p>
+    <div class="st3"><div class="st" id="sa1"><small>Preço do bolo</small><b id="sav1">R$ 90,00</b></div>
+    <div class="st mx" id="sa2"><small>A mais em cada bolo</small><b id="sav2">+R$ 0,00</b></div>
+    <div class="st k" id="sa3"><small>No mês, com 8 bolos</small><b id="sav3">+R$ 0,00</b></div></div>
+    <div class="vd" id="sacl">Não é cobrar caro. É parar de pagar para trabalhar.</div></div>
+  <div><svg class="sasvg" viewBox="0 0 440 330" role="img" aria-label="O mesmo bolo, rendendo o que vale">
+    <circle cx="158" cy="165" r="134" fill="#FFFDF8" stroke="#EBDCCB" stroke-width="2"/><circle cx="158" cy="165" r="122" fill="none" stroke="#F7E9DA" stroke-width="2"/><g class="sl" data-dx="0.3827" data-dy="-0.9239"><path d="M158 165L158.0 53.0A112 112 0 0 1 237.2 85.8Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L158.0 60.0A105 105 0 0 1 232.2 90.8Z" fill="#82502F"/>
+      <path d="M158.0 66.0A99 99 0 0 1 228.0 95.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="195.9" cy="73.5" r="6.5" fill="#4A2A1A"/><circle cx="193.9" cy="71.5" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="176.0" cy="121.5" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(187.1 94.8)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="0.9239" data-dy="-0.3827"><path d="M158 165L237.2 85.8A112 112 0 0 1 270.0 165.0Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L232.2 90.8A105 105 0 0 1 263.0 165.0Z" fill="#82502F"/>
+      <path d="M228.0 95.0A99 99 0 0 1 257.0 165.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="249.5" cy="127.1" r="6.5" fill="#4A2A1A"/><circle cx="247.5" cy="125.1" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="201.5" cy="147.0" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(228.2 135.9)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="0.9239" data-dy="0.3827"><path d="M158 165L270.0 165.0A112 112 0 0 1 237.2 244.2Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L263.0 165.0A105 105 0 0 1 232.2 239.2Z" fill="#82502F"/>
+      <path d="M257.0 165.0A99 99 0 0 1 228.0 235.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="249.5" cy="202.9" r="6.5" fill="#4A2A1A"/><circle cx="247.5" cy="200.9" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="201.5" cy="183.0" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(228.2 194.1)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="0.3827" data-dy="0.9239"><path d="M158 165L237.2 244.2A112 112 0 0 1 158.0 277.0Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L232.2 239.2A105 105 0 0 1 158.0 270.0Z" fill="#82502F"/>
+      <path d="M228.0 235.0A99 99 0 0 1 158.0 264.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="195.9" cy="256.5" r="6.5" fill="#4A2A1A"/><circle cx="193.9" cy="254.5" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="176.0" cy="208.5" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(187.1 235.2)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="-0.3827" data-dy="0.9239"><path d="M158 165L158.0 277.0A112 112 0 0 1 78.8 244.2Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L158.0 270.0A105 105 0 0 1 83.8 239.2Z" fill="#82502F"/>
+      <path d="M158.0 264.0A99 99 0 0 1 88.0 235.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="120.1" cy="256.5" r="6.5" fill="#4A2A1A"/><circle cx="118.1" cy="254.5" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="140.0" cy="208.5" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(128.9 235.2)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="-0.9239" data-dy="0.3827"><path d="M158 165L78.8 244.2A112 112 0 0 1 46.0 165.0Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L83.8 239.2A105 105 0 0 1 53.0 165.0Z" fill="#82502F"/>
+      <path d="M88.0 235.0A99 99 0 0 1 59.0 165.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="66.5" cy="202.9" r="6.5" fill="#4A2A1A"/><circle cx="64.5" cy="200.9" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="114.5" cy="183.0" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(87.8 194.1)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="-0.9239" data-dy="-0.3827"><path d="M158 165L46.0 165.0A112 112 0 0 1 78.8 85.8Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L53.0 165.0A105 105 0 0 1 83.8 90.8Z" fill="#82502F"/>
+      <path d="M59.0 165.0A99 99 0 0 1 88.0 95.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="66.5" cy="127.1" r="6.5" fill="#4A2A1A"/><circle cx="64.5" cy="125.1" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="114.5" cy="147.0" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(87.8 135.9)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g><g class="sl" data-dx="-0.3827" data-dy="-0.9239"><path d="M158 165L78.8 85.8A112 112 0 0 1 158.0 53.0Z" fill="#6B3E26" stroke="#3B2418" stroke-width="1.5"/>
+      <path d="M158 165L83.8 90.8A105 105 0 0 1 158.0 60.0Z" fill="#82502F"/>
+      <path d="M88.0 95.0A99 99 0 0 1 158.0 66.0" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <circle cx="120.1" cy="73.5" r="6.5" fill="#4A2A1A"/><circle cx="118.1" cy="71.5" r="2" fill="#fff" opacity=".25"/>
+      <circle cx="140.0" cy="121.5" r="5" fill="#D9465F"/>
+      <g class="tg" transform="translate(128.9 94.8)"><rect x="-31" y="-14" width="62" height="28" rx="9" class="tgb"/><text y="5.5" text-anchor="middle" class="tgt">11,25</text></g></g>
+    <text x="158" y="322" text-anchor="middle" class="jl" style="fill:#7A6A5E">R$ por fatia · 8 fatias</text>
+    <defs><clipPath id="jc"><path d="M338 112c0-6 4-10 10-10h64c6 0 10 4 10 10v170c0 10-8 18-18 18h-48c-10 0-18-8-18-18Z"/></clipPath></defs>
+    <rect x="346" y="82" width="68" height="20" rx="6" fill="#E9A15A"/><rect x="342" y="98" width="76" height="8" rx="4" fill="#D08A45"/>
+    <path d="M338 112c0-6 4-10 10-10h64c6 0 10 4 10 10v170c0 10-8 18-18 18h-48c-10 0-18-8-18-18Z" fill="#F4FBF7" stroke="#A8DCC6" stroke-width="3"/>
+    <g clip-path="url(#jc)"><g id="jf" transform="translate(0 200)"><rect x="330" y="100" width="100" height="210" fill="#F2C14E"/>
+      <ellipse cx="352" cy="108" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="380" cy="108" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="408" cy="108" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="366" cy="130" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="394" cy="130" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="422" cy="130" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="352" cy="152" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="380" cy="152" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="408" cy="152" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="366" cy="174" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="394" cy="174" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="422" cy="174" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="352" cy="196" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="380" cy="196" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="408" cy="196" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="366" cy="218" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="394" cy="218" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="422" cy="218" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="352" cy="240" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="380" cy="240" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="408" cy="240" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="366" cy="262" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="394" cy="262" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="422" cy="262" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="352" cy="284" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="380" cy="284" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/><ellipse cx="408" cy="284" rx="15" ry="6" fill="none" stroke="#D9A23A" stroke-width="2"/></g></g>
+    <rect x="348" y="122" width="8" height="140" rx="4" fill="#fff" opacity=".75"/>
+    <text x="380" y="322" text-anchor="middle" class="jl">fica com você</text>
+    <g class="cn"><use href="#i-coin" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-note" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-coin" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-coin" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-note" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-coin" x="-15" y="-15" width="30" height="30"/></g><g class="cn"><use href="#i-coin" x="-15" y="-15" width="30" height="30"/></g>
+  </svg></div></div></div></div></section>
+<div class="wv" style="background:#FFF6EC" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#EEF7F1" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div>
+<section class="sb pin" id="sb"><div class="stage"><div class="wrap">
+  <div class="center"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg> Depois do preço certo</div><h2>Um negócio que flui, do pedido ao lucro</h2><p class="sub">Sem chute, sem desconto no susto, sem fim de mês misterioso.</p></div>
+  <div class="flow"><div class="stn"><div class="sn" data-i="0"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><p>Pedido no WhatsApp</p></div><div class="sn" data-i="1"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg></div><p>Orçamento em 1 minuto</p></div><div class="sn" data-i="2"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-money"/></svg></div><p>Sinal de 50% recebido</p></div><div class="sn" data-i="3"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-oven"/></svg></div><p>Produção tranquila</p></div><div class="sn" data-i="4"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><p>Entrega</p></div><div class="sn" data-i="5"><div class="c"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg></div><p>Lucro no bolso</p></div></div>
+    <div class="belt" id="belt"><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div><div class="bx"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></div></div></div>
+  <div class="sbg"><div class="card acard"><div class="num" id="sbn">1</div><div class="t" id="sbt"><h3>Pedido no WhatsApp</h3><p>Cliente pede um bolo para sábado. Você já sabe o preço, sem chute.</p></div></div>
+    <div class="card meter"><small>Seu mês (exemplo: 8 bolos)</small><div class="mbar"><i id="mb"></i></div>
+      <div class="mrow"><span class="mcount"><span id="mc">0</span>/8 bolos entregues</span></div>
+      <div class="mrow"><span>Faturado</span><b id="mr">R$ 0,00</b></div><div class="mrow k"><span>Seu salário + lucro</span><b id="mk">R$ 0,00</b></div></div></div>
+</div></div></section>
+<div class="wv" style="background:#EEF7F1" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 38C240 0 520 0 760 26S1220 66 1440 24V64H0Z"/></svg></div>
+<section class="sec white"><div class="wrap"><div class="rv"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sheet"/></svg> Por dentro do kit</div><h2>O painel que mostra onde o dinheiro está escapando</h2><p class="sub">Cadastre seus ingredientes uma vez. Cada receita vira uma ficha técnica que calcula sozinha o custo, o preço por unidade, o lucro e o preço para app de entrega. No painel, o que está abaixo do preço aparece em vermelho, com o valor exato da diferença.</p></div>
   <div class="prod">
     <div><div class="xl rv" id="xl"><div class="top"><i></i><i></i><i></i><span>Planilha-Preco-Certo.xlsx</span></div>
       <div class="fx"><em>fx</em><span>=I14/(1-Margem-TaxaCartao)</span></div>
@@ -187,30 +474,65 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100p
       <div class="tabs"><span>Comece aqui</span><span class="on">Painel</span><span>Configurações</span><span>Ingredientes</span><span>Receita 01</span></div></div>
       <p class="legend">Em vermelho: quanto você deixava na mesa por unidade. No brigadeiro, R$ 0,64 parece pouco. No cento, são R$ 64.</p></div>
     <div><div class="pdf rv" id="pdf"><div class="pg p1"><b>O Guia do Preço Certo</b><ol><li>Por que quase toda confeiteira cobra errado</li><li>A fórmula do preço certo</li><li>Use a planilha em 15 minutos</li><li>Como subir o preço sem perder cliente</li><li>Respostas prontas para “tá caro”</li><li>iFood e apps de entrega</li></ol></div>
-      <div class="pg cv"><small style="letter-spacing:.14em;font-weight:800;color:#F2A9B5;font-size:9px">CONFEITARIA QUE DÁ LUCRO</small><div class="f">O Guia do Preço Certo</div><i></i></div></div>
+      <div class="pg cv"><small style="letter-spacing:.14em;font-weight:800;color:#F2A9B5;font-size:9px">CONFEITARIA QUE DÁ LUCRO</small><div class="f">O Guia do Preço Certo</div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg></div></div>
       <div class="cap">Guia em PDF + 8 respostas prontas</div><p class="legend" style="text-align:center">E quando o preço certo aparecer, vem a pergunta: “e se o cliente achar caro?”. O guia responde, com 8 mensagens prontas para o WhatsApp.</p></div>
   </div></div></section>
-<section class="band"><div class="wrap chat"><div class="rv"><h2>A frase que você não vai mais temer</h2><p class="lead">Resposta tirada do guia: sem baixar o preço, sem perder o cliente.</p><div style="margin-top:22px"><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Quero o Kit Preço Certo →</a></div></div>
+<div class="wv" style="background:#FFFFFF" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFF6EC" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div>
+<section class="sec cream"><div class="wrap chat"><div class="rv"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bubble"/></svg> WhatsApp</div><h2>A frase que você não vai mais temer</h2><p class="lead">Resposta tirada do guia: sem baixar o preço, sem perder o cliente.</p><div style="margin-top:24px"><a class="btn js-buy " href="https://pay.hotmart.com/L109064554P"><span>Quero o Kit Preço Certo →</span></a></div></div>
   <div class="phone rv" id="phone"><div class="hd"><i></i><div>Cliente<small>online</small></div></div>
     <div class="msgs"><div class="m in">Oi! Quanto sai o cento de brigadeiro?</div><div class="m out">R$ 214 o cento 💕 Feito com chocolate nobre, enrolado no dia da entrega.</div><div class="m in">Nossa, tá caro 😬</div><div class="m out">Entendo! Se ficar acima do que você planejou, monto meio cento, que cabe no orçamento. Quer?</div><div class="m in">Quero! Fechado 😍</div><div class="typing" id="typ"><b></b><b></b><b></b></div></div></div>
 </div></section>
-<section class="band value"><div class="wrap rv" style="max-width:760px;text-align:center"><h2>Quanto vale saber o preço certo?</h2><p class="lead" style="margin:0 auto 18px">No exemplo, um único bolo de 2 kg deixa R$ 58,68 na mesa. O kit custa R$ 27, uma vez, e serve para todas as receitas que você fizer daqui para frente.</p>
-  <div class="vs"><div><small>Na mesa</small><b>R$ 58,68</b></div><span>vs</span><div class="k"><small>Kit Preço Certo</small><b>R$ 27</b></div></div>
-  <p class="legend">Valores de exemplo com preços de dez/2026. O seu resultado depende dos seus custos.</p><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Quero cobrar o preço certo →</a></div></section>
-<section class="band"><div class="wrap"><h2 class="rv">Tudo o que chega no seu e-mail</h2><div class="cards stag rv"><div class="card"><div class="ic">1</div><b>Planilha Preço Certo</b><p>Excel e Google Planilhas, no computador ou no celular. Você preenche as células amarelas e o resto se calcula.</p></div><div class="card"><div class="ic">2</div><b>12 fichas técnicas</b><p>3 já preenchidas como exemplo (bolo de 2 kg, cento de brigadeiro, bolo de pote) e 9 prontas para as suas receitas.</p></div><div class="card"><div class="ic">3</div><b>Painel “dinheiro na mesa”</b><p>Mostra, doce por doce, quanto falta no seu preço. Em vermelho, para não passar despercebido.</p></div><div class="card"><div class="ic">4</div><b>Preço separado para iFood e apps</b><p>A comissão do app entra no preço, não no seu bolso.</p></div><div class="card"><div class="ic">5</div><b>Guia do Preço Certo (PDF)</b><p>A fórmula sem complicação, 7 jeitos de subir o preço sem perder cliente e uma política de encomendas pronta para copiar.</p></div><div class="card"><div class="ic">6</div><b>8 respostas prontas de WhatsApp</b><p>Para “tá caro”, pedido de desconto, sinal de 50%, cliente que sumiu e aviso de reajuste.</p></div></div>
-<div style="margin-top:28px"><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Quero cobrar o preço certo →</a></div><p class="micro">15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</p></div></section>
-<section class="band"><div class="wrap"><h2 class="rv">Do pagamento ao primeiro preço certo</h2><ol class="steps stag rv"><li>Você paga por Pix ou cartão, e o acesso chega no seu e-mail em instantes.</li><li>Abre no Excel ou no Google Planilhas, até pelo celular.</li><li>Preenche seus custos uma vez. Leva uns 15 minutos.</li><li>Vê o preço justo de cada doce e decide, com calma, como e quando reajustar.</li></ol></div></section>
-<section class="band"><div class="wrap"><div class="guar rv"><div class="seal">15</div><div><h2>15 dias para testar com as suas receitas</h2><p>Use a planilha nos seus doces. Se ela não te ajudar, peça o reembolso em até 15 dias pela própria Hotmart e receba 100% do valor. Sem precisar explicar.</p></div></div></div></section>
-<section class="band"><div class="wrap" style="max-width:760px"><h2 class="rv">Perguntas que costumam aparecer</h2><details><summary>Eu não sei mexer em Excel. Vou conseguir?</summary><p>Vai. Você só digita nas células amarelas; as fórmulas já estão prontas e protegidas para não apagar sem querer.</p></details><details><summary>Funciona no celular?</summary><p>Sim, no app gratuito do Google Planilhas ou do Excel.</p></details><details><summary>Faço salgados, marmitas, doces finos. Serve?</summary><p>Serve. Você cadastra qualquer ingrediente ou embalagem e monta a ficha técnica de qualquer receita.</p></details><details><summary>E se eu aumentar o preço e perder clientes?</summary><p>Você não precisa aumentar tudo de uma vez. O guia mostra 7 formas de reajustar com cuidado e traz as mensagens prontas para avisar os clientes.</p></details><details><summary>Já existe calculadora grátis na internet. Por que pagar?</summary><p>A calculadora desta página é grátis e é sua para usar. A planilha vai além: guarda todos os seus ingredientes, calcula 12 receitas, o preço para app e o painel. E o guia cuida da parte difícil, que é conversar com o cliente.</p></details><details><summary>Como recebo?</summary><p>Pelo e-mail, logo após a aprovação do pagamento. No Pix, isso leva instantes.</p></details><details><summary>É mensalidade?</summary><p>Não. Você paga uma vez e a planilha é sua.</p></details></div></section>
-<section class="final"><div class="wrap rv"><h2>Seu trabalho já tem valor. Agora o preço também vai ter.</h2><p>Faça a conta uma vez, do jeito certo, e use para sempre. Com 15 dias de garantia, o risco de testar é zero.</p><div class="price" style="justify-content:center"><b>R$ 27</b><span>pagamento único • acesso na hora pelo e-mail</span></div><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Quero cobrar o preço certo →</a><p class="micro">15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</p></div></section>
-<footer class="wrap">Preço Certo • Produto digital entregue pela Hotmart. Os valores de exemplo são ilustrativos; os resultados dependem dos seus custos.</footer>
-<div class="sticky" id="sticky"><a class="btn js-buy" href="https://pay.hotmart.com/L109064554P">Cobrar o preço certo • R$ 27 →</a></div>
+<div class="lo"><div class="wv" style="background:#FFF6EC" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#3B2418" d="M0 38C240 0 520 0 760 26S1220 66 1440 24V64H0Z"/></svg></div>
+<section class="sec dark" id="bonus"><div class="wrap"><div class="center rv"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg> Bônus de lançamento</div><h2>4 bônus para vender com o preço certo</h2><p class="sub">Saber o preço é o começo. Estes bônus ajudam a orçar, mostrar e anunciar esse preço sem medo.</p></div>
+  <div class="bgrid stag rv"><article class="bc"><div class="bimg"><div class="phd"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculadora de Orçamento de Festa</span></div>
+    <img src="img/bonus/pt-b1.png" width="800" height="600" loading="lazy" decoding="async" alt="Calculadora de Orçamento de Festa" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="bt2"><span class="blab">BÔNUS 1</span><h3>Calculadora de Orçamento de Festa</h3><p>Digite o número de convidados e ela calcula quantos kg de bolo e quantos centos de docinhos, o valor total com os seus preços certos e o sinal de 50%. A mensagem para o WhatsApp sai pronta.</p></div></article><article class="bc"><div class="bimg"><div class="phd"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Cardápio de Preços Pronto</span></div>
+    <img src="img/bonus/pt-b2.png" width="800" height="600" loading="lazy" decoding="async" alt="Cardápio de Preços Pronto" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="bt2"><span class="blab">BÔNUS 2</span><h3>Cardápio de Preços Pronto</h3><p>Monta sozinho o seu cardápio com os preços certos, pronto para tirar print e mandar no WhatsApp.</p></div></article><article class="bc"><div class="bimg"><div class="phd"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><span>Plano Reajuste em 7 Dias (PDF)</span></div>
+    <img src="img/bonus/pt-b3.png" width="800" height="600" loading="lazy" decoding="async" alt="Plano Reajuste em 7 Dias (PDF)" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="bt2"><span class="blab">BÔNUS 3</span><h3>Plano Reajuste em 7 Dias (PDF)</h3><p>O que fazer em cada dia para subir os preços sem perder cliente, com o aviso de reajuste pronto.</p></div></article><article class="bc"><div class="bimg"><div class="phd"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caption"/></svg><span>30 Legendas que Vendem (PDF)</span></div>
+    <img src="img/bonus/pt-b4.png" width="800" height="600" loading="lazy" decoding="async" alt="30 Legendas que Vendem (PDF)" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="bt2"><span class="blab">BÔNUS 4</span><h3>30 Legendas que Vendem (PDF)</h3><p>Textos prontos para post e status: lançamento de sabor, agenda aberta, datas comemorativas e bastidores.</p></div></article></div>
+  <p class="bnote rv"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg><span>Os 4 bônus vêm no mesmo download do kit, sem cadastro extra. Válidos para compras até 31/12.</span></p></div></section>
+<div class="wv" style="background:#3B2418" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFF6EC" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div></div>
+<section class="sec cream" id="oferta"><div class="wrap"><div class="center rv"><div class="kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg> A oferta</div><h2>Tudo o que você leva hoje</h2></div>
+  <div class="offer rv"><div class="okit"><div class="phd"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sheet"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pdf"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><img class="lo" src="img/bonus/pt-kit.png" width="1200" height="900" loading="lazy" decoding="async" alt="Quero o Kit Preço Certo" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+  <div class="obody">
+    <div class="olist"><h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg> O kit</h3><ul><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sheet"/></svg><div><b>Planilha Preço Certo</b><span>Excel e Google Planilhas, no computador ou no celular. Você preenche as células amarelas e o resto se calcula.</span></div></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bill"/></svg><div><b>12 fichas técnicas</b><span>3 já preenchidas como exemplo (bolo de 2 kg, cento de brigadeiro, bolo de pote) e 9 prontas para as suas receitas.</span></div></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><div><b>Painel “dinheiro na mesa”</b><span>Mostra, doce por doce, quanto falta no seu preço. Em vermelho, para não passar despercebido.</span></div></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scooter"/></svg><div><b>Preço separado para iFood e apps</b><span>A comissão do app entra no preço, não no seu bolso.</span></div></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pdf"/></svg><div><b>Guia do Preço Certo (PDF)</b><span>A fórmula sem complicação, 7 jeitos de subir o preço sem perder cliente e uma política de encomendas pronta para copiar.</span></div></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><b>8 respostas prontas de WhatsApp</b><span>Para “tá caro”, pedido de desconto, sinal de 50%, cliente que sumiu e aviso de reajuste.</span></div></li></ul>
+      <div class="lo"><h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg> Bônus de lançamento</h3><ul><li class="bo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><div><b data-l="BÔNUS 1">Calculadora de Orçamento de Festa</b><span>Digite o número de convidados e ela calcula quantos kg de bolo e quantos centos de docinhos, o valor total com os seus preços certos e o sinal de 50%. A mensagem para o WhatsApp sai pronta.</span></div></li><li class="bo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><div><b data-l="BÔNUS 2">Cardápio de Preços Pronto</b><span>Monta sozinho o seu cardápio com os preços certos, pronto para tirar print e mandar no WhatsApp.</span></div></li><li class="bo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><div><b data-l="BÔNUS 3">Plano Reajuste em 7 Dias (PDF)</b><span>O que fazer em cada dia para subir os preços sem perder cliente, com o aviso de reajuste pronto.</span></div></li><li class="bo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caption"/></svg><div><b data-l="BÔNUS 4">30 Legendas que Vendem (PDF)</b><span>Textos prontos para post e status: lançamento de sabor, agenda aberta, datas comemorativas e bastidores.</span></div></li></ul></div></div>
+    <div class="oprice"><div class="reg lo">Preço normal: <s>R$ 37</s></div>
+      <div class="now"><small class="lo">Hoje</small><b><span class="lo">R$ 27</span><span class="ao">R$ 37</span></b></div><div class="ps">pagamento único • acesso na hora pelo e-mail</div>
+      <div class="lo"><div class="cdt">O preço de lançamento e os 4 bônus terminam em</div><div class="cdb"><div><b data-u="0">--</b><small>dias</small></div><div><b data-u="1">--</b><small>horas</small></div><div><b data-u="2">--</b><small>min</small></div><div><b data-u="3">--</b><small>seg</small></div></div><p class="cdz">Até 31/12 às 23:59 (horário de Brasília). Depois, o kit passa a custar R$ 37, sem os bônus.</p></div>
+      <p class="anc">Um único bolo do exemplo já deixa R$ 58,68 na mesa. O kit inteiro custa menos da metade disso.</p></div>
+    <div class="loss"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg><span>Cada mês no preço antigo são <b>R$ 469,44</b> que ficam na mesa (exemplo de 8 bolos).</span></div>
+    <div class="guar rv"><div class="seal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+<path d="M119.0 60.0L112.2 74.0L111.1 89.5L98.2 98.2L89.5 111.1L74.0 112.2L60.0 119.0L46.0 112.2L30.5 111.1L21.8 98.2L8.9 89.5L7.8 74.0L1.0 60.0L7.8 46.0L8.9 30.5L21.8 21.8L30.5 8.9L46.0 7.8L60.0 1.0L74.0 7.8L89.5 8.9L98.2 21.8L111.1 30.5L112.2 46.0Z" fill="#2E8B6E"/>
+<circle cx="60" cy="60" r="46" fill="#fff"/><circle cx="60" cy="60" r="41" fill="none" stroke="#A8DCC6" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="60" y="68" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="40" fill="#3B2418">15</text><text x="60" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#2E8B6E">DIAS</text></svg></div><div><h3>15 dias para testar com as suas receitas</h3><p>Use a planilha nos seus doces. Se ela não te ajudar, peça o reembolso em até 15 dias pela própria Hotmart e receba 100% do valor. Sem precisar explicar.</p></div></div>
+    <a class="btn js-buy big" href="https://pay.hotmart.com/L109064554P"><span>Quero cobrar o preço certo →</span></a><p class="micro" style="justify-content:center;margin-left:auto;margin-right:auto"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</span></p>
+    <div class="shop"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Compra segura pela Hotmart</div>
+    <p class="ident">Para a confeiteira que decidiu cobrar o que vale.</p>
+  </div></div></div></section>
+<div class="wv" style="background:#FFF6EC" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 38C240 0 520 0 760 26S1220 66 1440 24V64H0Z"/></svg></div>
+<section class="sec white"><div class="wrap"><h2 class="rv">Como você recebe</h2><ol class="steps stag rv"><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><i>1</i>Você paga por Pix ou cartão, e o acesso chega no seu e-mail em instantes.</li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sheet"/></svg><i>2</i>Abre no Excel ou no Google Planilhas, até pelo celular.</li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><i>3</i>Preenche seus custos uma vez. Leva uns 15 minutos.</li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><i>4</i>Vê o preço justo de cada doce e decide, com calma, como e quando reajustar.</li></ol>
+  <div class="faq" style="margin-top:64px"><h2 class="rv">Perguntas que costumam aparecer</h2><details class=""><summary>Eu não sei mexer em Excel. Vou conseguir?</summary><p>Vai. Você só digita nas células amarelas; as fórmulas já estão prontas e protegidas para não apagar sem querer.</p></details><details class=""><summary>Funciona no celular?</summary><p>Sim, no app gratuito do Google Planilhas ou do Excel.</p></details><details class=""><summary>Faço salgados, marmitas, doces finos. Serve?</summary><p>Serve. Você cadastra qualquer ingrediente ou embalagem e monta a ficha técnica de qualquer receita.</p></details><details class=""><summary>E se eu aumentar o preço e perder clientes?</summary><p>Você não precisa aumentar tudo de uma vez. O guia mostra 7 formas de reajustar com cuidado e traz as mensagens prontas para avisar os clientes.</p></details><details class=""><summary>Já existe calculadora grátis na internet. Por que pagar?</summary><p>A calculadora desta página é grátis e é sua para usar. A planilha vai além: guarda todos os seus ingredientes, calcula 12 receitas, o preço para app e o painel. E o guia cuida da parte difícil, que é conversar com o cliente.</p></details><details class=""><summary>Como recebo?</summary><p>Pelo e-mail, logo após a aprovação do pagamento. No Pix, isso leva instantes.</p></details><details class=""><summary>É mensalidade?</summary><p>Não. Você paga uma vez e a planilha é sua.</p></details><details class="lo"><summary>Os bônus vêm junto?</summary><p>Sim. Os 4 bônus vêm no mesmo download do kit, para compras até 31/12 às 23:59 (horário de Brasília).</p></details><details class="lo"><summary>O preço vai mesmo mudar depois de 31/12?</summary><p>Vai. R$ 27 é o preço de lançamento e vale até 31/12 às 23:59 (horário de Brasília). Depois, o kit passa a custar R$ 37 e os bônus de lançamento saem da oferta.</p></details></div></div></section>
+<div class="wv" style="background:#FFFFFF" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#3B2418" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div>
+<section class="final dark"><div class="wrap rv"><div class="ficons"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-slice"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-brig"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-jar"/></svg></div><h2>Seu trabalho já tem valor. Agora o preço também vai ter.</h2><p>Faça a conta uma vez, do jeito certo, e use para sempre. Com 15 dias de garantia, o risco de testar é zero.</p>
+  <div class="fp"><s class="lo">R$ 37</s><span class="lo">R$ 27</span><span class="ao">R$ 37</span></div><a class="btn js-buy " href="https://pay.hotmart.com/L109064554P"><span>Quero cobrar o preço certo →</span></a><p class="micro" style="justify-content:center"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>15 dias de garantia: se não servir para você, a Hotmart devolve 100%.</span></p>
+  <p class="fcd lo">Preço de lançamento até 31/12 · termina em <span class="cd">—</span></p></div></section>
+<footer><p>Preço Certo • Produto digital entregue pela Hotmart. Os valores de exemplo são ilustrativos; os resultados dependem dos seus custos.</p><p>Fotos: <a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a> (Licença Unsplash). Ilustrações: Preço Certo.</p></footer>
+<div class="sticky" id="sticky"><a class="btn js-buy " href="https://pay.hotmart.com/L109064554P"><span>Cobrar o preço certo • <span class="lo">R$ 27</span><span class="ao">R$ 37</span> →</span></a><span class="sc lo">termina em <span class="cd">—</span></span></div>
 <script>
 (function(){
   var S=2500,H=160,F=642,PER=0.05,M=0.2,CARD=0.04,CUR="R$",NL="pt-BR",SP=true;
   var fmt=function(v){return CUR+(SP?' ':'')+v.toLocaleString(NL,{minimumFractionDigits:2,maximumFractionDigits:2})};
   var $=function(id){return document.getElementById(id)};
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  // contagem regressiva até o prazo fixo (não reinicia ao recarregar)
+  var U=["d","h","min","s"],root=document.documentElement,cds=document.querySelectorAll('.cd'),cbs=document.querySelectorAll('.cdb b');
+  var pad=function(n){return n<10?'0'+n:''+n};
+  function cd(){var ms=DL-Date.now();if(ms<=0){root.classList.add('exp');clearInterval(ci);return;}
+    var s=Math.floor(ms/1000),p=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    var txt=p[0]+U[0]+' '+pad(p[1])+U[1]+' '+pad(p[2])+U[2]+' '+pad(p[3])+U[3];
+    cds.forEach(function(e){e.textContent=txt});cbs.forEach(function(e){var i=+e.dataset.u;e.textContent=i?pad(p[i]):p[0]});}
+  var ci=setInterval(cd,1000);cd();
   // calculadora
   var g=function(i){var v=parseFloat(String($('c'+i).value).replace(',','.'));return isFinite(v)?v:0};
   var T=["Preço justo por unidade","Ficando na mesa","em cada unidade","Seu preço está saudável","paga custos, seu tempo e o lucro"],X={"month":"Se vender {n} por mês, são {v} que poderiam ficar com você.","nextStep":"Esse foi um doce. A planilha faz essa conta para todas as suas receitas, de uma vez.","healthyNext":"Ótimo sinal. Agora confira os outros doces: é comum um deles esconder a diferença."};
@@ -227,14 +549,17 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100p
   for(var i=0;i<4;i++)$('c'+i).addEventListener('input',run);run();
   // repassa UTMs / src da campanha para o checkout
   var q=location.search.slice(1);if(q){document.querySelectorAll('.js-buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+q;});}
-  // vídeo: só aparece se o arquivo existir
-  var vs=$('vsl'),vv=$('vv');
-  if(location.protocol.indexOf('http')===0){var mv=window.matchMedia('(max-width:700px)').matches,src=mv?vv.dataset.srcV:vv.dataset.src;fetch(src,{method:'HEAD'}).then(function(r){if(!r.ok)return;if(mv){vv.classList.add('v');vv.parentNode.classList.add('vb');}vv.poster=mv?vv.dataset.posterV:vv.dataset.poster;vv.src=src;vs.hidden=false}).catch(function(){});}
+  // teste A/B da manchete: metade vê a B; a venda chega na Hotmart com sck=h1A ou h1B
+  (function(){var h=document.getElementById('h1');if(!h||!h.dataset.b)return;var v;try{v=localStorage.getItem('pc_h1')}catch(e){}if(v!=='A'&&v!=='B'){v=Math.random()<.5?'A':'B';try{localStorage.setItem('pc_h1',v)}catch(e){}}if(v==='B')h.textContent=h.dataset.b;if(/(^|&)sck=/.test(q))return;document.querySelectorAll('.js-buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'sck=h1'+v;});})();
+  // vídeo: só aparece se o arquivo existir; capa estilo YouTube, clique para tocar
+  var vs=$('vsl'),vv=$('vv'),yb=$('ytb');
+  if(location.protocol.indexOf('http')===0){fetch(vv.dataset.src,{method:'HEAD'}).then(function(r){if(r.ok)vs.hidden=false}).catch(function(){});}
+  yb.addEventListener('click',function(){vv.src=vv.dataset.src;vv.hidden=false;yb.hidden=true;var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});});
   vv.addEventListener('error',function(){vs.hidden=true},true);
   // revelações
   var els=document.querySelectorAll('.rv');
   if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='phone')chat();}})},{threshold:.25,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='phone')chat();}})},{threshold:0,rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){io.observe(e)});}
   // conversa de WhatsApp, mensagem por mensagem
   var ms=document.querySelectorAll('.m'),typ=$('typ'),started=false;
   function chat(){if(started)return;started=true;var i=0;
@@ -242,19 +567,46 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100p
       if(out){typ.classList.add('show');m.parentNode.insertBefore(typ,m);}
       setTimeout(function(){typ.classList.remove('show');m.classList.add('show');requestAnimationFrame(function(){m.classList.add('vis')});i++;setTimeout(next,850);},out?1100:250);})();}
   if(RM){ms.forEach(function(m){m.classList.add('show','vis')});}
-  // cena do custo, controlada pela rolagem
-  var story=$('story'),lns=document.querySelectorAll('.ln'),tot=$('tot'),pr=$('pr'),prv=$('prv'),bt=$('bt'),vd=$('vd'),cl=$('cl'),hint=$('hint');
-  var VALS=[51.5,12.04,46.88,2.58],PRICE=148.68,TH=[.08,.2,.32,.44];
-  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  // progresso de uma cena fixa (0 a 1)
+  var pins=document.querySelectorAll('.pin');
+  function prog(el){if(RM)return 1;var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight));}
+  // cena 1: a conta do bolo
+  var story=$('story'),lns=story.querySelectorAll('.ln'),tot=$('tot'),pr=$('pr'),prv=$('prv'),bt=$('bt'),cl=$('cl'),hint=$('hint');
+  var VALS=[51.5,12.04,46.88,2.58],OLD=90,NEW=148.68,NM=8,TH=[.08,.2,.32,.44];
+  function f1(){var p=prog(story),sum=0;
+    lns.forEach(function(l,i){var k=clamp((p-TH[i])/.08);l.classList.toggle('on',k>0);sum+=VALS[i]*k;});
+    tot.textContent=fmt(sum);bt.classList.toggle('on',p>.54);var kp=clamp((p-.64)/.14);pr.classList.toggle('on',kp>0);prv.textContent=fmt(sum+(NEW-sum)*kp);
+    cl.classList.toggle('on',p>.84);hint.style.opacity=p>.05?0:.6;}
+  // cena 2: o bolo rendendo mais
+  var sa=$('sa'),sls=sa.querySelectorAll('.sl'),tgs=sa.querySelectorAll('.tg'),tgt=sa.querySelectorAll('.tgt'),cns=sa.querySelectorAll('.cn'),jf=$('jf');
+  var sav=[$('sav1'),$('sav2'),$('sav3')],sas=[$('sa1'),$('sa2'),$('sa3')],sacl=$('sacl');
+  var bz=function(t){var a=[262,150],b=[318,10],c=[380,96],u=1-t;return [u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]]};
+  function f2(){var p=prog(sa),e=clamp((p-.06)/.2),cl2=clamp((p-.32)/.22),fl=clamp((p-.5)/.36);
+    sls.forEach(function(s,i){s.setAttribute('transform','translate('+(s.dataset.dx*e*20).toFixed(1)+' '+(s.dataset.dy*e*20).toFixed(1)+')')});
+    
+    tgs.forEach(function(t,i){t.classList.toggle('on',p>.1+i*.022);t.classList.toggle('mid',cl2>0&&cl2<1);t.classList.toggle('up',cl2>=1)});
+    var spn=((OLD+(NEW-OLD)*cl2)/8).toLocaleString(NL,{minimumFractionDigits:2,maximumFractionDigits:2});tgt.forEach(function(t){t.textContent=spn});
+    sav[0].textContent=fmt(OLD+(NEW-OLD)*cl2);sav[1].textContent='+'+fmt((NEW-OLD)*cl2);sav[2].textContent='+'+fmt((NEW-OLD)*NM*fl);
+    sas[0].classList.toggle('on',cl2>0&&cl2<1);sas[1].classList.toggle('on',cl2>=1&&fl<1);
+    jf.setAttribute('transform','translate(0 '+(200-196*fl).toFixed(1)+')');
+    cns.forEach(function(c,j){var on=!RM&&p>.5&&p<.9,t=((p-.5)*7+j/cns.length)%1;if(!on){c.style.opacity=0;return;}var xy=bz(t);
+      c.setAttribute('transform','translate('+xy[0].toFixed(1)+' '+xy[1].toFixed(1)+') rotate('+(t*200-100).toFixed(0)+')');c.style.opacity=t<.1?t*10:t>.85?(1-t)/.15:1;});
+    sacl.classList.toggle('on',p>.88);}
+  // cena 3: o negócio fluindo
+  var sb=$('sb'),sns=sb.querySelectorAll('.sn'),bxs=sb.querySelectorAll('.bx'),belt=$('belt'),sbn=$('sbn'),sbt=$('sbt'),STEPS=[["Pedido no WhatsApp","Cliente pede um bolo para sábado. Você já sabe o preço, sem chute."],["Orçamento em 1 minuto","A Calculadora de Festa (bônus) monta o valor e a mensagem. É só colar e enviar."],["Sinal de 50% recebido","Com a mensagem pronta do guia, o sinal cai antes de você comprar o primeiro ingrediente."],["Produção tranquila","Ingredientes, gás e as suas horas já estão no preço. Você confeita sem fazer conta."],["Entrega","Bolo na caixa, cliente feliz e o restante pago na entrega."],["Lucro no bolso","Custos pagos, seu salário garantido e o lucro separado."]],cur=-1;if(root.classList.contains('exp'))STEPS[1][1]="A planilha já tem o preço certo de cada doce. Você responde na hora, sem calculadora.";
+  var KEEP=76.6160;
+  function f3(){var p=prog(sb),act=Math.min(5,Math.floor(p/.13)),del=0;
+    sns.forEach(function(s,i){s.classList.toggle('on',i<=act);s.classList.toggle('cur',i===act)});
+    bxs.forEach(function(b,k){var s=clamp((p-.03-k*.065)/.3);if(s>=1)del++;b.style.setProperty('--s',s.toFixed(4));b.style.opacity=RM||s<=0||s>=1?0:s>.94?(1-s)/.06:Math.min(1,s*12);});
+    belt.style.setProperty('--bp',(-p*900).toFixed(0)+'px');
+    if(act!==cur){cur=act;sbt.classList.add('sw');setTimeout(function(){sbn.textContent=act+1;sbt.innerHTML='<h3>'+STEPS[act][0]+'</h3><p>'+STEPS[act][1]+'</p>';sbt.classList.remove('sw')},RM?0:160);}
+    $('mb').style.width=(del/NM*100)+'%';$('mc').textContent=del;$('mr').textContent=fmt(del*NEW);$('mk').textContent=fmt(del*KEEP);}
   var bar=$('bar'),sticky=$('sticky'),hero=document.querySelector('.hero');
   function frame(){
     var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
-    var sr=story.getBoundingClientRect();sticky.classList.toggle('up',hero.getBoundingClientRect().bottom<0&&!(sr.top<=0&&sr.bottom>innerHeight));
-    var r=story.getBoundingClientRect(),p=RM?1:clamp(-r.top/(r.height-innerHeight));
-    var sum=0;lns.forEach(function(l,i){var k=clamp((p-TH[i])/.08);l.classList.toggle('on',k>0);sum+=VALS[i]*k;});
-    tot.textContent=fmt(sum);
-    bt.classList.toggle('on',p>.52);var kp=clamp((p-.62)/.12);pr.classList.toggle('on',kp>0);prv.textContent=fmt(sum+(PRICE-sum)*kp);
-    vd.classList.toggle('on',p>.8);cl.classList.toggle('on',p>.9);hint.style.opacity=p>.05?0:.6;
+    var pinned=false;pins.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1)pinned=true;});
+    sticky.classList.toggle('up',hero.getBoundingClientRect().bottom<0&&!pinned);
+    f1();f2();f3();
   }
   var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}},{passive:true});
   addEventListener('resize',frame);frame();
