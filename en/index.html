@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Price It Right: bakery pricing spreadsheet for home bakers</title><meta name="description" content="Find the right price for every cake and treat in 15 minutes. Automatic spreadsheet + guide with ready replies for &quot;that's expensive&quot;. $9.">
-<meta property="og:title" content="Price It Right: bakery pricing spreadsheet for home bakers"><meta property="og:description" content="Find the right price for every cake and treat in 15 minutes. Automatic spreadsheet + guide with ready replies for &quot;that's expensive&quot;. $9."><meta property="og:type" content="website">
+<title>Price It Right: the right price for every bake in 15 minutes</title><meta name="description" content="Enter the numbers from one recipe and see the price that covers ingredients, utilities, packaging, your time and still leaves a profit. Spreadsheet + guide with replies for “that’s expensive”. $9, one-time."><meta name="theme-color" content="#3B2418">
+<meta property="og:title" content="Price It Right: the right price for every bake in 15 minutes"><meta property="og:description" content="Enter the numbers from one recipe and see the price that covers ingredients, utilities, packaging, your time and still leaves a profit. Spreadsheet + guide with replies for “that’s expensive”. $9, one-time."><meta property="og:type" content="website">
 <meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-en.png">
 <link rel="alternate" hreflang="pt-BR" href="https://edubusiness1991-a11y.github.io/preco-certo/"><link rel="alternate" hreflang="es" href="https://edubusiness1991-a11y.github.io/preco-certo/es/"><link rel="alternate" hreflang="en" href="https://edubusiness1991-a11y.github.io/preco-certo/en/"><link rel="alternate" hreflang="x-default" href="https://edubusiness1991-a11y.github.io/preco-certo/en/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%23D9465F'/></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap');
-:root{--choc:#3B2418;--cream:#FFF9F2;--rasp:#D9465F;--rasp2:#B8334B;--mint:#2E8B6E;--line:#EBDCCB;--soft:#F7E9DA;--muted:#7A6A5E}
+:root{--choc:#3B2418;--choc2:#2A190F;--cream:#FFF9F2;--rasp:#D9465F;--rasp2:#B8334B;--pink:#FF8A9C;--mint:#2E8B6E;--line:#EBDCCB;--soft:#F7E9DA;--muted:#7A6A5E;--ink2:#5A4434}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--choc);background:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--choc);background:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{max-width:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.f{font-family:Fraunces,serif;font-weight:800}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--rasp);z-index:20}
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 .logo{font-family:Fraunces,serif;font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}
 .logo i{width:26px;height:26px;border-radius:50%;background:var(--rasp);display:inline-block}
 .langs a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;margin-left:12px}.langs a.on{color:var(--rasp)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:28px 0 64px}
 .kicker{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--rasp)}
 h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(38px,5.4vw,60px);line-height:1.02;margin:12px 0 18px;letter-spacing:-.01em}
-h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 22px}
-.lead{font-size:19px;color:#5A4434;max-width:520px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--rasp);color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:18px 28px;border-radius:14px;box-shadow:0 8px 0 var(--rasp2);transition:transform .12s,box-shadow .12s;border:0;cursor:pointer}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.8vw,42px);line-height:1.08;margin:8px 0 22px}
+.lead{font-size:19px;color:var(--ink2);max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--rasp);color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:18px 28px;border-radius:14px;box-shadow:0 8px 0 var(--rasp2);transition:transform .12s,box-shadow .12s;border:0;cursor:pointer;text-align:center}
 .btn:hover{transform:translateY(2px);box-shadow:0 6px 0 var(--rasp2)}.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--rasp2)}
-.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 14px}.price b{font-family:Fraunces,serif;font-size:44px}.price span{color:var(--muted);font-size:14px}
+.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 14px;flex-wrap:wrap}.price b{font-family:Fraunces,serif;font-size:44px;white-space:nowrap}.price span{color:var(--muted);font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:28px 0 56px}
+.hero>div:first-child>*{animation:up .7s both}.hero>div:first-child>*:nth-child(2){animation-delay:.08s}.hero>div:first-child>*:nth-child(3){animation-delay:.16s}.hero>div:first-child>*:nth-child(n+4){animation-delay:.24s}
+.calc{animation:up .8s .3s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .calc{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -24px rgba(59,36,24,.35)}
 .calc h3{font-family:Fraunces,serif;font-size:23px;margin:0 0 4px;line-height:1.2}.calc p.s{margin:0 0 16px;color:var(--muted);font-size:14px}
 .calc label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}
@@ -30,80 +36,227 @@ h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.6vw,40px);l
 .calc input:focus{outline:2px solid var(--rasp);border-color:transparent}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .res{margin-top:18px;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
-.res div{padding:14px 16px}.res .a{background:var(--choc);color:#fff}.res .b{background:var(--rasp);color:#fff}.res .b.ok{background:var(--mint)}
-.res small{display:block;font-size:12px;opacity:.85;font-weight:600}.res strong{font-family:Fraunces,serif;font-size:28px;line-height:1.15}
+.res div{padding:14px 16px}.res .a{background:var(--choc);color:#fff}.res .b{background:var(--rasp);color:#fff;transition:background .3s}.res .b.ok{background:var(--mint)}
+.res small{display:block;font-size:12px;opacity:.85;font-weight:600}.res strong{font-family:Fraunces,serif;font-size:28px;line-height:1.15;white-space:nowrap}
+.micro{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:460px}.final .micro,.value .micro{margin:14px auto 0}
+.xtra{font-size:14px;margin:12px 0 0;color:var(--ink2);min-height:1em}.xtra b{color:var(--rasp)}
+.intro{margin:0 0 6px;font-size:15px;opacity:.85}.intro .hint{display:block}
+.ln small{display:block;font-size:12.5px;font-weight:500;opacity:.65}
+.bt{font-size:clamp(17px,2.4vw,22px)!important;color:#FFF6EC!important}.cl{font-family:Manrope,sans-serif!important;font-size:clamp(14px,1.8vw,16px)!important;color:#FFF6EC!important;opacity:0}
+.vd.cl.on{opacity:.75}
+.after{font-weight:700;margin:18px 0 0;max-width:720px;color:var(--ink2)}
+.vs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 14px}.vs div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 22px;min-width:150px}.vs div.k{background:var(--choc);color:#fff;border-color:var(--choc)}.vs small{display:block;font-size:12px;font-weight:700;opacity:.7}.vs b{font-family:Fraunces,serif;font-size:34px;white-space:nowrap}.vs span{font-family:Fraunces,serif;font-size:22px;color:var(--rasp)}
+.value .btn{margin-top:18px}
 .calc .n{font-size:12px;color:var(--muted);margin:12px 0 0}
-section.band{padding:72px 0;border-top:1px solid var(--line)}
-.pains li{list-style:none;padding:16px 18px 16px 52px;position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;font-weight:600}
-.pains li::before{content:'✕';position:absolute;left:18px;top:15px;width:22px;height:22px;border-radius:50%;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center}
-.pains ul{padding:0;max-width:720px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px}.card b{display:block;font-size:18px;margin-bottom:6px}.card p{margin:0;color:#5A4434;font-size:15.5px}
+/* vídeo */
+.vsl{padding:0 0 56px}.vsl .box{max-width:420px;margin:0 auto;text-align:center}
+.vsl h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 14px}
+.vsl video{width:100%;aspect-ratio:9/16;border-radius:22px;background:var(--choc);display:block;box-shadow:0 24px 50px -28px rgba(59,36,24,.6)}
+/* cena do custo: fixa enquanto rola */
+.story{height:340vh;position:relative;background:var(--choc);color:#FFF6EC}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.stage .wrap{width:100%;max-width:620px}
+.story .kicker{color:var(--pink)}
+.story h2{color:#FFF6EC;font-size:clamp(28px,4.4vw,44px);margin-bottom:18px}
+.hint{font-size:13px;opacity:.6;font-weight:700;transition:opacity .3s}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:clamp(16px,2.2vw,20px);font-weight:700;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);opacity:0;transform:translateX(-26px);transition:opacity .45s,transform .45s}
+.ln b{font-family:Fraunces,serif;white-space:nowrap}.ln.on{opacity:1;transform:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-weight:800;font-size:clamp(18px,2.6vw,24px)}
+.tot b{font-family:Fraunces,serif;font-size:clamp(26px,4vw,38px);white-space:nowrap}
+.pr{background:var(--rasp);border-radius:20px;padding:16px 20px;margin-top:10px;opacity:0;transform:scale(.92) translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.pr.on{opacity:1;transform:none}.pr small{display:block;font-weight:800;font-size:14px;opacity:.9}.pr b{font-family:Fraunces,serif;font-size:clamp(44px,8vw,72px);line-height:1;white-space:nowrap}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-weight:700;opacity:0;transition:opacity .4s}
+.ch.on{opacity:1}.ch b{font-family:Fraunces,serif;font-size:clamp(28px,4.4vw,40px);position:relative;white-space:nowrap}
+.ch b::after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--rasp);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s .2s}
+.ch.on b::after{transform:scaleX(1)}
+.vd{margin-top:14px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,28px);color:#FFD4DB;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.vd.on{opacity:1;transform:none}
+/* revelações ao entrar na tela */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+section.band{padding:80px 0;border-top:1px solid var(--line)}
+.pains ul{padding:0;max-width:720px;margin:0}
+.pains li{list-style:none;padding:16px 18px 16px 56px;position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;font-weight:600;opacity:0;transform:translateX(-30px);transition:opacity .5s,transform .5s}
+.pains li::before{content:'✕';position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center;transform:scale(0) rotate(-90deg);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.pains.in li{opacity:1;transform:none}.pains.in li::before{transform:none}
+.pains.in li:nth-child(1),.pains.in li:nth-child(1)::before{transition-delay:0.10s}.pains.in li:nth-child(2),.pains.in li:nth-child(2)::before{transition-delay:0.28s}.pains.in li:nth-child(3),.pains.in li:nth-child(3)::before{transition-delay:0.46s}.pains.in li:nth-child(4),.pains.in li:nth-child(4)::before{transition-delay:0.64s}.pains.in li:nth-child(5),.pains.in li:nth-child(5)::before{transition-delay:0.82s}
+/* produto */
+.prod>*,.chat>*,.hero>*{min-width:0}
+.prod{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+.xl{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(59,36,24,.55);font-size:14px}
+.xl .top{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#F3EBE1;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.xl .top i{width:10px;height:10px;border-radius:50%;background:#E0CFBD;display:inline-block}.xl .top span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx{display:flex;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2);overflow:hidden;white-space:nowrap}.fx em{font-style:italic;color:var(--mint);font-weight:700}
+.xl table{width:100%;border-collapse:collapse}
+.xl th{background:var(--choc);color:#fff;text-align:left;padding:10px 12px;font-size:12px;font-weight:700}
+.xl td{padding:11px 12px;border-top:1px solid var(--line);white-space:nowrap}
+.xl tbody tr{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.xl td.r{font-weight:800;color:var(--rasp);transition:background .5s}
+.xl.in tbody tr{opacity:1;transform:none}
+.xl.in tbody tr:nth-child(1){transition-delay:0.30s}.xl.in tbody tr:nth-child(2){transition-delay:0.65s}.xl.in tbody tr:nth-child(3){transition-delay:1.00s}
+.xl.in td.r{background:#FDE3E7;animation:pulse 1.2s 1.6s 2}
+@keyframes pulse{50%{background:#F9BEC8}}
+.tabs{display:flex;gap:2px;padding:6px 8px 0;background:#F3EBE1;border-top:1px solid var(--line);font-size:11.5px;font-weight:700;overflow:hidden;white-space:nowrap}
+.tabs span{padding:6px 10px;border-radius:8px 8px 0 0;color:var(--muted)}.tabs span.on{background:#fff;color:var(--rasp)}
+.legend{font-size:13px;color:var(--muted);margin:12px 2px 0}
+.tscroll{overflow-x:auto}
+.pdf{position:relative;height:330px}
+.pdf .pg{position:absolute;width:210px;height:290px;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 22px 40px -26px rgba(59,36,24,.6);padding:20px 18px;font-size:11.5px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pdf .p1{left:50%;top:20px;transform:translateX(-50%) rotate(0)}
+.pdf .p1 ol{padding-left:18px;margin:10px 0 0}.pdf .p1 li{margin-bottom:6px}
+.pdf .cv{left:50%;top:0;transform:translateX(-50%) rotate(0);background:var(--choc);color:#FFF6EC;border:0;display:flex;flex-direction:column;justify-content:space-between}
+.pdf .cv .f{font-size:26px;line-height:1.02}.pdf .cv i{width:44px;height:44px;border-radius:50%;background:var(--rasp);align-self:flex-end;display:block}
+.pdf.in .cv{transform:translateX(-78%) rotate(-7deg)}.pdf.in .p1{transform:translateX(-18%) rotate(5deg)}
+.cap{text-align:center;font-weight:800;margin-top:4px}
+/* conversa */
+.chat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phone{max-width:340px;width:100%;margin:0 auto;background:#ECE5DD;border-radius:30px;border:8px solid var(--choc);overflow:hidden;box-shadow:0 30px 60px -30px rgba(59,36,24,.6)}
+.phone .hd{background:#075E54;color:#fff;padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}.phone .hd i{width:30px;height:30px;border-radius:50%;background:#B9D7D2;display:block}.phone .hd small{display:block;font-weight:500;opacity:.8;font-size:11px}
+.msgs{padding:16px 12px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.m{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .35s;display:none}
+.m.in{background:#fff;border-top-left-radius:4px}.m.out{background:#DCF8C6;margin-left:auto;border-top-right-radius:4px}
+.m.show{display:block}.m.vis{opacity:1;transform:none}
+.typing{display:none;background:#DCF8C6;margin-left:auto;border-radius:14px;padding:10px 14px;width:62px}.typing.show{display:block}
+.typing b{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7A9A86;animation:dot 1s infinite}.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+/* restantes */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px}.card b{display:block;font-size:18px;margin-bottom:6px}.card p{margin:0;color:var(--ink2);font-size:15.5px}
 .card .ic{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;color:var(--rasp);margin-bottom:12px}
-.sheet{background:#fff;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);font-size:15px}
-.sheet table{width:100%;border-collapse:collapse}.sheet th{background:var(--choc);color:#fff;text-align:left;padding:12px 14px;font-size:13px}
-.sheet td{padding:12px 14px;border-top:1px solid var(--line)}.sheet td.r{color:var(--rasp);font-weight:800}.sheet tr:nth-child(even) td{background:#FBF3EA}
-.note{font-size:13px;color:var(--muted);margin-top:10px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:0}
+.stag>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.stag.in>*{opacity:1;transform:none}
+.stag.in>*:nth-child(1){transition-delay:0.00s}.stag.in>*:nth-child(2){transition-delay:0.12s}.stag.in>*:nth-child(3){transition-delay:0.24s}.stag.in>*:nth-child(4){transition-delay:0.36s}.stag.in>*:nth-child(5){transition-delay:0.48s}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:0;margin:0}
 .steps li{list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px;counter-increment:s;font-weight:600}
 .steps li::before{content:counter(s);display:block;font-family:Fraunces,serif;font-size:34px;color:var(--rasp);line-height:1;margin-bottom:8px}
 .guar{display:flex;gap:22px;align-items:center;background:var(--choc);color:#fff;border-radius:22px;padding:30px}
-.guar .seal{flex:0 0 96px;height:96px;border-radius:50%;border:3px dashed #F2A9B5;display:grid;place-items:center;font-family:Fraunces,serif;font-size:36px;font-weight:800}
-.guar h2{margin:0 0 6px;font-size:28px}.guar p{margin:0;opacity:.9}
+.guar .seal{flex:0 0 104px;height:104px;border-radius:50%;border:3px dashed #F2A9B5;display:grid;place-items:center;font-family:Fraunces,serif;font-size:38px;font-weight:800}
+.guar.in .seal{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes spin{from{transform:rotate(-180deg) scale(.5)}}
+.guar h2{margin:0 0 6px;font-size:28px;color:#fff}.guar p{margin:0;opacity:.9}
 details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer}details p{margin:10px 0 0;color:#5A4434}
-.final{text-align:center;padding:84px 0}.final p{max-width:560px;margin:0 auto 26px;font-size:18px;color:#5A4434}
-footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 96px}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,242,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:9}
+summary{font-weight:800;cursor:pointer}details p{margin:10px 0 0;color:var(--ink2)}
+.final{text-align:center;padding:90px 0;background:linear-gradient(180deg,var(--cream),#F7E3D3)}.final p{max-width:560px;margin:0 auto 26px;font-size:18px;color:var(--ink2)}
+footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,242,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:9;transform:translateY(110%);transition:transform .35s}
+.sticky.up{transform:none}
 .sticky .btn{width:100%;padding:14px;font-size:16px;box-shadow:0 5px 0 var(--rasp2)}
-.price b,.res strong{white-space:nowrap}.price{flex-wrap:wrap}
-@media(max-width:820px){.res strong{font-size:22px}.res div{padding:12px}.hero{grid-template-columns:1fr;gap:30px;padding-top:10px}.sticky{display:block}section.band{padding:54px 0}.guar{flex-direction:column;text-align:center}}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:10px}.sticky{display:block}section.band{padding:60px 0}
+  .res strong{font-size:22px}.res div{padding:12px}
+  .prod,.chat{grid-template-columns:1fr}.guar{flex-direction:column;text-align:center}
+  .xl{font-size:12.5px}.xl td,.xl th{padding:9px 6px}.xl td:first-child,.xl th:first-child{white-space:normal;min-width:96px}
+  .ln{padding:9px 0}
+}
+@media(max-width:820px){.vd{font-size:19px}.pr{padding:12px 18px}.ln small{display:none}.story h2{font-size:27px;margin-bottom:10px}.vs{gap:10px}.vs div{min-width:0;padding:12px 14px}.vs b{font-size:26px}}
+@media(max-height:700px){.story h2{font-size:23px;margin-bottom:6px}.intro{display:none}.vd{font-size:16px!important;margin-top:8px}.tot{padding:8px 0 2px}.ln{padding:7px 0}.pr b{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.ln,.pr,.ch,.vd,.pains li,.xl tbody tr,.stag>*,.m{opacity:1!important;transform:none!important}.pains li::before,.ch b::after{transform:none!important}.m{display:block}}
 </style>
 <!-- PIXEL: cole aqui o código do Meta Pixel / TikTok Pixel quando criar a conta de anúncios -->
 </head><body>
+<div id="bar"></div>
 <div class="wrap">
 <nav><div class="logo"><i></i>Price It Right</div><div class="langs"><a class="" href="../">PT</a><a class="" href="../es/">ES</a><a class="on" href="./">EN</a></div></nav>
 <header class="hero">
-  <div><div class="kicker">For home bakers and cake makers</div><h1>Selling a lot but barely making a profit?</h1><p class="lead">Find the right price for every cake and treat in 15 minutes, with your pay, utilities, packaging and profit already built in. No math required.</p>
-  <div class="price"><b>$9</b><span>one-time payment • instant download</span></div><a class="btn js-buy" href="https://pay.hotmart.com/YOUR-LINK-EN">Get the Bakery Pricing Kit →</a></div>
-  <div class="calc" id="calc"><h3>Free test: what should your bake cost?</h3><p class="s">Enter the numbers from a recipe you already make.</p>
+  <div><div class="kicker">For home bakers who bake with care</div><h1>Your cakes are worth more than you charge.</h1><p class="lead">In 15 minutes, see the right price for every recipe, with ingredients, utilities, packaging, your time and profit already built in. You type; the spreadsheet does the math.</p>
+  <div class="price"><b>$9</b><span>one-time payment • instant access by email</span></div><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Start pricing it right →</a><p class="micro">15-day guarantee: if it’s not for you, Hotmart refunds 100%.</p></div>
+  <div class="calc" id="calc"><h3>Try it with one of your bakes</h3><p class="s">Free, no sign-up. Use the numbers from the last recipe you made.</p>
     <label for="c0">What you spent on ingredients and packaging</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="16">
-    <div class="grid2"><div><label for="c1">How long it took (minutes)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
-    <div><label for="c2">How many pieces it yields</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
+    <div class="grid2"><div><label for="c1">How long it took, cleanup included (minutes)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
+    <div><label for="c2">How many pieces or slices it yields</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
     <label for="c3">What you charge today per piece</label><input id="c3" type="number" inputmode="decimal" min="0" step="any" value="45">
-    <div class="res"><div class="a"><small>Right price per piece</small><strong id="o1">—</strong></div><div class="b" id="bx"><small id="o2l">You’re leaving on the table</small><strong id="o2">—</strong><small id="o3">per piece</small></div></div>
-    <p class="n">Assumes $3,000/month pay, $335 in fixed costs, 5% waste, 20% profit and a 3% card fee. In the spreadsheet you set all of this to match your business.</p></div>
+    <div class="res"><div class="a"><small>Right price per piece</small><strong id="o1">—</strong></div><div class="b" id="bx"><small id="o2l">Left on the table</small><strong id="o2">—</strong><small id="o3">on every piece</small></div></div>
+    <p class="xtra" id="xt"></p><p class="n">This test assumes $3,000/month pay, $335 in fixed costs, 5% waste, 20% profit and a 3% card fee. In the spreadsheet, these numbers are yours.</p></div>
 </header>
 </div>
-<section class="band"><div class="wrap pains"><h2>If any of these sound like you, this spreadsheet is for you</h2><ul><li>You charge what other bakers charge and hope it works out.</li><li>You bake all weekend and at the end of the month you don’t know where the money went.</li><li>You count the butter and chocolate but forget utilities, boxes and your own time.</li><li>You freeze up when a customer says “that’s expensive”.</li><li>You charge the same on DoorDash as you do directly and pay the commission yourself.</li></ul></div></section>
-<section class="band"><div class="wrap"><h2>What you get</h2><div class="cards"><div class="card"><div class="ic">1</div><b>Bakery Pricing Spreadsheet</b><p>Excel and Google Sheets. Enter your ingredients once and the recipe sheets do the rest: cost, price per piece, profit and delivery-app price.</p></div><div class="card"><div class="ic">2</div><b>12 recipe costing sheets</b><p>3 filled in as examples (8" cake, 100 brigadeiros and cake jars) and 9 for your own recipes.</p></div><div class="card"><div class="ic">3</div><b>“Money on the table” dashboard</b><p>Shows in red which items are underpriced and how much you lose on each one.</p></div><div class="card"><div class="ic">4</div><b>Price It Right Guide (PDF)</b><p>The formula made simple, 7 ways to raise prices without losing customers and a ready-to-use order policy.</p></div><div class="card"><div class="ic">5</div><b>8 ready-to-send replies</b><p>For “that’s expensive”, discount requests, 50% deposits, quiet leads and price-increase announcements.</p></div></div>
-<div style="margin-top:28px"><a class="btn js-buy" href="https://pay.hotmart.com/YOUR-LINK-EN">Get the Bakery Pricing Kit →</a></div></div></section>
-<section class="band"><div class="wrap"><h2>See the dashboard with the examples included</h2><div class="sheet"><table><tr><th>Recipe</th><th>Right price</th><th>Charged</th><th>On the table</th></tr><tr><td>8" chocolate fudge cake</td><td><b>$106.71</b></td><td>$45.00</td><td class="r">+ $61.71</td></tr><tr><td>Gourmet brigadeiro (piece)</td><td><b>$1.48</b></td><td>$1.25</td><td class="r">+ $0.23</td></tr><tr><td>8 oz cake jar</td><td><b>$7.75</b></td><td>$6.00</td><td class="r">+ $1.75</td></tr></table></div><p class="note">Sample US prices, Dec 2026. With your prices, the result is yours.</p></div></section>
-<section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li>Buy and get instant access by email.</li><li>Open it in Excel or Google Sheets, on your computer or phone.</li><li>Fill in your costs once (about 15 minutes).</li><li>See the right price for every item and start charging what it’s worth.</li></ol></div></section>
-<section class="band"><div class="wrap"><div class="guar"><div class="seal">7</div><div><h2>7-day guarantee</h2><p>If the spreadsheet doesn’t help you, request a refund within 7 days right from the checkout platform and get 100% of your money back. No questions asked.</p></div></div></div></section>
-<section class="band"><div class="wrap" style="max-width:760px"><h2>FAQ</h2><details><summary>Do I need to know Excel?</summary><p>No. You only type in the yellow cells. Everything else is automatic.</p></details><details><summary>Does it work in my currency?</summary><p>Yes. Dollars, pounds, euros or any currency. Just enter your own prices.</p></details><details><summary>Does it work on my phone?</summary><p>Yes, with the free Google Sheets or Excel app.</p></details><details><summary>Does it work for cookies, cupcakes and other bakes?</summary><p>Yes. Add any ingredient or packaging and build a costing sheet for anything you make.</p></details><details><summary>Is it a subscription?</summary><p>No. You pay once and it’s yours forever.</p></details></div></section>
-<section class="final"><div class="wrap"><h2>Stop paying to work.</h2><p>For less than the cost of a pound of butter and a bar of chocolate, you’ll know the right price for everything you sell.</p><div class="price" style="justify-content:center"><b>$9</b><span>one-time payment • instant download</span></div><a class="btn js-buy" href="https://pay.hotmart.com/YOUR-LINK-EN">Get the Bakery Pricing Kit →</a></div></section>
-<footer class="wrap">Price It Right • Digital product. Sample prices are illustrative; results depend on your own costs.</footer>
-<div class="sticky"><a class="btn js-buy" href="https://pay.hotmart.com/YOUR-LINK-EN">Get the Bakery Pricing Kit • $9 →</a></div>
+<section class="vsl" id="vsl" hidden><div class="wrap"><div class="box rv"><h3>Watch: the cake math in 1 minute</h3>
+  <video id="vv" controls playsinline preload="metadata" data-poster="vsl-poster-en.jpg" data-src="vsl-en.mp4"></video></div></div></section>
+<section class="story" id="story"><div class="stage"><div class="wrap">
+  <div class="kicker">The math almost nobody does</div><h2>What does an 8" chocolate cake REALLY cost?</h2><p class="intro">Let’s run the numbers on an 8" chocolate fudge cake sold for $45. <span class="hint" id="hint">Scroll slowly ↓</span></p>
+  <div class="ln" data-i="0"><span>+ Ingredients and box<small>The part everyone remembers.</small></span><b>$18.70</b></div><div class="ln" data-i="1"><span>+ Power, gas and permits<small>The oven running counts too.</small></span><b>$6.28</b></div><div class="ln" data-i="2"><span>+ Your 3 hours of work<small>Your time is the most expensive ingredient.</small></span><b>$56.25</b></div><div class="ln" data-i="3"><span>+ Waste<small>What’s left in the bowl and the piping bag.</small></span><b>$0.93</b></div>
+  <div class="tot"><span>= Real cost</span><b id="tot">$0.00</b></div>
+  <div class="vd bt" id="bt">At $45, this cake costs you more than it brings in.</div>
+  <div class="pr" id="pr"><small>Right price</small><b id="prv">$106.71</b></div>
+  <div class="vd" id="vd">That’s $61.71 per cake. In an example of 8 cakes a month, $493.68 that’s already yours.</div>
+  <div class="vd cl" id="cl">Nobody gets this wrong on purpose. The math was just never done all the way. Here it is.</div>
+</div></div></section>
+<section class="band"><div class="wrap pains rv" id="pains"><h2>Maybe one of these sounds familiar</h2><ul><li>You check what other bakers charge and match it, hoping the numbers work out.</li><li>You bake all weekend, and by the end of the month the money’s just gone.</li><li>You add up the butter and chocolate, but utilities, boxes and your hours never make it in.</li><li>A customer says “that’s expensive” and you drop the price before you’ve thought about it.</li><li>DoorDash takes its cut, and you charge the same price as you do directly.</li></ul><p class="after">None of this is a talent problem. It’s a missing number. And a missing number takes 15 minutes to fix.</p></div></section>
+<section class="band"><div class="wrap"><div class="rv"><div class="kicker">Inside the kit</div><h2>The dashboard that shows where the money slips away</h2><p class="lead" style="max-width:720px;margin-bottom:26px">Enter your ingredients once. Every recipe becomes a costing sheet that works out the cost, price per piece, profit and delivery-app price on its own. On the dashboard, anything underpriced shows up in red, with the exact gap.</p></div>
+  <div class="prod">
+    <div><div class="xl rv" id="xl"><div class="top"><i></i><i></i><i></i><span>Bakery-Pricing-Spreadsheet.xlsx</span></div>
+      <div class="fx"><em>fx</em><span>=I14/(1-Margin-CardFee)</span></div>
+      <div class="tscroll"><table><thead><tr><th>Recipe</th><th>Right price</th><th>Charged</th><th>On the table</th></tr></thead><tbody><tr><td>8" chocolate fudge cake</td><td><b>$106.71</b></td><td>$45.00</td><td class="r">+ $61.71</td></tr><tr><td>Gourmet brigadeiro (each)</td><td><b>$1.48</b></td><td>$1.25</td><td class="r">+ $0.23</td></tr><tr><td>8 oz cake jar</td><td><b>$7.75</b></td><td>$6.00</td><td class="r">+ $1.75</td></tr></tbody></table></div>
+      <div class="tabs"><span>Start here</span><span class="on">Dashboard</span><span>Settings</span><span>Ingredients</span><span>Recipe 01</span></div></div>
+      <p class="legend">In red: what you were leaving on the table per piece. On one brigadeiro, $0.23 looks tiny. On an order of 100, it’s $23.</p></div>
+    <div><div class="pdf rv" id="pdf"><div class="pg p1"><b>The Price It Right Guide</b><ol><li>Why most home bakers undercharge</li><li>The right-price formula</li><li>Use the spreadsheet in 15 minutes</li><li>How to raise prices without losing customers</li><li>Ready-to-send replies for “that’s expensive”</li><li>DoorDash, Uber Eats and delivery apps</li></ol></div>
+      <div class="pg cv"><small style="letter-spacing:.14em;font-weight:800;color:#F2A9B5;font-size:9px">HOME BAKERY PROFIT SYSTEM</small><div class="f">The Price It Right Guide</div><i></i></div></div>
+      <div class="cap">PDF guide + 8 ready replies</div><p class="legend" style="text-align:center">And once you see the right price, the next question comes: “what if customers think it’s too much?” The guide answers it, with 8 ready-to-send replies.</p></div>
+  </div></div></section>
+<section class="band"><div class="wrap chat"><div class="rv"><h2>The text you won’t dread anymore</h2><p class="lead">A reply straight from the guide: no discount, no lost customer.</p><div style="margin-top:22px"><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Get the Bakery Pricing Kit →</a></div></div>
+  <div class="phone rv" id="phone"><div class="hd"><i></i><div>Customer<small>online</small></div></div>
+    <div class="msgs"><div class="m in">Hi! How much for 100 brigadeiros?</div><div class="m out">$148 for 100 💕 Made with real chocolate and rolled on delivery day.</div><div class="m in">Hmm, that’s expensive 😬</div><div class="m out">Totally get it! If it’s over your budget, I can do 50, which fits better. Want that?</div><div class="m in">Yes! Deal 😍</div><div class="typing" id="typ"><b></b><b></b><b></b></div></div></div>
+</div></section>
+<section class="band value"><div class="wrap rv" style="max-width:760px;text-align:center"><h2>What’s it worth to know your right price?</h2><p class="lead" style="margin:0 auto 18px">In the example, a single 8" cake leaves $61.71 on the table. The kit is $9, once, and works for every recipe you make from here on.</p>
+  <div class="vs"><div><small>On the table</small><b>$61.71</b></div><span>vs</span><div class="k"><small>Bakery Pricing Kit</small><b>$9</b></div></div>
+  <p class="legend">Sample US prices, Dec 2026. Your results depend on your own costs.</p><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Start pricing it right →</a></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">Everything that lands in your inbox</h2><div class="cards stag rv"><div class="card"><div class="ic">1</div><b>Bakery Pricing Spreadsheet</b><p>Excel and Google Sheets, on your computer or phone. Fill in the yellow cells and the rest calculates itself.</p></div><div class="card"><div class="ic">2</div><b>12 recipe costing sheets</b><p>3 filled in as examples (8" cake, 100 brigadeiros, cake jars) and 9 ready for your recipes.</p></div><div class="card"><div class="ic">3</div><b>“Money on the table” dashboard</b><p>Shows, bake by bake, how much your price is missing. In red, so nothing slips by.</p></div><div class="card"><div class="ic">4</div><b>Separate delivery-app price</b><p>The DoorDash or Uber Eats cut goes into the price, not out of your pocket.</p></div><div class="card"><div class="ic">5</div><b>Price It Right Guide (PDF)</b><p>The formula made simple, 7 ways to raise prices without losing customers, and an order policy you can copy.</p></div><div class="card"><div class="ic">6</div><b>8 ready-to-send replies</b><p>For “that’s expensive”, discount requests, 50% deposits, quiet leads and price-increase notices.</p></div></div>
+<div style="margin-top:28px"><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Start pricing it right →</a></div><p class="micro">15-day guarantee: if it’s not for you, Hotmart refunds 100%.</p></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">From checkout to your first right price</h2><ol class="steps stag rv"><li>Pay by card, and your access arrives by email.</li><li>Open it in Excel or Google Sheets, even on your phone.</li><li>Fill in your costs once. It takes about 15 minutes.</li><li>See the right price for each bake and decide, at your own pace, how and when to adjust.</li></ol></div></section>
+<section class="band"><div class="wrap"><div class="guar rv"><div class="seal">15</div><div><h2>15 days to try it with your own recipes</h2><p>Use it with your bakes. If it doesn’t help, request a refund within 15 days through Hotmart and get 100% back. No explanation needed.</p></div></div></div></section>
+<section class="band"><div class="wrap" style="max-width:760px"><h2 class="rv">Questions people usually ask</h2><details><summary>I’m not an Excel person. Will I manage?</summary><p>Yes. You only type in the yellow cells; the formulas are ready and protected so nothing gets deleted by accident.</p></details><details><summary>Does it work in my currency?</summary><p>Yes: dollars, pounds, euros, any currency. Just enter your own prices.</p></details><details><summary>Does it work on my phone?</summary><p>Yes, with the free Google Sheets or Excel app.</p></details><details><summary>What if I raise prices and lose customers?</summary><p>You don’t have to raise everything at once. The guide shows 7 careful ways to adjust, plus ready-made messages to let your customers know.</p></details><details><summary>There are free calculators online. Why pay?</summary><p>The calculator on this page is free, and it’s yours to use. The spreadsheet goes further: it stores all your ingredients, prices 12 recipes, adds a delivery-app price and the dashboard. And the guide handles the hard part: talking to customers.</p></details><details><summary>Does it work for cookies, cupcakes and other bakes?</summary><p>Yes. Add any ingredient or packaging and build a costing sheet for anything you make.</p></details><details><summary>Is it a subscription?</summary><p>No. You pay once and it’s yours.</p></details></div></section>
+<section class="final"><div class="wrap rv"><h2>Your work is already worth it. Now your price will be too.</h2><p>Do the math once, the right way, and use it for good. With a 15-day guarantee, trying it is risk-free.</p><div class="price" style="justify-content:center"><b>$9</b><span>one-time payment • instant access by email</span></div><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Start pricing it right →</a><p class="micro">15-day guarantee: if it’s not for you, Hotmart refunds 100%.</p></div></section>
+<footer class="wrap">Price It Right • Digital product delivered by Hotmart. Sample prices are illustrative; results depend on your own costs.</footer>
+<div class="sticky" id="sticky"><a class="btn js-buy" href="https://pay.hotmart.com/H109064720V">Start pricing it right • $9 →</a></div>
 <script>
 (function(){
-  var S=3000,H=160,F=335,PER=0.05,M=0.2,CARD=0.03,CUR="$",LOC="en";
-  var fmt=function(v){return CUR+' '+v.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})};
-  var g=function(i){var v=parseFloat(String(document.getElementById('c'+i).value).replace(',','.'));return isFinite(v)?v:0};
-  var T=["Right price per piece","You’re leaving on the table","per piece","Your price is healthy","it covers costs, pay and profit"];
+  var S=3000,H=160,F=335,PER=0.05,M=0.2,CARD=0.03,CUR="$",NL="en-US",SP=false;
+  var fmt=function(v){return CUR+(SP?' ':'')+v.toLocaleString(NL,{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var $=function(id){return document.getElementById(id)};
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // calculadora
+  var g=function(i){var v=parseFloat(String($('c'+i).value).replace(',','.'));return isFinite(v)?v:0};
+  var T=["Right price per piece","Left on the table","on every piece","Your price is healthy","it covers costs, your time and profit"],X={"month":"Sell {n} a month and that’s {v} that could stay with you.","nextStep":"That was one bake. The spreadsheet runs this math for every recipe you make.","healthyNext":"Good sign. Now check your other bakes: one of them is often hiding the gap."};
   function run(){
     var ing=g(0),min=g(1),un=Math.max(1,g(2)),now=g(3);
     var cost=ing*(1+PER)+min/60*(S/H)+min/60*(F/H);
     var unit=cost/(1-M-CARD)/un;
-    document.getElementById('o1').textContent=cost>0?fmt(unit):'—';
-    var bx=document.getElementById('bx');
-    if(now>0&&cost>0&&now<unit){bx.className='b';document.getElementById('o2l').textContent=T[1];document.getElementById('o2').textContent=fmt(unit-now);document.getElementById('o3').textContent=T[2];}
-    else if(now>0&&cost>0){bx.className='b ok';document.getElementById('o2l').textContent='';document.getElementById('o2').textContent=T[3];document.getElementById('o3').textContent=T[4];}
-    else{bx.className='b';document.getElementById('o2').textContent='—';}
+    $('o1').textContent=cost>0?fmt(unit):'—';
+    var bx=$('bx');
+    if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent=T[1];$('o2').textContent=fmt(unit-now);$('o3').textContent=T[2];var n=8*un;$('xt').innerHTML=X.month.replace('{n}',n.toLocaleString(NL)).replace('{v}','<b>'+fmt((unit-now)*n)+'</b>')+' '+X.nextStep;}
+    else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent=T[3];$('o3').textContent=T[4];$('xt').textContent=X.healthyNext;}
+    else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
   }
-  for(var i=0;i<4;i++)document.getElementById('c'+i).addEventListener('input',run);run();
-  // mantém UTMs da campanha no link do checkout (rastreio de qual anúncio vendeu)
-  var q=location.search.slice(1);if(q){document.querySelectorAll('.js-buy').forEach(function(a){a.href+= (a.href.indexOf('?')<0?'?':'&')+q;});}
+  for(var i=0;i<4;i++)$('c'+i).addEventListener('input',run);run();
+  // repassa UTMs / src da campanha para o checkout
+  var q=location.search.slice(1);if(q){document.querySelectorAll('.js-buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+q;});}
+  // vídeo: só aparece se o arquivo existir
+  var vs=$('vsl'),vv=$('vv');
+  if(location.protocol.indexOf('http')===0){fetch(vv.dataset.src,{method:'HEAD'}).then(function(r){if(!r.ok)return;vv.poster=vv.dataset.poster;vv.src=vv.dataset.src;vs.hidden=false}).catch(function(){});}
+  vv.addEventListener('error',function(){vs.hidden=true},true);
+  // revelações
+  var els=document.querySelectorAll('.rv');
+  if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='phone')chat();}})},{threshold:.25,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});}
+  // conversa de WhatsApp, mensagem por mensagem
+  var ms=document.querySelectorAll('.m'),typ=$('typ'),started=false;
+  function chat(){if(started)return;started=true;var i=0;
+    (function next(){if(i>=ms.length){typ.classList.remove('show');return;}var m=ms[i],out=m.classList.contains('out');
+      if(out){typ.classList.add('show');m.parentNode.insertBefore(typ,m);}
+      setTimeout(function(){typ.classList.remove('show');m.classList.add('show');requestAnimationFrame(function(){m.classList.add('vis')});i++;setTimeout(next,850);},out?1100:250);})();}
+  if(RM){ms.forEach(function(m){m.classList.add('show','vis')});}
+  // cena do custo, controlada pela rolagem
+  var story=$('story'),lns=document.querySelectorAll('.ln'),tot=$('tot'),pr=$('pr'),prv=$('prv'),bt=$('bt'),vd=$('vd'),cl=$('cl'),hint=$('hint');
+  var VALS=[18.7,6.28,56.25,0.93],PRICE=106.71,TH=[.08,.2,.32,.44];
+  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  var bar=$('bar'),sticky=$('sticky'),hero=document.querySelector('.hero');
+  function frame(){
+    var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    var sr=story.getBoundingClientRect();sticky.classList.toggle('up',hero.getBoundingClientRect().bottom<0&&!(sr.top<=0&&sr.bottom>innerHeight));
+    var r=story.getBoundingClientRect(),p=RM?1:clamp(-r.top/(r.height-innerHeight));
+    var sum=0;lns.forEach(function(l,i){var k=clamp((p-TH[i])/.08);l.classList.toggle('on',k>0);sum+=VALS[i]*k;});
+    tot.textContent=fmt(sum);
+    bt.classList.toggle('on',p>.52);var kp=clamp((p-.62)/.12);pr.classList.toggle('on',kp>0);prv.textContent=fmt(sum+(PRICE-sum)*kp);
+    vd.classList.toggle('on',p>.8);cl.classList.toggle('on',p>.9);hint.style.opacity=p>.05?0:.6;
+  }
+  var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}},{passive:true});
+  addEventListener('resize',frame);frame();
 })();
 </script>
 </body></html>
