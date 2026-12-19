@@ -49,9 +49,10 @@ h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.8vw,42px);l
 .value .btn{margin-top:18px}
 .calc .n{font-size:12px;color:var(--muted);margin:12px 0 0}
 /* vídeo */
-.vsl{padding:0 0 56px}.vsl .box{max-width:420px;margin:0 auto;text-align:center}
+.vsl{padding:0 0 56px}.vsl .box{max-width:860px;margin:0 auto;text-align:center}
+.vsl .box.vb{max-width:420px}.vsl video.v{aspect-ratio:9/16}
 .vsl h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 14px}
-.vsl video{width:100%;aspect-ratio:9/16;border-radius:22px;background:var(--choc);display:block;box-shadow:0 24px 50px -28px rgba(59,36,24,.6)}
+.vsl video{width:100%;aspect-ratio:16/9;border-radius:22px;background:var(--choc);display:block;box-shadow:0 24px 50px -28px rgba(59,36,24,.6)}
 /* cena do custo: fixa enquanto rola */
 .story{height:340vh;position:relative;background:var(--choc);color:#FFF6EC}
 .stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
@@ -167,7 +168,7 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100p
 </header>
 </div>
 <section class="vsl" id="vsl" hidden><div class="wrap"><div class="box rv"><h3>Assista: a conta do bolo em 1 minuto</h3>
-  <video id="vv" controls playsinline preload="metadata" data-poster="vsl-poster-pt.jpg" data-src="vsl-pt.mp4"></video></div></div></section>
+  <video id="vv" controls playsinline preload="metadata" data-poster="vsl-poster-pt.jpg" data-src="vsl-pt.mp4" data-src-v="vsl-pt-v.mp4" data-poster-v="vsl-poster-pt-v.jpg"></video></div></div></section>
 <section class="story" id="story"><div class="stage"><div class="wrap">
   <div class="kicker">A conta que quase ninguém faz</div><h2>Quanto custa de verdade um bolo de chocolate de 2 kg?</h2><p class="intro">Vamos fazer a conta de um bolo de chocolate de 2 kg, vendido a R$ 90. <span class="hint" id="hint">Role devagar ↓</span></p>
   <div class="ln" data-i="0"><span>+ Ingredientes e caixa<small>É a parte que todo mundo lembra.</small></span><b>R$ 51,50</b></div><div class="ln" data-i="1"><span>+ Gás, luz e MEI<small>O forno ligado também entra na conta.</small></span><b>R$ 12,04</b></div><div class="ln" data-i="2"><span>+ Suas 3 horas de trabalho<small>Seu tempo é o ingrediente mais caro.</small></span><b>R$ 46,88</b></div><div class="ln" data-i="3"><span>+ Perdas<small>O que fica na panela e no bico de confeitar.</small></span><b>R$ 2,58</b></div>
@@ -228,7 +229,7 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 100p
   var q=location.search.slice(1);if(q){document.querySelectorAll('.js-buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+q;});}
   // vídeo: só aparece se o arquivo existir
   var vs=$('vsl'),vv=$('vv');
-  if(location.protocol.indexOf('http')===0){fetch(vv.dataset.src,{method:'HEAD'}).then(function(r){if(!r.ok)return;vv.poster=vv.dataset.poster;vv.src=vv.dataset.src;vs.hidden=false}).catch(function(){});}
+  if(location.protocol.indexOf('http')===0){var mv=window.matchMedia('(max-width:700px)').matches,src=mv?vv.dataset.srcV:vv.dataset.src;fetch(src,{method:'HEAD'}).then(function(r){if(!r.ok)return;if(mv){vv.classList.add('v');vv.parentNode.classList.add('vb');}vv.poster=mv?vv.dataset.posterV:vv.dataset.poster;vv.src=src;vs.hidden=false}).catch(function(){});}
   vv.addEventListener('error',function(){vs.hidden=true},true);
   // revelações
   var els=document.querySelectorAll('.rv');
