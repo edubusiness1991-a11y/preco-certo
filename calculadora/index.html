@@ -59,6 +59,8 @@ ul{padding-left:20px}li{margin-bottom:6px}
 </details>
 </div>
 
+<div data-lead="calculadora" data-pdf="../tabela/Tabela-de-Fatias-por-Aro.pdf" data-titulo="Presente: Tabela de Fatias por Aro 💌" data-texto="Quantas fatias rende cada aro (fina e generosa) e uma folha para achar o preço por fatia. Deixe seu email e baixe agora, grátis." data-botao="Quero a tabela grátis"></div>
+
 <h2>Como a conta funciona</h2>
 <ul>
 <li><b>Ingredientes</b> + uma margem de perdas (aquele pouquinho que sobra na tigela).</li>
@@ -92,5 +94,5 @@ function run(ev){
  $('br').innerHTML=cost>0?'De onde vem o preço (total): ingredientes <b>'+fmt(ingr)+'</b> · seu tempo <b>'+fmt(tempo)+'</b> · gás, luz e fixos <b>'+fmt(fixo)+'</b> · lucro e maquininha <b>'+fmt(unit*un-cost)+'</b>':'';
  if(!used&&ev&&ev.type==='input'){used=true;fbq('trackCustom','UsouCalculadora');}
 }
-document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();
-</script></body></html>
+document.querySelectorAll('.card input').forEach(function(e){e.addEventListener('input',run)});run();
+</script><script src="../js/lead.js"></script></body></html>
