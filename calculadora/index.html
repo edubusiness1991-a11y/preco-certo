@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora grátis de preço de bolo e doce · Conta com a Anna</title>
+<meta name="description" content="Descubra em 1 minuto o preço justo de um bolo ou doce: ingredientes, seu tempo, gás e luz, maquininha e lucro. Grátis e sem cadastro.">
+<meta property="og:title" content="Calculadora grátis: quanto cobrar pelo seu bolo?"><meta property="og:description" content="Grátis e sem cadastro. Conta com a Anna!"><meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-pt.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1156586960317038');fbq('track','PageView');</script>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Manrope,sans-serif;background:#FFF9F2;color:#3B2418;line-height:1.55}
+.w{max-width:560px;margin:0 auto;padding:30px 20px 56px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-weight:800;font-size:14px}
+.top img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #D9465F}
+.top small{display:block;font-weight:600;color:#8a7466}
+h1{font-family:Fraunces,serif;font-size:33px;line-height:1.1;margin-bottom:10px}h1 em{font-style:normal;color:#D9465F}
+.lead{font-size:17px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #F0E2D3;border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(59,36,24,.08)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid #E8D6C4;border-radius:12px;background:#FFFCF8;color:#3B2418}
+input:focus{outline:none;border-color:#D9465F}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.res div{border-radius:14px;padding:14px;text-align:center}
+.res .a{background:#3B2418;color:#fff}.res .b{background:#FDE7EA;color:#B3304A}.res .b.ok{background:#E3F3EC;color:#2E8B6E}
+.res small{display:block;font-size:12px;font-weight:700;opacity:.85}.res strong{display:block;font-family:Fraunces,serif;font-size:26px;line-height:1.2;margin:3px 0}
+.xt{margin-top:14px;font-size:15px}
+details{margin-top:16px;border-top:1px dashed #E8D6C4;padding-top:12px}
+summary{cursor:pointer;font-weight:800;color:#D9465F;font-size:15px}
+.n{font-size:13px;color:#8a7466;margin-top:10px}
+.br{margin-top:14px;background:#FFF3E3;border-radius:12px;padding:12px 14px;font-size:14px}
+.br b{font-family:Fraunces,serif}
+h2{font-family:Fraunces,serif;font-size:23px;margin:34px 0 10px}
+ul{padding-left:20px}li{margin-bottom:6px}
+.soft{margin-top:34px;background:#3B2418;color:#FFF9F2;border-radius:18px;padding:22px}
+.soft h3{font-family:Fraunces,serif;font-size:22px;margin-bottom:8px}.soft p{font-size:15px;margin-bottom:14px;opacity:.92}
+.soft a{display:inline-block;background:#D9465F;color:#fff;font-weight:800;padding:13px 22px;border-radius:30px;text-decoration:none}
+.lnk{display:block;margin-top:14px;color:#D9465F;font-weight:800;text-decoration:none}
+.sig{margin-top:30px;text-align:center;font-family:Fraunces,serif;font-size:20px;color:#D9465F}.foot{text-align:center;color:#8a7466;font-size:13px;margin-top:4px}
+</style></head><body><div class="w">
+<div class="top"><img src="../img/anna.jpg" alt="" onerror="this.remove()"><div>Anna | Bolo e Boleto<small>@boloeboleto</small></div></div>
+<h1>Quanto cobrar pelo seu <em>bolo ou doce?</em></h1>
+<p class="lead">Coloque os números da última receita que você fez. Em 1 minuto você vê o preço justo, com o seu tempo, gás, luz, maquininha e lucro. Grátis e sem cadastro.</p>
+
+<div class="card">
+<label for="c0">Quanto gastou de ingredientes e embalagem (R$)</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="43">
+<div class="g2"><div><label for="c1">Tempo total, com limpeza (min)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
+<div><label for="c2">Quantas unidades ou fatias rende</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
+<label for="c3">Quanto você cobra hoje por unidade (R$)</label><input id="c3" type="number" inputmode="decimal" min="0" step="any" value="90">
+<div class="res"><div class="a"><small>Preço justo por unidade</small><strong id="o1">—</strong><small>para pagar tudo</small></div><div class="b" id="bx"><small id="o2l">Ficando na mesa</small><strong id="o2">—</strong><small id="o3">em cada unidade</small></div></div>
+<p class="xt" id="xt"></p>
+<div class="br" id="br"></div>
+<details><summary>Ajustar para a sua realidade</summary>
+<div class="g2"><div><label for="s">Quanto quer tirar por mês (R$)</label><input id="s" type="number" inputmode="decimal" value="2500"></div>
+<div><label for="h">Horas trabalhadas por mês</label><input id="h" type="number" inputmode="numeric" value="160"></div></div>
+<div class="g2"><div><label for="f">Custos fixos do mês (R$)</label><input id="f" type="number" inputmode="decimal" value="642"></div>
+<div><label for="l">Lucro desejado (%)</label><input id="l" type="number" inputmode="decimal" value="20"></div></div>
+<div class="g2"><div><label for="p">Perdas e sobras (%)</label><input id="p" type="number" inputmode="decimal" value="5"></div>
+<div><label for="m">Taxa da maquininha (%)</label><input id="m" type="number" inputmode="decimal" value="4"></div></div>
+<p class="n">Custos fixos: gás, luz, água, internet, MEI, aluguel de equipamento. Se não souber, deixe o exemplo.</p>
+</details>
+</div>
+
+<h2>Como a conta funciona</h2>
+<ul>
+<li><b>Ingredientes</b> + uma margem de perdas (aquele pouquinho que sobra na tigela).</li>
+<li><b>Seu tempo</b>: quanto você quer tirar no mês dividido pelas horas que trabalha.</li>
+<li><b>Gás, luz e água</b>: custos fixos divididos pelas horas, na proporção do tempo da receita.</li>
+<li><b>Lucro e maquininha</b> entram por cima, para não saírem do seu bolso.</li>
+</ul>
+<a class="lnk" href="../tabela/">Grátis também: tabela de quantas fatias rende cada aro →</a>
+
+<div class="soft"><h3>Quer fazer essa conta para todas as suas receitas?</h3>
+<p>A calculadora resolve um doce por vez. A <b>Receita do Lucro</b> é a planilha completa da Anna: todas as receitas, custos fixos, cardápio com preço e o guia para responder quando a cliente diz "tá caro".</p>
+<a href="../#oferta" onclick="fbq('track','ViewContent',{content_name:'receita-do-lucro',src:'calculadora'})">Conhecer a Receita do Lucro</a></div>
+
+<div class="sig">Conta com a Anna! 💖</div><div class="foot">Anna | Bolo e Boleto · @boloeboleto</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var fmt=function(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var g=function(i){var v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:0};
+var used=false;
+function run(ev){
+ var ing=g('c0'),min=g('c1'),un=Math.max(1,g('c2')),now=g('c3');
+ var S=g('s'),H=Math.max(1,g('h')),F=g('f'),M=g('l')/100,PER=g('p')/100,CARD=g('m')/100;
+ var tempo=min/60*(S/H),fixo=min/60*(F/H),ingr=ing*(1+PER);
+ var cost=ingr+tempo+fixo,den=Math.max(.05,1-M-CARD),unit=cost/den/un;
+ $('o1').textContent=cost>0?fmt(unit):'—';
+ var bx=$('bx');
+ if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent='Ficando na mesa';$('o2').textContent=fmt(unit-now);$('o3').textContent='em cada unidade';var n=8*un;$('xt').innerHTML='Se vender '+n.toLocaleString('pt-BR')+' por mês, são <b>'+fmt((unit-now)*n)+'</b> que poderiam ficar com você.';}
+ else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent='Saudável';$('o3').textContent='paga custos, tempo e lucro';$('xt').textContent='Ótimo sinal! Confira também os outros doces: é comum um deles esconder prejuízo.';}
+ else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
+ $('br').innerHTML=cost>0?'De onde vem o preço (total): ingredientes <b>'+fmt(ingr)+'</b> · seu tempo <b>'+fmt(tempo)+'</b> · gás, luz e fixos <b>'+fmt(fixo)+'</b> · lucro e maquininha <b>'+fmt(unit*un-cost)+'</b>':'';
+ if(!used&&ev&&ev.type==='input'){used=true;fbq('trackCustom','UsouCalculadora');}
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();
+</script></body></html>
