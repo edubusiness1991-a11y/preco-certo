@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edubusiness1991-a11y.github.io/preco-certo/sitemap.xml
