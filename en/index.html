@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Profit Recipe: the right price for every bake in 15 minutes</title><meta name="description" content="Enter the numbers from one recipe and see the price that covers ingredients, utilities, packaging, your time and still leaves a profit. Spreadsheet + guide with replies for “that’s expensive”. $9, one-time."><meta name="theme-color" content="#3B2418">
 <meta property="og:title" content="The Profit Recipe: the right price for every bake in 15 minutes"><meta property="og:description" content="Enter the numbers from one recipe and see the price that covers ingredients, utilities, packaging, your time and still leaves a profit. Spreadsheet + guide with replies for “that’s expensive”. $9, one-time."><meta property="og:type" content="website">
-<meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://edubusiness1991-a11y.github.io/preco-certo/en/"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Anna | Bolo e Boleto"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://edubusiness1991-a11y.github.io/preco-certo/en/">
+<meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-en.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://edubusiness1991-a11y.github.io/preco-certo/en/"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Anna | Bolo e Boleto"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://edubusiness1991-a11y.github.io/preco-certo/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://edubusiness1991-a11y.github.io/preco-certo/"><link rel="alternate" hreflang="es" href="https://edubusiness1991-a11y.github.io/preco-certo/es/"><link rel="alternate" hreflang="en" href="https://edubusiness1991-a11y.github.io/preco-certo/en/"><link rel="alternate" hreflang="x-default" href="https://edubusiness1991-a11y.github.io/preco-certo/en/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%23D9465F'/></svg>">
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -564,7 +564,7 @@ document.addEventListener('input',function(ev){if(!calc&&ev.target.closest&&ev.t
     var unit=cost/(1-M-CARD)/un;
     $('o1').textContent=cost>0?fmt(unit):'—';
     var bx=$('bx');
-    if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent=T[1];$('o2').textContent=fmt(unit-now);$('o3').textContent=T[2];var n=8*un;$('xt').innerHTML=X.month.replace('{n}',n.toLocaleString(NL)).replace('{v}','<b>'+fmt((unit-now)*n)+'</b>')+' '+X.nextStep;}
+    if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent=T[1];$('o2').textContent=fmt(unit-now);$('o3').textContent=T[2];var n=8*un;$('xt').innerHTML=X.month.replace('{n}',n.toLocaleString(NL)).replace('{v}','<b>'+fmt(Math.round(Math.round((unit-now)*100)/100*n*100)/100)+'</b>')+' '+X.nextStep;}
     else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent=T[3];$('o3').textContent=T[4];$('xt').textContent=X.healthyNext;}
     else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
   }
