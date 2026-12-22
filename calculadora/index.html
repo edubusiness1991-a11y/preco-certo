@@ -88,7 +88,7 @@ function run(ev){
  var cost=ingr+tempo+fixo,den=Math.max(.05,1-M-CARD),unit=cost/den/un;
  $('o1').textContent=cost>0?fmt(unit):'—';
  var bx=$('bx');
- if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent='Ficando na mesa';$('o2').textContent=fmt(unit-now);$('o3').textContent='em cada unidade';var n=8*un;$('xt').innerHTML='Se vender '+n.toLocaleString('pt-BR')+' por mês, são <b>'+fmt((unit-now)*n)+'</b> que poderiam ficar com você.';}
+ if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent='Ficando na mesa';$('o2').textContent=fmt(unit-now);$('o3').textContent='em cada unidade';var n=8*un;$('xt').innerHTML='Estimativa com os números que você digitou: se vender '+n.toLocaleString('pt-BR')+' por mês, são <b>'+fmt((unit-now)*n)+'</b> que poderiam ficar com você.';}
  else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent='Saudável';$('o3').textContent='paga custos, tempo e lucro';$('xt').textContent='Ótimo sinal! Confira também os outros doces: é comum um deles esconder prejuízo.';}
  else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
  $('br').innerHTML=cost>0?'De onde vem o preço (total): ingredientes <b>'+fmt(ingr)+'</b> · seu tempo <b>'+fmt(tempo)+'</b> · gás, luz e fixos <b>'+fmt(fixo)+'</b> · lucro e maquininha <b>'+fmt(unit*un-cost)+'</b>':'';
