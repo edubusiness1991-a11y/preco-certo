@@ -471,8 +471,8 @@ document.addEventListener('input',function(ev){if(!calc&&ev.target.closest&&ev.t
 <div class="wv" style="background:#FFFFFF" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#3B2418" d="M0 22C180 56 420 64 720 38S1200 0 1440 30V64H0Z"/></svg></div>
 <section class="story pin" id="story"><div class="stage"><div class="wrap">
   <div class="kicker">A conta que quase ninguém faz</div><h2>Quanto custa de verdade um bolo de chocolate de 2&nbsp;kg?</h2><p class="intro">Exemplo: a conta inteira de um bolo de chocolate de 2 kg, vendido a R$ 90. <span class="ph" id="hint">Role devagar ↓</span></p>
-  <div class="ln" data-i="0"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-slice"/></svg><span style="display:block">+ Ingredientes e caixa<small>É a parte que todo mundo lembra.</small></span></span><b>R$ 51,50</b></div><div class="ln" data-i="1"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg><span style="display:block">+ Gás, luz e MEI<small>O forno ligado também entra na conta.</small></span></span><b>R$ 12,04</b></div><div class="ln" data-i="2"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span style="display:block">+ Suas 3 horas de trabalho<small>Seu tempo é o ingrediente mais caro.</small></span></span><b>R$ 46,88</b></div><div class="ln" data-i="3"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whisk"/></svg><span style="display:block">+ Perdas<small>O que fica na panela e no bico de confeitar.</small></span></span><b>R$ 2,58</b></div>
-  <div class="tot"><span>= Custo real</span><b id="tot">R$ 0,00</b></div>
+  <div class="ln" data-i="0"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-slice"/></svg><span style="display:block">+ Ingredientes e caixa<small>É a parte que todo mundo lembra.</small></span></span><b>R$ 51,51</b></div><div class="ln" data-i="1"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg><span style="display:block">+ Gás, luz e MEI<small>O forno ligado também entra na conta.</small></span></span><b>R$ 12,04</b></div><div class="ln" data-i="2"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span style="display:block">+ Suas 3 horas de trabalho<small>Seu tempo é o ingrediente mais caro.</small></span></span><b>R$ 46,88</b></div><div class="ln" data-i="3"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whisk"/></svg><span style="display:block">+ Perdas<small>O que fica na panela e no bico de confeitar.</small></span></span><b>R$ 2,58</b></div>
+  <div class="tot"><span>= Custo real<small style="display:block;font-weight:400;opacity:.7">centavos arredondados, como no app</small></span><b id="tot">R$ 0,00</b></div>
   <div class="vd bt" id="bt">Vendido a R$ 90, esse bolo custa para você mais do que rende.</div>
   <div class="pr" id="pr"><small>Preço justo</small><b id="prv">R$ 148,68</b></div>
   <div class="vd cl" id="cl">Ninguém erra de propósito. A conta é que nunca foi feita inteira. Agora ela está aqui. <b style="color:#FFD4DB">E isso é só um bolo ↓</b></div>
@@ -668,10 +668,10 @@ document.addEventListener('input',function(ev){if(!calc&&ev.target.closest&&ev.t
   function prog(el){if(RM)return 1;if(MOB)return auto[el.id]||0;var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight));}
   // cena 1: a conta do bolo
   var story=$('story'),lns=story.querySelectorAll('.ln'),tot=$('tot'),pr=$('pr'),prv=$('prv'),bt=$('bt'),cl=$('cl'),hint=$('hint');
-  var VALS=[51.5,12.04,46.88,2.58],OLD=90,NEW=148.68,NM=8,TH=[.08,.2,.32,.44];
+  var VALS=[51.51,12.04,46.88,2.58],OLD=90,NEW=148.68,NM=8,TH=[.08,.2,.32,.44];
   function f1(){var p=prog(story),sum=0;
     lns.forEach(function(l,i){var k=clamp((p-TH[i])/.08);l.classList.toggle('on',k>0);sum+=VALS[i]*k;});
-    tot.textContent=fmt(sum);bt.classList.toggle('on',p>.54);var kp=clamp((p-.64)/.14);pr.classList.toggle('on',kp>0);prv.textContent=fmt(sum+(NEW-sum)*kp);
+    sum=Math.min(sum,113);tot.textContent=fmt(sum);bt.classList.toggle('on',p>.54);var kp=clamp((p-.64)/.14);pr.classList.toggle('on',kp>0);prv.textContent=fmt(sum+(NEW-sum)*kp);
     cl.classList.toggle('on',p>.84);hint.style.opacity=p>.05?0:.6;}
   // cena 2: o bolo rendendo mais
   var sa=$('sa'),sls=sa.querySelectorAll('.sl'),tgs=sa.querySelectorAll('.tg'),tgt=sa.querySelectorAll('.tgt'),cns=sa.querySelectorAll('.cn'),jf=$('jf');
