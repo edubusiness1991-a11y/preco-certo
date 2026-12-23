@@ -119,3 +119,4 @@ details p{font-size:14px;margin:8px 0 2px}
 .fq p{font-size:15px}
 
 .btn.sec{background:#fff;color:var(--choc);border:2px solid var(--choc);box-shadow:none;margin-top:18px;font-size:16px}
+.react+.btn.go{margin-top:12px}.btn.go{white-space:normal;line-height:1.25}

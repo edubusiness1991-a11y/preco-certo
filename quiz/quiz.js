@@ -65,13 +65,13 @@ R.chips=function(d,s){
       A[s.k]=ix;if(MAP[s.k])for(var mk in MAP[s.k])A[mk]=MAP[s.k][mk][ix];fb('trackCustom','QuizPergunta',{n:s.n,src:origSrc||'direto'});
       var rt=s.react&&(s.react[ix]||s.react.def);
       [].forEach.call(box.children,function(c){c.dataset.done=1});
-      if(rt){$('#rx',d).innerHTML='<div class="react"><img src="'+Q.avatar+'" alt=""><span>'+rt+'<small style="display:block;font-size:10px;color:var(--muted);font-weight:700">'+T.ia+'</small></span></div>';later(next,1500)}
+      if(rt){var gl=(s.go&&(s.go[ix]||s.go.def))||T.cont;$('#rx',d).innerHTML='<div class="react"><img src="'+Q.avatar+'" alt=""><span>'+rt+'<small style="display:block;font-size:10px;color:var(--muted);font-weight:700">'+T.ia+'</small></span></div><button class="btn go" id="ct" type="button">'+gl+'</button>';$('#ct',d).onclick=next;try{$('#ct',d).scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
       else later(next,260);
     };box.appendChild(b);
   });
 };
 R.multi=function(d,s){
-  d.innerHTML=head(s)+'<div class="opts"></div><button class="btn" id="ct">'+T.cont+'</button>';
+  d.innerHTML=head(s)+'<div class="opts"></div><button class="btn go" id="ct">'+(s.go||T.cont)+'</button>';
   var box=$('.opts',d),NONE=s.opts.length-1;
   A.bits=A.bits||{};
   s.opts.forEach(function(t,ix){
@@ -87,7 +87,7 @@ R.multi=function(d,s){
 };
 function numField(id,label,ph,val){return '<div class="fld"><label for="'+id+'">'+label+'</label><div class="nin" id="w'+id+'"><span>'+Q.cur.trim()+'</span><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+ph+'" value="'+(val||'')+'"></div><div class="err" id="e'+id+'"></div></div>'}
 R.nums=function(d,s){
-  d.innerHTML=head(s)+numField('p',s.f1,s.p1,A.Pin)+numField('i',s.f2,s.p2,A.unk?'':A.Iin)+'<button class="lnk" id="unk" type="button">'+s.unk+'</button><div class="micro" style="margin-top:0">'+s.micro+'</div><button class="btn" id="ct">'+T.cont+'</button>';
+  d.innerHTML=head(s)+numField('p',s.f1,s.p1,A.Pin)+numField('i',s.f2,s.p2,A.unk?'':A.Iin)+'<button class="lnk" id="unk" type="button">'+s.unk+'</button><div class="micro" style="margin-top:0">'+s.micro+'</div><button class="btn go" id="ct">'+(s.go||T.cont)+'</button>';
   var p=$('#p',d),i=$('#i',d);
   function bad(id,msg){$('#w'+id,d).classList.add('er');var e=$('#e'+id,d);e.textContent=msg;e.classList.add('show')}
   function ok(){['p','i'].forEach(function(x){$('#w'+x,d).classList.remove('er');$('#e'+x,d).classList.remove('show')})}
@@ -122,7 +122,7 @@ R.meta=function(d,s){
 };
 R.val=function(d,s){
   var h=s.dyn?s.dyn(vars()):s;
-  d.innerHTML='<div class="val"><div class="kick">'+h.kick+'</div><h2>'+h.title+'</h2>'+h.body+(h.fecho?'<div class="close">'+h.fecho+'</div>':'')+(h.src?'<div class="src">'+h.src+'</div>':'')+'<button class="btn" id="ct">'+T.cont+'</button></div>';
+  d.innerHTML='<div class="val"><div class="kick">'+h.kick+'</div><h2>'+h.title+'</h2>'+h.body+(h.fecho?'<div class="close">'+h.fecho+'</div>':'')+(h.src?'<div class="src">'+h.src+'</div>':'')+'<button class="btn go" id="ct">'+(h.go||s.go||T.cont)+'</button></div>';
   $('#ct',d).onclick=next;
 };
 R.val3=R.val;
