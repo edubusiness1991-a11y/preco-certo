@@ -220,7 +220,8 @@ R.result=function(d){
   h+='<div class="gar"><b>'+of.garQ+'</b>'+of.garA+'</div><p class="lim">'+of.lim+'</p>';
   var ft=of.fit;h+='<div class="fit"><div class="fy"><b>'+ft.yesT+'</b><ul>'+ft.yes.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="fn"><b>'+ft.noT+'</b><ul>'+ft.no.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div><h3 class="fqt">'+ft.faqT+'</h3>'+ft.faq.map(function(x){return '<details class="fq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('');
   if(A.emailed&&Q.pdf)h+='<a class="pdfb" href="'+Q.pdf+'" download>'+T.pdfBtn+'</a>';
-  h+='<a class="btn" id="buy" href="'+buyHref(prof)+'">'+of.btn+'</a><div class="micro">'+of.micro+'</div><a class="lnk" id="all" href="'+salesHref()+'">'+of.all+'</a><div class="sign">'+of.sign+'</div></div>';
+  if(!anc&&of.obj){var ob=of.obj(r,o,Q.prices.ao,r.P);if(ob)h+='<p style="margin-top:14px;text-align:center;color:var(--choc);font-weight:600">'+ob+'</p>';}
+  h+='<a class="btn" id="buy" href="'+buyHref(prof)+'">'+of.btn+'</a><div class="micro">'+of.micro+'</div><a class="lnk" id="all" href="'+salesHref()+'#story">'+of.all+'</a><div class="sign">'+of.sign+'</div></div>';
   d.innerHTML=h;
   $('#buy',d).addEventListener('click',function(){fb('track','InitiateCheckout',{content_name:Q.name,src:'quiz',perfil:prof})});
   if(!fired.res){fired.res=1;fb('trackCustom','QuizComplete',{perfil:prof,pontos:r.pts,src:origSrc||'direto'})}
