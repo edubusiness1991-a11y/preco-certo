@@ -35,6 +35,12 @@ ul{padding-left:20px}li{margin-bottom:6px}
 .soft a{display:inline-block;background:#D9465F;color:#fff;font-weight:800;padding:13px 22px;border-radius:30px;text-decoration:none}
 .lnk{display:block;margin-top:14px;color:#D9465F;font-weight:800;text-decoration:none}
 .sig{margin-top:30px;text-align:center;font-family:Fraunces,serif;font-size:20px;color:#D9465F}.foot{text-align:center;color:#8a7466;font-size:13px;margin-top:4px}
+.ind{margin-top:16px;background:#FFF3E3;border:1.5px dashed #D9465F;border-radius:14px;padding:14px}
+.ind p{font-weight:800;font-size:15px;margin-bottom:10px}
+.ind .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ind a,.ind button{font:inherit;font-weight:800;font-size:15px;text-align:center;text-decoration:none;border:0;border-radius:30px;padding:12px 8px;cursor:pointer;min-height:44px}
+.ind a{background:#2E8B6E;color:#fff}.ind button{background:#fff;color:#D9465F;border:1.5px solid #D9465F}
+@media(max-width:380px){.ind .bt{grid-template-columns:1fr}}
 </style></head><body><div class="w">
 <div class="top"><img src="../img/anna.jpg" alt="" onerror="this.remove()"><div>Anna | Bolo e Boleto<small>@boloeboleto</small></div></div>
 <h1>Quanto cobrar pelo seu <em>bolo ou doce?</em></h1>
@@ -48,6 +54,7 @@ ul{padding-left:20px}li{margin-bottom:6px}
 <div class="res"><div class="a"><small>Preço justo por unidade</small><strong id="o1">—</strong><small>para pagar tudo</small></div><div class="b" id="bx"><small id="o2l">Ficando na mesa</small><strong id="o2">—</strong><small id="o3">em cada unidade</small></div></div>
 <p class="xt" id="xt"></p>
 <div class="br" id="br"></div>
+<div class="ind"><p>Conhece alguém que cobra barato demais? Manda essa calculadora pra ela 💛</p><div class="bt"><a id="wa" href="#" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" id="cp">Copiar link</button></div></div>
 <details><summary>Ajustar para a sua realidade</summary>
 <div class="g2"><div><label for="s">Quanto quer tirar por mês (R$)</label><input id="s" type="number" inputmode="decimal" value="2500"></div>
 <div><label for="h">Horas trabalhadas por mês</label><input id="h" type="number" inputmode="numeric" value="160"></div></div>
@@ -95,4 +102,11 @@ function run(ev){
  if(!used&&ev&&ev.type==='input'){used=true;fbq('trackCustom','UsouCalculadora');}
 }
 document.querySelectorAll('.card input').forEach(function(e){e.addEventListener('input',run)});run();
+var IND='https://edubusiness1991-a11y.github.io/preco-certo/calculadora/?src=indica';
+$('wa').href='https://wa.me/?text='+encodeURIComponent('Achei essa calculadora grátis que mostra o preço justo do bolo, contando o seu tempo, gás e luz. Leva 1 minuto e não pede cadastro: '+IND);
+$('wa').addEventListener('click',function(){try{fbq('trackCustom','Indicacao',{via:'whatsapp'})}catch(x){}});
+$('cp').addEventListener('click',function(){var b=this;try{fbq('trackCustom','Indicacao',{via:'copiar'})}catch(x){}
+ var ok=function(){b.textContent='Link copiado! 💛'};
+ function fb(){var t=document.createElement('input');t.value=IND;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}t.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(IND).then(ok,fb)}else{fb()}});
 </script><script src="../js/lead.js"></script></body></html>
