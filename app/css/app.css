@@ -154,3 +154,23 @@ noscript p{padding:30px;font-weight:700}
 .install.rem{border-style:solid;border-color:var(--mint)}.install.rem .btn+.btn{margin-top:10px}
 #toast{box-shadow:0 6px 24px rgba(0,0,0,.28);border:2px solid var(--gold)}
 .avw{position:relative;display:inline-flex;flex:none}.iab{position:absolute;right:-6px;bottom:-4px;font:800 11px/1 Manrope,sans-serif;font-style:normal;background:#FFF1D6;color:#8A5A12;border-radius:6px;padding:2px 4px}
+
+/* Agenda de encomendas (T136) */
+#nav{grid-template-columns:repeat(6,1fr)}#nav a{font-size:13px;letter-spacing:-.2px;padding-left:0;padding-right:0;min-width:0}#nav a span{white-space:nowrap}
+.cal{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:14px 0}
+.calh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:4px}.calh h2{text-align:center;font-size:1.15rem}.calh h2::first-letter{text-transform:uppercase}
+.calh .ic{width:48px;height:48px;border:0;border-radius:12px;background:var(--sand);color:var(--choc);display:flex;align-items:center;justify-content:center;cursor:pointer}.calh .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.calw{margin:10px 0 4px}.calw span{text-align:center;font-weight:800;color:var(--mut);font-size:.9rem;text-transform:uppercase}
+.calg i{min-height:46px}
+.agday{position:relative;min-height:46px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--choc);font:700 1.05rem Manrope,sans-serif;cursor:pointer;padding:0}
+.agday.today{border-color:var(--gold);background:#FFF1D6}.agday.sel{background:var(--choc);color:#fff;border-color:var(--choc)}.agday.today.sel{box-shadow:0 0 0 3px var(--gold)}
+.agday u{position:absolute;left:50%;bottom:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--raspd);text-decoration:none}.agday.sel u{background:#fff}
+.agtoday{margin:10px 0 0;min-height:48px}
+.agsec{font-size:1.15rem;margin:22px 0 10px;text-transform:none}.agsec:first-letter{text-transform:uppercase}
+.agcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:8px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 10px;font:inherit;color:var(--choc);cursor:pointer;min-height:64px}
+.agcard.st-confirmado{border-left-color:var(--mint)}.agcard.st-entregue{border-left-color:#9a8a7e;opacity:.85}
+.agcard span{display:block}.agh{display:flex;justify-content:space-between;align-items:center;gap:8px}.agh b{font:800 1.15rem Manrope,sans-serif}.agst{font-style:normal;font-weight:800;font-size:.9rem;background:var(--sand);border-radius:20px;padding:3px 10px}
+.agn{font:700 1.1rem/1.3 Fraunces,Georgia,serif;margin-top:2px}.agd,.ago{color:var(--mut)}.agv{font-weight:800;color:var(--mintd);margin-top:4px}
+.agsum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.agsum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.agsum span{display:block;color:var(--mut);font-weight:700;font-size:.95rem}.agsum b{display:block;font:800 1.2rem Fraunces,Georgia,serif;overflow-wrap:anywhere}.agsum b.g{color:var(--mintd)}.agsum b.r{color:var(--raspd)}
+.aghome{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;margin:12px 0;background:#fff;border:2px solid var(--raspd);border-radius:16px;text-decoration:none;color:var(--choc)}.aghome>svg:first-child{width:34px;height:34px;flex:none;color:var(--raspd);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.aghome .tx{flex:1;min-width:0}.aghome b{display:block;font-weight:800}.aghome small{display:block;color:var(--mut);font-size:1rem}.aghome>svg:last-child{width:22px;height:22px;flex:none}
+.iw input[type=date],.iw input[type=time]{min-height:44px}

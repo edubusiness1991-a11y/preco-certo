@@ -40,7 +40,7 @@
   function seed() {
     var d = D.defaults;
     return {
-      v: 2, savedAt: 0, lastBackup: 0, remindAt: 0, onboarded: false, done: {}, dismiss: {},
+      v: 2, savedAt: 0, lastBackup: 0, remindAt: 0, onboarded: false, done: {}, dismiss: {}, pedidos: [],
       cfg: { salario: d.salario, horas: d.horas, margem: d.margem, cartao: d.cartao, app: d.app, perdas: d.perdas, fixos: d.fixos.map(function (f) { return { n: f[0], v: f[1] }; }) },
       ings: D.ing.map(function (i) { return { id: i[0], nome: i[2], un: i[1], qtd: i[3], preco: i[4], ex: 1 }; }),
       recs: D.recs.map(function (r) { return { id: r.id, nome: r.nome, rende: r.rende, tempo: r.tempo, cobra: r.cobra, vende: r.vende, unid: D.unidDef, itens: r.itens.map(function (x) { return { ing: x[0], qtd: x[1] }; }), ex: 1 }; }),
@@ -131,7 +131,7 @@
   /* ---------- rotas ---------- */
   var ROUTES = {
     inicio: { tab: 'inicio', fn: vInicio }, receitas: { tab: 'receitas', fn: vReceitas }, receita: { tab: 'receitas', back: '#/receitas', fn: vReceita },
-    compras: { tab: 'compras', fn: vCompras }, festa: { tab: 'festa', fn: vFesta }, mais: { tab: 'mais', fn: vMais },
+    compras: { tab: 'compras', fn: vCompras }, festa: { tab: 'festa', fn: vFesta }, agenda: { tab: 'agenda', fn: vAgenda }, mais: { tab: 'mais', fn: vMais },
     guia: { tab: 'mais', back: '#/mais', fn: vGuia }, respostas: { tab: 'mais', back: '#/mais', fn: vRespostas },
     legendas: { tab: 'mais', back: '#/mais', fn: vLegendas }, reajuste: { tab: 'mais', back: '#/mais', fn: vReajuste },
     cardapio: { tab: 'mais', back: '#/mais', fn: vCardapio }, numeros: { tab: 'mais', back: '#/mais', fn: vNumeros },
@@ -170,7 +170,7 @@
   function vInicio() {
     var hasEx = S.recs.some(function (r) { return r.ex; });
     var h = '<section class="hero"><img src="' + ANNA + '" alt="Anna" width="84" height="84"><div><p class="hi">' + esc(T.oi) + '</p><p class="hi2">' + esc(T.conta) + '</p><span class="ia">' + esc(T.ia) + '</span></div></section>';
-    h += backupReminder();
+    h += backupReminder() + agHomeCard();
     h += '<h2>' + esc(T.mesaT) + '</h2><p class="help">' + esc(T.mesaP) + '</p><div class="tot" id="tot"></div>';
     h += installBanner();
     h += '<div id="hrows">' + S.recs.map(homeRow).join('') + '</div>';
@@ -178,6 +178,10 @@
     if (hasEx) h += '<p class="note">' + esc(T.exNote) + '</p>';
     h += '<a class="btn mint" href="#/compras">' + ICON.basket + '<span>' + esc(T.trocarPrecos) + '</span></a>';
     return { title: T.titulo, html: h };
+  }
+  function agHomeCard() {
+    agInit(); var td = todayStr(), l = pedList().filter(function (o) { return o.data >= td && o.status !== 'entregue'; }).sort(function (a, b) { return (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')); }), n = pedList().filter(function (o) { return o.data && o.data.slice(0, 7) === td.slice(0, 7); }).length;
+    return '<a class="aghome" href="#/agenda">' + ICON.cal + '<span class="tx"><b>' + esc(AG.titulo) + '</b><small>' + esc(l.length ? tpl(AG.inicioProx, { c: l[0].cliente || l[0].desc || '', d: fmtShort(l[0].data) + (l[0].hora ? ' ' + l[0].hora : '') }) + ' · ' + tpl(AG.inicioN, { n: n }) : AG.inicioNada) + '</small></span>' + ICON.chev + '</a>';
   }
   function homeRow(r) {
     return '<article class="card hrow"><a class="nm" href="#/receita/' + r.id + '">' + esc(r.nome || T.semNome) + ICON.chev + '</a>' +
@@ -338,8 +342,69 @@
       '<dl><div><dt>' + esc(F.sinalV) + '</dt><dd>' + money(o.sinal) + '</dd></div><div><dt>' + esc(F.resta) + '</dt><dd>' + money(o.resta) + '</dd></div>' +
       '<div><dt>' + esc(F.nBolos) + '</dt><dd>' + numf(o.nBolos, 0) + '</dd></div><div><dt>' + esc(F.centos) + '</dt><dd>' + numf(o.centos, 2) + '</dd></div></dl>' +
       (det ? '<ul class="det">' + det + '</ul>' : '') + '</section>' +
-      '<h2>' + esc(T.msgWhats) + '</h2><div class="card"><p class="msg pre">' + esc(msg) + '</p><button class="btn pri big" data-a="copyFesta">' + ICON.copy + '<span>' + esc(T.copiarWhats) + '</span></button></div>';
+      '<button class="btn mint" data-a="festaToAg">' + ICON.cal + '<span>' + esc(AG.daFesta) + '</span></button><h2>' + esc(T.msgWhats) + '</h2><div class="card"><p class="msg pre">' + esc(msg) + '</p><button class="btn pri big" data-a="copyFesta">' + ICON.copy + '<span>' + esc(T.copiarWhats) + '</span></button></div>';
   }
+
+  /* ---------- Agenda de encomendas (calendário) ---------- */
+  var AG = (window.RL_AG || {})[D.lang] || window.RL_AG.pt;
+  var agY = 0, agM = 0, agSel = '';
+  ICON.cal = svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/>');
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + p2(m + 1) + '-' + p2(d); }
+  function todayStr() { var n = new Date(); return ymd(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function agInit() { if (!agSel) { var t = todayStr(); agSel = t; agY = +t.slice(0, 4); agM = +t.slice(5, 7) - 1; } }
+  function fmtDay(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(D.locale, { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function fmtShort(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(D.locale, { day: 'numeric', month: 'short' }); }
+  function pedList() { if (!S.pedidos) S.pedidos = []; return S.pedidos; }
+  function recebido(o) { var v = C.N(o.valor); if (o.status === 'entregue') return v; return o.sinalPago ? Math.min(C.N(o.sinalValor), v || C.N(o.sinalValor)) : 0; }
+  function dayOrders(d) { return pedList().filter(function (o) { return o.data === d; }).sort(function (a, b) { return String(a.hora || '99').localeCompare(String(b.hora || '99')); }); }
+  function orderCard(o) {
+    var rc = recebido(o), resta = Math.max(0, C.N(o.valor) - rc);
+    return '<button class="agcard st-' + esc(o.status) + '" data-a="agEdit" data-id="' + o.id + '"><span class="agh"><b>' + esc(o.hora || '--:--') + '</b><em class="agst">' + esc(AG.st[o.status] || '') + '</em></span>' +
+      '<span class="agn">' + esc(o.cliente || o.desc || '') + '</span>' + (o.cliente && o.desc ? '<span class="agd">' + esc(o.desc) + '</span>' : '') +
+      '<span class="agv">' + money(o.valor) + ' · ' + esc(o.sinalPago ? AG.sinalPago + ' ' + money(o.sinalValor) : AG.semSinal) + (resta > 0.004 ? ' · ' + esc(AG.resta) + ' ' + money(resta) : '') + '</span>' + (o.obs ? '<span class="ago">' + esc(o.obs) + '</span>' : '') + '</button>';
+  }
+  function vAgenda() {
+    agInit(); var td = todayStr(), list = pedList();
+    var first = new Date(agY, agM, 1), start = first.getDay(), dim = new Date(agY, agM + 1, 0).getDate(), pre = agY + '-' + p2(agM + 1) + '-';
+    var wd = ''; for (var w = 0; w < 7; w++) wd += '<span>' + esc(new Date(2023, 0, 1 + w).toLocaleDateString(D.locale, { weekday: 'narrow' })) + '</span>';
+    var cells = ''; for (var i = 0; i < start; i++) cells += '<i></i>';
+    for (var d = 1; d <= dim; d++) {
+      var ds = ymd(agY, agM, d), has = list.some(function (o) { return o.data === ds; });
+      cells += '<button class="agday' + (ds === td ? ' today' : '') + (ds === agSel ? ' sel' : '') + (has ? ' has' : '') + '" data-a="agDay" data-d="' + ds + '" aria-label="' + esc(fmtDay(ds)) + '"' + (ds === agSel ? ' aria-pressed="true"' : '') + '>' + d + (has ? '<u></u>' : '') + '</button>';
+    }
+    var mon = list.filter(function (o) { return o.data && o.data.indexOf(pre) === 0; }), prev = 0, rec = 0;
+    mon.forEach(function (o) { prev += C.N(o.valor); rec += recebido(o); });
+    var title = first.toLocaleDateString(D.locale, { month: 'long', year: 'numeric' }), day = dayOrders(agSel);
+    var h = '<p class="help">' + esc(AG.sub) + '</p><button class="btn pri big" data-a="agNew">' + ICON.plus + '<span>' + esc(AG.novo) + '</span></button>' +
+      '<section class="cal"><div class="calh"><button class="ic" data-a="agPrev" aria-label="' + esc(AG.ant) + '">' + ICON.back + '</button><h2>' + esc(title) + '</h2><button class="ic" data-a="agNext" aria-label="' + esc(AG.prox) + '">' + ICON.chev + '</button></div>' +
+      '<div class="calw">' + wd + '</div><div class="calg">' + cells + '</div><button class="btn ghost agtoday" data-a="agToday">' + esc(AG.hoje) + '</button></section>' +
+      '<h2 class="agsec">' + esc(AG.diaT) + ': ' + esc(fmtDay(agSel)) + '</h2>' + (day.length ? day.map(orderCard).join('') : '<p class="note">' + esc(AG.diaVazio) + '</p>') +
+      '<h2 class="agsec">' + esc(AG.resumo) + '</h2><section class="agsum"><div><span>' + esc(AG.nEnc) + '</span><b>' + mon.length + '</b></div><div><span>' + esc(AG.prev) + '</span><b>' + money(prev) + '</b></div><div><span>' + esc(AG.rec) + '</span><b class="g">' + money(rec) + '</b></div><div><span>' + esc(AG.falta) + '</span><b class="r">' + money(Math.max(0, prev - rec)) + '</b></div></section><p class="help small">' + esc(AG.resNota) + '</p>';
+    return { title: AG.titulo, html: h };
+  }
+  function agSelect(id, opts, val) { return '<span class="iw sel"><select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></span>'; }
+  function agForm(o) {
+    var isNew = !o.id, h = '<h2>' + esc(isNew ? AG.novo : AG.editar) + '</h2>' +
+      field(AG.cliente, 'ag-c', o.cliente || '', { text: 1, ph: AG.clienteEx }) +
+      '<div class="two"><label class="fld"><span class="lb">' + esc(AG.data) + '</span><span class="iw"><input id="ag-d" type="date" value="' + esc(o.data || '') + '"></span></label>' +
+      '<label class="fld"><span class="lb">' + esc(AG.hora) + '</span><span class="iw"><input id="ag-h" type="time" value="' + esc(o.hora || '') + '"></span></label></div>' +
+      '<label class="fld"><span class="lb">' + esc(AG.oque) + '</span><span class="iw"><textarea id="ag-o" rows="2" placeholder="' + esc(AG.oqueEx) + '">' + esc(o.desc || '') + '</textarea></span></label>';
+    if (S.recs.length) h += '<label class="fld"><span class="lb">' + esc(AG.puxar) + '</span>' + agSelect('ag-r', [['', AG.nenhuma]].concat(S.recs.map(function (r) { return [r.id, r.nome || T.semNome]; })), '') + '<span class="help">' + esc(AG.puxarH) + '</span></label>';
+    h += field(AG.valor, 'ag-v', inp(o.valor, 1), { suf: D.cur }) +
+      '<div class="two"><label class="fld"><span class="lb">' + esc(AG.sinalQ) + '</span>' + agSelect('ag-sp', [['0', AG.nao], ['1', AG.sim]], o.sinalPago ? '1' : '0') + '</label>' + field(AG.sinalV, 'ag-sv', inp(o.sinalValor, 1), { suf: D.cur }) + '</div>' +
+      '<label class="fld"><span class="lb">' + esc(AG.status) + '</span>' + agSelect('ag-s', [['orcado', AG.st.orcado], ['confirmado', AG.st.confirmado], ['entregue', AG.st.entregue]], o.status || 'orcado') + '</label>' +
+      '<label class="fld"><span class="lb">' + esc(AG.obs) + '</span><span class="iw"><textarea id="ag-ob" rows="2" placeholder="' + esc(AG.obsEx) + '">' + esc(o.obs || '') + '</textarea></span></label>' +
+      '<button class="btn pri big" data-a="agSave" data-id="' + esc(o.id || '') + '">' + ICON.check + '<span>' + esc(AG.salvar) + '</span></button>' + (isNew ? '' : '<button class="btn danger-o" data-a="agDel" data-id="' + o.id + '">' + ICON.x + '<span>' + esc(AG.excluir) + '</span></button>');
+    openSheet(h, function () {
+      var r = $('#ag-r'); if (r) r.addEventListener('change', function () {
+        var rec = byId(S.recs, r.value); if (!rec) return; var x = R(rec);
+        if (!$('#ag-o').value.trim()) $('#ag-o').value = rec.nome || ''; if (x.preco > 0) $('#ag-v').value = inp(Math.round(x.preco * 100) / 100, 1);
+      });
+    });
+  }
+  function agPick() { var t = todayStr(), pre = agY + '-' + p2(agM + 1); agSel = t.slice(0, 7) === pre ? t : pre + '-01'; }
+  function agRefresh() { if (cur.name === 'agenda') route(); }
 
   /* ---------- Mais ---------- */
   function vMais() {
@@ -444,7 +509,7 @@
   function doImport(txt) {
     try {
       var o = JSON.parse(txt.trim()), st = o.state || o; if (!st.cfg || !st.ings || !st.recs) throw 0;
-      S = migrate(st);
+      if (!st.pedidos) st.pedidos = pedList().slice(); S = migrate(st);
       saveNow(); toast(T.restaurado); location.hash = '#/inicio'; route();
     } catch (e) { toast(T.impErro); }
   }
@@ -494,6 +559,28 @@
   /* ---------- ações ---------- */
   var A = {
     closeSheet: closeSheet,
+    agPrev: function () { agM--; if (agM < 0) { agM = 11; agY--; } agPick(); route(); },
+    agNext: function () { agM++; if (agM > 11) { agM = 0; agY++; } agPick(); route(); },
+    agToday: function () { var t = todayStr(); agSel = t; agY = +t.slice(0, 4); agM = +t.slice(5, 7) - 1; route(); },
+    agDay: function (b) { agSel = b.dataset.d; var sc = window.scrollY; route(); window.scrollTo(0, sc); },
+    agNew: function () { agInit(); agForm({ data: agSel, status: 'orcado' }); },
+    agEdit: function (b) { var o = byId(pedList(), b.dataset.id); if (o) agForm(o); },
+    agSave: function (b) {
+      var cl = $('#ag-c').value.trim(), ds = $('#ag-d').value, desc = $('#ag-o').value.trim();
+      if (!ds || (!cl && !desc)) { toast(AG.falt); return; }
+      var v = C.parse($('#ag-v').value), sp = $('#ag-sp').value === '1', sv = C.parse($('#ag-sv').value);
+      if (sp && !(sv > 0)) sv = 0;
+      var data = { cliente: cl, data: ds, hora: $('#ag-h').value, desc: desc, valor: v, sinalPago: sp, sinalValor: sv, status: $('#ag-s').value, obs: $('#ag-ob').value.trim() };
+      var o = b.dataset.id ? byId(pedList(), b.dataset.id) : null;
+      if (o) { for (var k in data) o[k] = data[k]; o.editado = Date.now(); } else { data.id = uid('p'); data.criado = Date.now(); pedList().push(data); }
+      agSel = ds; agY = +ds.slice(0, 4); agM = +ds.slice(5, 7) - 1; saveNow(); closeSheet(); toast(AG.salvo);
+      if (cur.name === 'agenda') route(); else location.hash = '#/agenda';
+    },
+    agDel: function (b) { var id = b.dataset.id; confirmBox(AG.conf, AG.excluir, function () { S.pedidos = pedList().filter(function (o) { return o.id !== id; }); saveNow(); closeSheet(); toast(AG.apagada); agRefresh(); }); },
+    festaToAg: function () {
+      var f = S.festa, o = C.festa(S); agInit();
+      agForm({ cliente: f.cliente || '', data: f.data || agSel, desc: tpl(AG.festaDesc, { n: numf(f.conv, 2) }), valor: Math.round(o.total * 100) / 100, sinalValor: Math.round(o.sinal * 100) / 100, status: 'orcado' });
+    },
     copy: function (b) { copyText(b.dataset.t); },
     cYes: function () { var c = $('#confirm'), f = c._yes; c.className = ''; c.innerHTML = ''; if (f) f(); },
     cNo: function () { var c = $('#confirm'); c.className = ''; c.innerHTML = ''; },
@@ -549,7 +636,7 @@
     expCopy: function () { copyText(backupJSON(), T.copiadoBackup); backedUp(); },
     remLater: function () { S.remindAt = Date.now(); saveNow(); route(); },
     impText: function () { var t = $('#bt').value; if (!t.trim()) { toast(T.impErro); return; } doImport(t); },
-    resetAll: function () { confirmBox(T.confZerar, T.zerar, function () { try { localStorage.removeItem(KEY); } catch (e) {} S = seed(); saveNow(); location.hash = '#/inicio'; route(); wiz(0); }); },
+    resetAll: function () { confirmBox(T.confZerar + ' ' + AG.keep, T.zerar, function () { try { localStorage.removeItem(KEY); } catch (e) {} var keep = pedList(); S = seed(); S.pedidos = keep; saveNow(); location.hash = '#/inicio'; route(); wiz(0); }); },
     redoWiz: function () { wiz(0); },
     wizNext: function () { if (wizStep < 2) wiz(wizStep + 1); else wizEnd(); },
     wizBack: function () { wiz(wizStep - 1); },
@@ -599,7 +686,7 @@
   function boot() { load(function (st) { S = st; start(); }); }
   function start() {
     view = $('#view'); checkPersist();
-    $('#nav').innerHTML = [['inicio', 'home', T.nInicio], ['receitas', 'cake', T.nReceitas], ['compras', 'basket', T.nCompras], ['festa', 'party', T.nFesta], ['mais', 'more', T.nMais]].map(function (n) { return '<a href="#/' + n[0] + '" data-t="' + n[0] + '">' + ICON[n[1]] + '<span>' + esc(n[2]) + '</span></a>'; }).join('');
+    $('#nav').innerHTML = [['inicio', 'home', T.nInicio], ['agenda', 'cal', AG.nav], ['receitas', 'cake', T.nReceitas], ['compras', 'basket', T.nCompras], ['festa', 'party', T.nFesta], ['mais', 'more', T.nMais]].map(function (n) { return '<a href="#/' + n[0] + '" data-t="' + n[0] + '">' + ICON[n[1]] + '<span>' + esc(n[2]) + '</span></a>'; }).join('');
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', location.pathname + '#/inicio');
     route();
