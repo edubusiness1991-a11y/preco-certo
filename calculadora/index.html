@@ -5,6 +5,7 @@
 <meta property="og:title" content="Calculadora grátis: quanto cobrar pelo seu bolo?"><meta property="og:description" content="Grátis e sem cadastro. Conta com a Anna!"><meta property="og:image" content="https://edubusiness1991-a11y.github.io/preco-certo/og-pt.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1156586960317038');fbq('track','PageView');</script>
+<script>var DL=Date.parse('2026-12-31T23:59:59-03:00');if(Date.now()>=DL)document.documentElement.className+=' exp';</script>
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:Manrope,sans-serif;background:#FFF9F2;color:#3B2418;line-height:1.55}
 .w{max-width:560px;margin:0 auto;padding:30px 20px 56px}
@@ -41,12 +42,33 @@ ul{padding-left:20px}li{margin-bottom:6px}
 .ind a,.ind button{font:inherit;font-weight:800;font-size:15px;text-align:center;text-decoration:none;border:0;border-radius:30px;padding:12px 8px;cursor:pointer;min-height:44px}
 .ind a{background:#2E8B6E;color:#fff}.ind button{background:#fff;color:#D9465F;border:1.5px solid #D9465F}
 @media(max-width:380px){.ind .bt{grid-template-columns:1fr}}
+.ao{display:none}.exp .lo{display:none}.exp .ao{display:inline}
+.again{display:block;width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:15px;color:#3B2418;background:#fff;border:1.5px solid #E8D6C4;border-radius:30px;padding:12px;cursor:pointer;min-height:44px}
+.lock{display:none;background:#fff;border:2px solid #D9465F;border-radius:20px;padding:22px 20px;box-shadow:0 12px 34px rgba(217,70,95,.16)}
+.lock.on{display:block}
+.lock .kk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C8893A}
+.lock h2{margin:6px 0 10px;font-size:25px;line-height:1.15}
+.lock p{font-size:16px;margin-bottom:12px}
+.lock ul{list-style:none;padding:0;margin:0 0 14px}.lock li{padding:3px 0 3px 26px;position:relative;font-size:15px;font-weight:600}
+.lock li:before{content:"\2713";position:absolute;left:0;color:#2E8B6E;font-weight:800}
+.lock .pr{background:#FFF3E3;border-radius:14px;padding:12px 14px;text-align:center;margin-bottom:14px}
+.lock .pr b{font-family:Fraunces,serif;font-size:30px;color:#3B2418;display:block;line-height:1.1}.lock .pr small{color:#8a7466;font-size:13px;font-weight:600}
+.lock .go{display:block;background:#D9465F;color:#fff;font-weight:800;font-size:18px;text-align:center;text-decoration:none;border-radius:32px;padding:16px 18px;min-height:56px;box-shadow:0 8px 22px rgba(217,70,95,.3)}
+.lock .gar{font-size:13.5px;color:#5a4434;text-align:center;margin-top:10px}
+.lock .sec{display:block;text-align:center;margin-top:12px;color:#3B2418;font-weight:700;text-decoration:underline;font-size:15px}
 </style></head><body><div class="w">
 <div class="top"><img src="../img/anna.jpg" alt="" onerror="this.remove()"><div>Anna | Bolo e Boleto<small>@boloeboleto</small></div></div>
 <h1>Quanto cobrar pelo seu <em>bolo ou doce?</em></h1>
 <p class="lead">Coloque os números da última receita que você fez. Em 1 minuto você vê o preço justo, com o seu tempo, gás, luz, maquininha e lucro. Grátis e sem cadastro.</p>
 
-<div class="card">
+<div class="lock" id="lock"><div class="kk">Sua conta grátis está pronta</div><h2>Você já fez sua conta grátis 💛</h2><p>Para calcular todo o seu cardápio, salvar receitas, agenda e mais, o app <b>Receita do Lucro</b> faz tudo.</p>
+<ul><li>App no celular para calcular todas as receitas e salvar tudo</li><li>Planilha (Excel e Google Planilhas) + guia em PDF</li><li>4 bônus: orçamento de festa, cardápio de preços, plano de reajuste e 30 legendas</li></ul>
+<div class="pr"><b><span class="lo">R$ 27</span><span class="ao">R$ 37</span></b><small><span class="lo">pagamento único · preço de lançamento até 31/12 às 23:59 · <s>R$ 37</s> a partir de 1/1</span><span class="ao">pagamento único, sem mensalidade</span></small></div>
+<a class="go" id="lgo" href="https://pay.hotmart.com/L109064554P">Quero o app completo →</a>
+<p class="gar"><b>15 dias de garantia:</b> se não servir, a Hotmart devolve 100% · Pix ou cartão · acesso na hora</p>
+<a class="sec" id="lsec" href="../#oferta">Ver tudo que vem no kit</a></div>
+
+<div class="card" id="card">
 <label for="c0">Quanto gastou de ingredientes e embalagem (R$)</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="43">
 <div class="g2"><div><label for="c1">Tempo total, com limpeza (min)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
 <div><label for="c2">Quantas unidades ou fatias rende</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
@@ -55,6 +77,7 @@ ul{padding-left:20px}li{margin-bottom:6px}
 <p class="xt" id="xt"></p>
 <div class="br" id="br"></div>
 <div class="ind"><p>Conhece alguém que cobra barato demais? Manda essa calculadora pra ela 💛</p><div class="bt"><a id="wa" href="#" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" id="cp">Copiar link</button></div></div>
+<button type="button" class="again" id="again">Calcular outro doce</button>
 <details><summary>Ajustar para a sua realidade</summary>
 <div class="g2"><div><label for="s">Quanto quer tirar por mês (R$)</label><input id="s" type="number" inputmode="decimal" value="2500"></div>
 <div><label for="h">Horas trabalhadas por mês</label><input id="h" type="number" inputmode="numeric" value="160"></div></div>
@@ -77,7 +100,7 @@ ul{padding-left:20px}li{margin-bottom:6px}
 </ul>
 <a class="lnk" href="../tabela/">Grátis também: tabela de quantas fatias rende cada aro →</a>
 
-<div class="soft"><h3>Quer fazer essa conta para todas as suas receitas?</h3>
+<div class="soft" id="soft"><h3>Quer fazer essa conta para todas as suas receitas?</h3>
 <p>A calculadora resolve um doce por vez. A <b>Receita do Lucro</b> é a planilha completa da Anna: todas as receitas, custos fixos, cardápio com preço e o guia para responder quando a cliente diz "tá caro".</p>
 <a href="../#oferta" onclick="fbq('track','ViewContent',{content_name:'receita-do-lucro',src:'calculadora'})">Conhecer a Receita do Lucro</a></div>
 
@@ -88,6 +111,19 @@ var $=function(i){return document.getElementById(i)};
 var fmt=function(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var g=function(i){var v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:0};
 var used=false;
+var KEY='bb_calc_n';
+function lsGet(){try{return parseInt(localStorage.getItem(KEY)||'0',10)||0}catch(e){return 0}}
+function lsSet(n){try{localStorage.setItem(KEY,String(n))}catch(e){}}
+var sp=new URLSearchParams(location.search);
+function qs(extra){var o=[];sp.forEach(function(v,k){if(k!=='src'&&k!=='sck')o.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});return o.concat(extra).join('&')}
+$('lgo').href='https://pay.hotmart.com/L109064554P?'+qs(['src=calc_lock','sck=calc_lock']);
+$('lsec').href='../?'+qs(['src=calc_lock'])+'#oferta';
+$('lgo').addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:'Receita do Lucro',src:'calc_lock'})}catch(x){}});
+$('lsec').addEventListener('click',function(){try{fbq('track','ViewContent',{content_name:'receita-do-lucro',src:'calc_lock'})}catch(x){}});
+var locked=false;
+function showLock(){if(locked)return;locked=true;$('card').style.display='none';var sf=$("soft");if(sf)sf.style.display="none";$('lock').className='lock on';try{fbq('trackCustom','CalcTravada')}catch(x){}window.scrollTo(0,0)}
+$('again').addEventListener('click',showLock);
+if(lsGet()>=1)showLock();
 function run(ev){
  var ing=g('c0'),min=g('c1'),un=Math.max(1,g('c2')),now=g('c3');
  var S=g('s'),H=Math.max(1,g('h')),F=g('f'),M=g('l')/100,PER=g('p')/100,CARD=g('m')/100;
@@ -99,7 +135,7 @@ function run(ev){
  else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent='Saudável';$('o3').textContent='paga custos, tempo e lucro';$('xt').textContent='Ótimo sinal! Confira também os outros doces: é comum um deles esconder prejuízo.';}
  else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
  $('br').innerHTML=cost>0?'De onde vem o preço (total): ingredientes <b>'+fmt(ingr)+'</b> · seu tempo <b>'+fmt(tempo)+'</b> · gás, luz e fixos <b>'+fmt(fixo)+'</b> · lucro e maquininha <b>'+fmt(unit*un-cost)+'</b>':'';
- if(!used&&ev&&ev.type==='input'){used=true;fbq('trackCustom','UsouCalculadora');}
+ if(!used&&ev&&ev.type==='input'){used=true;if(lsGet()<1)lsSet(1);fbq('trackCustom','UsouCalculadora');}
 }
 document.querySelectorAll('.card input').forEach(function(e){e.addEventListener('input',run)});run();
 var IND='https://edubusiness1991-a11y.github.io/preco-certo/calculadora/?src=indica';

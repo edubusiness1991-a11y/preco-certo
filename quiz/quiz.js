@@ -177,6 +177,7 @@ window.__quizCompute=compute;window.__quizA=A;
 /* ---------- resultado ---------- */
 function isExp(){return Date.now()>=DL}
 function buyHref(prof){return Q.checkout+'?'+qstr(['src=quiz','sck=quiz'+prof])}
+function calcHref(prof){return Q.freeCalc+'?'+qstr(['src=quiz','perfil='+prof].concat(origSrc?['from='+encodeURIComponent(origSrc)]:[]))}
 function salesHref(){return Q.sales+'?'+qstr(['src='+(origSrc||'quiz')])}
 R.result=function(d){
   var r=compute(),t=T.res,prof=r.prof,nm=A.name?', '+esc(A.name):'';
@@ -212,6 +213,8 @@ R.result=function(d){
   if(A.anos===3)dyn.push(t.dyn.old);
   dyn.slice(0,2).forEach(function(x){h+='<div class="dyn">'+x+'</div>'});
   h+='<p class="bridge">'+fmt(t.bridge,{d:'<b>'+t.des[A.desejo].d+'</b>',p:'<b>'+t.des[A.desejo].p+'</b>'})+'</p>';
+  var FC=!!Q.freeCalc;
+  if(FC)h+='<a class="btn" id="free0" href="'+calcHref(prof)+'">'+T.offer.free+'</a><div class="micro">'+T.offer.freeMicro+'</div>';
   /* oferta */
   var of=T.offer,kp=Q.prices[isExp()?'ao':'lo'];
   h+='<div class="offer"><div class="kick">'+of.kick+'</div><h2>'+of.title+'</h2><img class="kit" src="'+Q.kit+'" width="1200" height="900" loading="lazy" alt="'+of.alt+'"><ul class="kl">'+of.kit.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="bon"><b>'+of.bonL+'</b>'+of.bonus+'</div>';
@@ -221,9 +224,10 @@ R.result=function(d){
   var ft=of.fit;h+='<div class="fit"><div class="fy"><b>'+ft.yesT+'</b><ul>'+ft.yes.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="fn"><b>'+ft.noT+'</b><ul>'+ft.no.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div><h3 class="fqt">'+ft.faqT+'</h3>'+ft.faq.map(function(x){return '<details class="fq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('');
   if(A.emailed&&Q.pdf)h+='<a class="pdfb" href="'+Q.pdf+'" download>'+T.pdfBtn+'</a>';
   if(!anc&&of.obj){var ob=of.obj(r,o,Q.prices.ao,r.P);if(ob)h+='<p style="margin-top:14px;text-align:center;color:var(--choc);font-weight:600">'+ob+'</p>';}
-  h+='<a class="btn" id="buy" href="'+buyHref(prof)+'">'+of.btn+'</a><div class="micro">'+of.micro+'</div><a class="lnk" id="all" href="'+salesHref()+'#story">'+of.all+'</a><div class="sign">'+of.sign+'</div></div>';
+  if(FC)h+='<a class="btn" id="free1" href="'+calcHref(prof)+'">'+of.free+'</a><div class="micro">'+of.freeMicro+'</div><a class="btn sec" id="buy" href="'+buyHref(prof)+'">'+of.buy2+'</a><div class="micro">'+of.micro+'</div>';else h+='<a class="btn" id="buy" href="'+buyHref(prof)+'">'+of.btn+'</a><div class="micro">'+of.micro+'</div><a class="lnk" id="all" href="'+salesHref()+'#story">'+of.all+'</a><div class="sign">'+of.sign+'</div></div>';
   d.innerHTML=h;
   $('#buy',d).addEventListener('click',function(){fb('track','InitiateCheckout',{content_name:Q.name,src:'quiz',perfil:prof})});
+  ['free0','free1'].forEach(function(id){var e=$('#'+id,d);if(e)e.addEventListener('click',function(){fb('trackCustom','QuizParaCalculadora',{perfil:prof,src:origSrc||'direto'})})});
   if(!fired.res){fired.res=1;fb('trackCustom','QuizComplete',{perfil:prof,pontos:r.pts,src:origSrc||'direto'})}
   tick();
 };

@@ -1,6 +1,6 @@
 window.QZ={lang:'pt',loc:'pt-BR',cur:'R$ ',F:642,FP:0,PER:.05,M:.2,CARD:.04,Sdef:2500,Schips:[1500,2500,4000,6000],Splus:1,email:true,
 name:'Receita do Lucro',avatar:'../img/anna-320.webp',kit:'../img/bonus/pt-kit.webp',lead:'../js/lead.js',pdf:'../tabela/Tabela-de-Fatias-por-Aro.pdf',
-checkout:'https://pay.hotmart.com/L109064554P',sales:'../',calc:'../calculadora/?src=quiz',prices:{lo:27,ao:37},
+checkout:'https://pay.hotmart.com/L109064554P',sales:'../',calc:'../calculadora/?src=quiz',freeCalc:'../calculadora/',prices:{lo:27,ao:37},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'Há quanto tempo você vende bolos e doces?',opts:['Menos de 1 ano','De 1 a 3 anos','De 3 a 5 anos','Mais de 5 anos']},
@@ -46,5 +46,6 @@ offer:{kick:'O que resolve isso',title:'Esse foi 1 bolo. A Receita do Lucro faz 
  garQ:'E se eu aumentar e perder cliente?',garA:'Você não precisa subir tudo de uma vez: o guia mostra como reajustar com calma. E você tem <b style="display:inline">15 dias</b> para testar com as suas receitas. Se não servir, a Hotmart devolve 100%, sem perguntas.',
  lim:'O app não vende por você. Ele te dá o número certo e as palavras; quem decide o preço é você.',
  fit:{yesT:'É para você se…',noT:'Não é para você se…',yes:['você vende bolo e doce em casa','você cobra "no olho"','você quer parar de ter prejuízo sem perder cliente'],no:['você busca fórmula mágica sem fazer a conta','você ainda não vende e só faz para a família','você já tem um sistema de custos completo'],faqT:'Dúvidas rápidas',faq:[['E se eu perder cliente?','Preço justo bem explicado afasta só quem não valoriza o seu trabalho. E o kit traz o roteiro de resposta ao "tá caro".'],['Preciso saber Excel?','Não. Funciona como app no celular.'],['Serve para doces e salgados?','Sim, qualquer receita por porção.']]},
+ free:'Fazer a conta do meu bolo grátis →',freeMicro:'Grátis, sem cadastro: você calcula 1 bolo ou doce agora, em 1 minuto.',buy2:'Já quero o app completo por <span class="lo">R$ 27</span><span class="ao">R$ 37</span>',
  btn:'Quero o kit por <span class="lo">R$ 27</span><span class="ao">R$ 37</span> →',micro:'15 dias de garantia: se não servir, a Hotmart devolve 100% · Pix ou cartão · acesso na hora pelo e-mail',all:'Ficou com dúvida? Veja a conta de exemplo e tudo o que vem no kit →',
  obj:function(r,o,kp,P){return P>kp?'O kit custa <span class="lo">R$ 27</span><span class="ao">R$ 37</span>, uma vez só: menos do que o bolo de '+o.P+' que você informou. E serve para calcular todas as receitas do seu cardápio.':''},sign:'Preço não é chute, é conta. Conta com a Anna! 💖'}}};

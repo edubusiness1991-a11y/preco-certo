@@ -117,3 +117,5 @@ details p{font-size:14px;margin:8px 0 2px}
 .fit li{padding:3px 0;font-weight:600}
 .fqt{font-size:19px;margin:20px 0 4px}
 .fq p{font-size:15px}
+
+.btn.sec{background:#fff;color:var(--choc);border:2px solid var(--choc);box-shadow:none;margin-top:18px;font-size:16px}
