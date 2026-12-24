@@ -20,7 +20,7 @@ steps:[
 {k:'desejo',type:'chips',n:10,q:'What do you want most for your baking business in 2027?',opts:['Stop working for free','Answer "too expensive" without freezing','Know what I keep each month','Raise prices without losing customers']}
 ],
 t:{of:'of',cont:'Continue →',hour:'hour',hours:'hours',ia:'Made with AI',
-open:{sub:'Anna\'s free price check',kick:'Anna\'s free price check',title:'In 2 minutes, find out if your best-selling cake is <em>making you money or costing you</em>.',text:'Answer 10 quick questions about the cake you sell most. At the end you\'ll see how much it adds to (or takes from) your pocket each month, with the math shown.',btn:'Start the check →',micro:'Free, no sign-up. Count on Anna! 💖'},
+open:{sub:'Anna\'s free price check',kick:'Anna\'s free price check',title:'In just a few minutes, find out if your best-selling cake is <em>making you money or costing you</em>.',text:'Answer 10 quick questions about the cake you sell most. At the end you\'ll see how much it adds to (or takes from) your pocket each month, with the math shown.',btn:'Start the check →',micro:'Free, no sign-up. Count on Anna! 💖'},
 calc:{title:'Running your numbers…',lines:['Adding ingredients and waste','Adding power, gas and your time','Comparing it with what you charge']},
 res:{badge:{A:'Profile: losing money',B:'Profile: profit slipping away',C:'Profile: healthy price'},
  full:{A:{title:'Right now, you\'re paying to work{n}.',diag:'This cake leaves <b style="color:var(--rasp)">{gap}</b> on the table every time it leaves your kitchen. It\'s not a talent problem. The math just never got done all the way. And that\'s one cake.'},

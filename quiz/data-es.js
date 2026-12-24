@@ -20,7 +20,7 @@ steps:[
 {k:'desejo',type:'chips',n:10,q:'¿Qué es lo que más quieres para tu repostería en 2027?',opts:['Dejar de trabajar gratis','Responder "está caro" sin trabarme','Saber cuánto me queda cada mes','Subir precios sin perder clientas']}
 ],
 t:{of:'de',cont:'Continuar →',hour:'hora',hours:'horas',ia:'Hecho con IA',
-open:{sub:'Test gratis de Anna',kick:'Test gratis de Anna',title:'En 2 minutos, descubre si tu pastel te deja <em>ganancia o pérdida</em>.',text:'Responde 10 preguntas sobre el pastel que más vendes. Al final verás cuánto te deja (o te quita) al mes, con la cuenta a la vista.',btn:'Empezar el test →',micro:'Gratis y sin registro. ¡Cuenta con Anna! 💖'},
+open:{sub:'Test gratis de Anna',kick:'Test gratis de Anna',title:'En pocos minutos, descubre si tu pastel te deja <em>ganancia o pérdida</em>.',text:'Responde 10 preguntas sobre el pastel que más vendes. Al final verás cuánto te deja (o te quita) al mes, con la cuenta a la vista.',btn:'Empezar el test →',micro:'Gratis y sin registro. ¡Cuenta con Anna! 💖'},
 calc:{title:'Haciendo tu cuenta…',lines:['Sumando ingredientes y merma','Agregando gas, luz y tu tiempo','Comparando con lo que cobras']},
 res:{badge:{A:'Perfil: pérdida',B:'Perfil: ganancia que se escapa',C:'Perfil: precio saludable'},
  full:{A:{title:'Estás pagando por trabajar{n}.',diag:'Este pastel deja <b style="color:var(--rasp)">{gap}</b> en la mesa cada vez que sale de tu cocina. No es falta de talento: la cuenta nunca se hizo completa. Y eso es solo un pastel.'},

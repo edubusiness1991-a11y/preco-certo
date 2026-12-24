@@ -20,7 +20,7 @@ steps:[
 {k:'desejo',type:'chips',n:10,q:'O que você mais quer para a sua confeitaria em 2027?',opts:['Parar de trabalhar de graça','Responder "tá caro" sem travar','Saber quanto sobra todo mês','Subir o preço sem perder cliente']}
 ],
 t:{of:'de',cont:'Continuar →',hour:'hora',hours:'horas',ia:'Feito com IA',pdfBtn:'Baixar a Tabela de Fatias (PDF)',
-open:{sub:'Teste grátis da Anna',kick:'Teste grátis da Anna',title:'Em 2 minutos, descubra se o seu bolo te dá <em>lucro ou prejuízo</em>.',text:'Responda 10 perguntas sobre o bolo que você mais vende. No fim, você vê quanto ele deixa (ou tira) do seu bolso por mês, com a conta aberta.',btn:'Começar o teste →',micro:'Grátis e sem cadastro. Conta com a Anna! 💖'},
+open:{sub:'Teste grátis da Anna',kick:'Teste grátis da Anna',title:'Em poucos minutos, descubra se o seu bolo te dá <em>lucro ou prejuízo</em>.',text:'Responda 10 perguntas sobre o bolo que você mais vende. No fim, você vê quanto ele deixa (ou tira) do seu bolso por mês, com a conta aberta.',btn:'Começar o teste →',micro:'Grátis e sem cadastro. Conta com a Anna! 💖'},
 calc:{title:'Fazendo a sua conta…',lines:['Somando ingredientes e perdas','Colocando o gás, a luz e o seu tempo','Comparando com o preço que você cobra']},
 email:{title:'Seu resultado está pronto 💖',text:'Quer levar junto a <b>Tabela de Fatias por Aro</b>, grátis? Quantas fatias rende cada aro, fina e generosa, com a folha do preço por fatia.',btn:'Ver meu resultado e baixar a tabela',skip:'Pular e ver meu resultado'},
 res:{badge:{A:'Perfil: prejuízo',B:'Perfil: lucro escapando',C:'Perfil: preço saudável'},
