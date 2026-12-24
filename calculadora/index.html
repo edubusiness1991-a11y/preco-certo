@@ -64,7 +64,7 @@ ul{padding-left:20px}li{margin-bottom:6px}
 <div class="lock" id="lock"><div class="kk">Sua conta grátis está pronta</div><h2>Você já fez sua conta grátis 💛</h2><p>Para calcular todo o seu cardápio, salvar receitas, agenda e mais, o app <b>Receita do Lucro</b> faz tudo.</p>
 <ul><li>App no celular para calcular todas as receitas e salvar tudo</li><li>Planilha (Excel e Google Planilhas) + guia em PDF</li><li>4 bônus: orçamento de festa, cardápio de preços, plano de reajuste e 30 legendas</li></ul>
 <div class="pr"><b><span class="lo">R$ 27</span><span class="ao">R$ 37</span></b><small><span class="lo">pagamento único · preço de lançamento até 31/12 às 23:59 · <s>R$ 37</s> a partir de 1/1</span><span class="ao">pagamento único, sem mensalidade</span></small></div>
-<a class="go" id="lgo" href="https://pay.hotmart.com/L109064554P">Quero o app completo →</a>
+<a class="go" id="lgo" href="https://pay.hotmart.com/L109064554P?checkoutMode=10">Quero o app completo →</a>
 <p class="gar"><b>15 dias de garantia:</b> se não servir, a Hotmart devolve 100% · Pix ou cartão · acesso na hora</p>
 <a class="sec" id="lsec" href="../#oferta">Ver tudo que vem no kit</a></div>
 
@@ -116,7 +116,7 @@ function lsGet(){try{return parseInt(localStorage.getItem(KEY)||'0',10)||0}catch
 function lsSet(n){try{localStorage.setItem(KEY,String(n))}catch(e){}}
 var sp=new URLSearchParams(location.search);
 function qs(extra){var o=[];sp.forEach(function(v,k){if(k!=='src'&&k!=='sck')o.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});return o.concat(extra).join('&')}
-$('lgo').href='https://pay.hotmart.com/L109064554P?'+qs(['src=calc_lock','sck=calc_lock']);
+$('lgo').href='https://pay.hotmart.com/L109064554P?checkoutMode=10&'+qs(['src=calc_lock','sck=calc_lock']);
 $('lsec').href='../?'+qs(['src=calc_lock'])+'#oferta';
 $('lgo').addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:'Receita do Lucro',src:'calc_lock'})}catch(x){}});
 $('lsec').addEventListener('click',function(){try{fbq('track','ViewContent',{content_name:'receita-do-lucro',src:'calc_lock'})}catch(x){}});

@@ -1,6 +1,6 @@
 window.QZ={lang:'es',loc:'en-US',cur:'$',F:0,FP:2450/12000,PER:.05,M:.2,CARD:.035,Sdef:12000,Schips:[],email:false,
 name:'Receta de la Ganancia',avatar:'../../img/anna-320.webp',kit:'../../img/bonus/es-kit.webp',
-checkout:'https://pay.hotmart.com/H109064674G',sales:'../../es/',calc:'../../es/?src=quiz#calc',prices:{lo:7,ao:9},
+checkout:'https://pay.hotmart.com/H109064674G?checkoutMode=10',sales:'../../es/',calc:'../../es/?src=quiz#calc',prices:{lo:7,ao:9},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'¿Cuánto tiempo llevas vendiendo pasteles y postres?',opts:['Menos de 1 año','De 1 a 3 años','De 3 a 5 años','Más de 5 años']},

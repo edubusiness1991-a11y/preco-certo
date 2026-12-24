@@ -1,6 +1,6 @@
 window.QZ={lang:'en',loc:'en-US',cur:'$',F:335,FP:0,PER:.05,M:.2,CARD:.03,Sdef:3000,Schips:[1500,3000,5000,8000],Splus:1,email:false,
 name:'The Profit Recipe',avatar:'../../img/anna-320.webp',kit:'../../img/bonus/en-kit.webp',
-checkout:'https://pay.hotmart.com/H109064720V',sales:'../../en/',calc:'../../en/?src=quiz#calc',prices:{lo:7,ao:9},
+checkout:'https://pay.hotmart.com/H109064720V?checkoutMode=10',sales:'../../en/',calc:'../../en/?src=quiz#calc',prices:{lo:7,ao:9},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'How long have you been selling cakes and treats?',opts:['Less than a year','1–3 years','3–5 years','5+ years']},

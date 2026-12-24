@@ -1,6 +1,6 @@
 window.QZ={lang:'pt',loc:'pt-BR',cur:'R$ ',F:642,FP:0,PER:.05,M:.2,CARD:.04,Sdef:2500,Schips:[1500,2500,4000,6000],Splus:1,email:true,
 name:'Receita do Lucro',avatar:'../img/anna-320.webp',kit:'../img/bonus/pt-kit.webp',lead:'../js/lead.js',pdf:'../tabela/Tabela-de-Fatias-por-Aro.pdf',
-checkout:'https://pay.hotmart.com/L109064554P',sales:'../',calc:'../calculadora/?src=quiz',freeCalc:'../calculadora/',prices:{lo:27,ao:37},
+checkout:'https://pay.hotmart.com/L109064554P?checkoutMode=10',sales:'../',calc:'../calculadora/?src=quiz',freeCalc:'../calculadora/',prices:{lo:27,ao:37},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'Há quanto tempo você vende bolos e doces?',opts:['Menos de 1 ano','De 1 a 3 anos','De 3 a 5 anos','Mais de 5 anos']},

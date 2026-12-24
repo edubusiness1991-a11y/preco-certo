@@ -176,7 +176,7 @@ window.__quizCompute=compute;window.__quizA=A;
 
 /* ---------- resultado ---------- */
 function isExp(){return Date.now()>=DL}
-function buyHref(prof){return Q.checkout+'?'+qstr(['src=quiz','sck=quiz'+prof])}
+function buyHref(prof){return Q.checkout+(Q.checkout.indexOf('?')<0?'?':'&')+qstr(['src=quiz','sck=quiz'+prof])}
 function calcHref(prof){return Q.freeCalc+'?'+qstr(['src=quiz','perfil='+prof].concat(origSrc?['from='+encodeURIComponent(origSrc)]:[]))}
 function salesHref(){return Q.sales+'?'+qstr(['src='+(origSrc||'quiz')])}
 R.result=function(d){
