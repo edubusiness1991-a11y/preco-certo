@@ -410,17 +410,25 @@
   function vMais() {
     var h = '<div class="list">' + row('#/guia', esc(T.mGuia), esc(T.mGuiaS)) + row('#/respostas', esc(T.mResp), esc(T.mRespS)) + row('#/legendas', esc(T.mLeg), esc(T.mLegS)) +
       row('#/reajuste', esc(T.mRej), esc(T.mRejS)) + row('#/cardapio', esc(T.mCard), esc(T.mCardS)) + row('#/numeros', esc(T.mNum), esc(T.mNumS)) +
-      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + (D.lang === 'pt' ? row('#/ia', 'IA da Confeiteira', iaHas() ? 'Seus 50 comandos prontos' : 'Complemento do kit') : '') + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p>';
+      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + row('#/ia', IAT().n, iaHas() ? IAT().has : IAT().not) + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p>';
     return { title: T.maisT, html: h };
   }
   /* IA da Confeiteira: o link do mini-app é privado e NÃO está neste app. O atalho só aparece depois que a pessoa abriu o mini-app pelo link dela neste aparelho (mesma origem, flag ia_ok_pt). */
-  function iaHas() { try { return localStorage.getItem('ia_ok_pt') === '1'; } catch (e) { return false; } }
+  var IATX = { pt: { n: 'IA da Confeiteira', has: 'Seus 50 comandos prontos', not: 'Complemento do kit', href: '../ia/' }, es: { n: 'IA de la Repostera', has: 'Tus 50 comandos listos', not: 'Complemento del kit', href: '../../ia-es/' }, en: { n: "The Baker's AI Kit", has: 'Your 50 ready-made prompts', not: 'Add-on for the kit', href: '../../ia-en/' } };
+  function IAT() { return IATX[D.lang] || IATX.pt; }
+  function iaHas() { try { return localStorage.getItem('ia_ok_' + (IATX[D.lang] ? D.lang : 'pt')) === '1'; } catch (e) { return false; } }
   var IA_BUY = ''; // link de compra (pay.hotmart.com/...?checkoutMode=10&src=app_ia): preencher quando o produto for aprovado
+  var IAX = {
+    pt: { open: 'Abrir a IA da Confeiteira', h1: 'Seus 50 comandos prontos para ChatGPT e Gemini, com o seu preço. Seus campos ficam salvos neste aparelho.', h2: '50 comandos prontos para ChatGPT ou Gemini grátis: o preço que você calculou aqui vira cardápio, legenda e resposta para o "tá caro".', note: 'Quem já comprou abre pelo link privado que recebeu na compra. Depois de abrir uma vez neste aparelho, o atalho aparece aqui.', buy: 'Quero os 50 comandos' },
+    es: { open: 'Abrir la IA de la Repostera', h1: 'Tus 50 comandos listos para ChatGPT y Gemini, con tu precio. Tus campos se guardan en este dispositivo.', h2: '50 comandos listos para ChatGPT o Gemini gratis: el precio que calculaste aquí se vuelve menú, texto para publicar y respuesta para el "está caro".', note: 'Quien ya compró abre con el enlace privado que recibió en la compra. Después de abrirlo una vez en este dispositivo, el atajo aparece aquí.', buy: 'Quiero los 50 comandos' },
+    en: { open: "Open The Baker's AI Kit", h1: 'Your 50 ready-made prompts for ChatGPT and Gemini, with your own price. Your fields are saved on this device.', h2: '50 ready-made prompts for free ChatGPT or Gemini: the price you worked out here becomes a menu, a caption and a reply to "that is too expensive".', note: 'If you already bought it, open the private link you got with your purchase. Once you open it on this device, the shortcut shows up here.', buy: 'I want the 50 prompts' }
+  };
   function vIA() {
-    if (iaHas()) return { title: 'IA da Confeiteira', html: '<p class="help">Seus 50 comandos prontos para ChatGPT e Gemini, com o seu preço. Seus campos ficam salvos neste aparelho.</p><a class="btn pri big" href="../ia/"><span>Abrir a IA da Confeiteira</span></a>' };
-    var h = '<p class="help">50 comandos prontos para ChatGPT ou Gemini grátis: o preço que você calculou aqui vira cardápio, legenda e resposta para o "tá caro".</p><div class="note">Quem já comprou abre pelo link privado que recebeu na compra. Depois de abrir uma vez neste aparelho, o atalho aparece aqui.</div>';
-    if (IA_BUY) h += '<a class="btn pri big" href="' + IA_BUY + '" target="_blank" rel="noopener"><span>Quero os 50 comandos</span></a>';
-    return { title: 'IA da Confeiteira', html: h };
+    var X = IAX[D.lang] || IAX.pt, N = IAT().n;
+    if (iaHas()) return { title: N, html: '<p class="help">' + esc(X.h1) + '</p><a class="btn pri big" href="' + IAT().href + '"><span>' + esc(X.open) + '</span></a>' };
+    var h = '<p class="help">' + esc(X.h2) + '</p><div class="note">' + esc(X.note) + '</div>';
+    if (IA_BUY) h += '<a class="btn pri big" href="' + IA_BUY + '" target="_blank" rel="noopener"><span>' + esc(X.buy) + '</span></a>';
+    return { title: N, html: h };
   }
   function vGuia(p) {
     var caps = D.guia;
