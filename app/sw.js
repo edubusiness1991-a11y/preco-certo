@@ -1,5 +1,5 @@
 /* Service worker do app (rede primeiro, cache como reserva: atualizações chegam sozinhas e o app abre sem internet). */
-const CACHE = 'rl-v3-2026-12-24-agenda';
+const CACHE = 'rl-v4-2026-12-25-ia';
 const FILES = ['./', './index.html', './data.js', './manifest.webmanifest', './es/', './es/index.html', './es/data.js', './es/manifest.webmanifest', './en/', './en/index.html', './en/data.js', './en/manifest.webmanifest',
   './css/app.css', './js/core.js', './js/agenda.js', './js/app.js', './fonts/fraunces.woff2', './fonts/manrope.woff2', './img/anna-320.webp', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => c.add(new Request(f, { cache: 'reload' })))))); });

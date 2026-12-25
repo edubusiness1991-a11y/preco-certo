@@ -135,7 +135,7 @@
     guia: { tab: 'mais', back: '#/mais', fn: vGuia }, respostas: { tab: 'mais', back: '#/mais', fn: vRespostas },
     legendas: { tab: 'mais', back: '#/mais', fn: vLegendas }, reajuste: { tab: 'mais', back: '#/mais', fn: vReajuste },
     cardapio: { tab: 'mais', back: '#/mais', fn: vCardapio }, numeros: { tab: 'mais', back: '#/mais', fn: vNumeros },
-    backup: { tab: 'mais', back: '#/mais', fn: vBackup }, instalar: { tab: 'mais', back: '#/mais', fn: vInstalar }, extras: { tab: 'mais', back: '#/mais', fn: vExtras }
+    backup: { tab: 'mais', back: '#/mais', fn: vBackup }, ia: { tab: 'mais', back: '#/mais', fn: vIA }, instalar: { tab: 'mais', back: '#/mais', fn: vInstalar }, extras: { tab: 'mais', back: '#/mais', fn: vExtras }
   };
   var LIVE = { inicio: updHome, receita: updRec, festa: updFesta, numeros: updNums };
   var cur = { name: 'inicio', parts: [] };
@@ -410,8 +410,17 @@
   function vMais() {
     var h = '<div class="list">' + row('#/guia', esc(T.mGuia), esc(T.mGuiaS)) + row('#/respostas', esc(T.mResp), esc(T.mRespS)) + row('#/legendas', esc(T.mLeg), esc(T.mLegS)) +
       row('#/reajuste', esc(T.mRej), esc(T.mRejS)) + row('#/cardapio', esc(T.mCard), esc(T.mCardS)) + row('#/numeros', esc(T.mNum), esc(T.mNumS)) +
-      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p>';
+      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + (D.lang === 'pt' ? row('#/ia', 'IA da Confeiteira', iaHas() ? 'Seus 50 comandos prontos' : 'Complemento do kit') : '') + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p>';
     return { title: T.maisT, html: h };
+  }
+  /* IA da Confeiteira: o link do mini-app é privado e NÃO está neste app. O atalho só aparece depois que a pessoa abriu o mini-app pelo link dela neste aparelho (mesma origem, flag ia_ok_pt). */
+  function iaHas() { try { return localStorage.getItem('ia_ok_pt') === '1'; } catch (e) { return false; } }
+  var IA_BUY = ''; // link de compra (pay.hotmart.com/...?checkoutMode=10&src=app_ia): preencher quando o produto for aprovado
+  function vIA() {
+    if (iaHas()) return { title: 'IA da Confeiteira', html: '<p class="help">Seus 50 comandos prontos para ChatGPT e Gemini, com o seu preço. Seus campos ficam salvos neste aparelho.</p><a class="btn pri big" href="../ia/"><span>Abrir a IA da Confeiteira</span></a>' };
+    var h = '<p class="help">50 comandos prontos para ChatGPT ou Gemini grátis: o preço que você calculou aqui vira cardápio, legenda e resposta para o "tá caro".</p><div class="note">Quem já comprou abre pelo link privado que recebeu na compra. Depois de abrir uma vez neste aparelho, o atalho aparece aqui.</div>';
+    if (IA_BUY) h += '<a class="btn pri big" href="' + IA_BUY + '" target="_blank" rel="noopener"><span>Quero os 50 comandos</span></a>';
+    return { title: 'IA da Confeiteira', html: h };
   }
   function vGuia(p) {
     var caps = D.guia;
