@@ -1,6 +1,6 @@
 window.QZ={lang:'es',loc:'en-US',cur:'$',F:0,FP:2450/12000,PER:.05,M:.2,CARD:.035,Sdef:12000,Schips:[],email:false,
 name:'Receta de la Ganancia',avatar:'../../img/anna-320.webp',kit:'../../img/bonus/es-kit.webp',
-checkout:'https://pay.hotmart.com/H109064674G?checkoutMode=10',sales:'../../es/',calc:'../../es/?src=quiz#calc',prices:{lo:7,ao:9},
+checkout:'https://pay.hotmart.com/H109064674G?checkoutMode=10',sales:'../../es/',calc:'../../es/?src=quiz#calc',prices:{lo:17.9,ao:17.9},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'¿Cuánto tiempo llevas vendiendo pasteles y postres?',opts:['Menos de 1 año','De 1 a 3 años','De 3 a 5 años','Más de 5 años']},
@@ -39,11 +39,11 @@ res:{badge:{A:'Perfil: pérdida',B:'Perfil: ganancia que se escapa',C:'Perfil: p
 offer:{kick:'Lo que resuelve esto',title:'Esto fue 1 pastel. La Receta de la Ganancia hace esta cuenta con todas tus recetas.',alt:'Receta de la Ganancia: plantilla, guía en PDF, menú en el celular y los 4 bonos',
  kit:['App Receta de la Ganancia en el celular + plantilla de Excel y Google Sheets','12 fichas de costeo (3 de ejemplo)','Panel "dinero en la mesa" y precio aparte para apps de delivery','Guía en PDF + 8 respuestas listas para WhatsApp'],
  bonL:'4 bonos',bonus:'Calculadora de Presupuesto para Fiestas · Menú de Precios Listo · Plan de Ajuste en 7 Días · 30 Textos que Venden',
- price:'<span class="lo">Hoy US$ 7</span><span class="ao">US$ 9</span>',once:'<span class="lo">pago único · desde el 1/1: US$ 9 · se cobra en tu moneda local</span><span class="ao">pago único · se cobra en tu moneda local</span>',
- strip:'El precio de lanzamiento termina el 31/12 a las 23:59 (hora de Brasilia, GMT-3) · <span class="cd">—</span>',
+ price:'US$ 17,90',once:'pago único · se cobra en tu moneda local',
+ strip:'',
  anchor:function(r,o,kp){return r.mode==='full'&&r.prof!=='C'?'Solo este pastel deja <b>'+o.gap+'</b> en la mesa, cada vez que sale de tu cocina. El kit se paga una sola vez.':''},
  garQ:'¿Y si subo el precio y pierdo clientas?',garA:'No tienes que subir todo de golpe: la guía te muestra cómo ajustar con calma. Y tienes <b style="display:inline">15 días</b> para probarla con tus recetas. Si no te sirve, Hotmart te devuelve el 100%, sin preguntas.',
  lim:'La app no vende por ti. Te da el número correcto y las palabras; el precio lo decides tú.',
  fit:{yesT:'Es para ti si…',noT:'No es para ti si…',yes:['vendes pasteles y postres desde casa','cobras "a ojo"','quieres dejar de perder dinero sin perder clientas'],no:['buscas una fórmula mágica sin hacer la cuenta','todavía no vendes y cocinas solo para la familia','ya tienes un sistema de costos completo'],faqT:'Dudas frecuentes',
   faq:[['¿Y si pierdo clientas?','Un precio justo bien explicado solo aleja a quien no valora tu trabajo. Y el kit trae el guion para responder al "está caro".'],['¿Necesito saber Excel?','No. Funciona como app en el celular.'],['¿Sirve para postres y salados?','Sí, cualquier receta por porción.']]},
- btn:'Quiero el kit por <span class="lo">US$ 7</span><span class="ao">US$ 9</span> →',micro:'Tarjeta o pago local · acceso inmediato por correo · sin mensualidad',all:'Ver todo lo que trae el kit →',sign:'El precio no se adivina, se calcula. ¡Cuenta con Anna! 💖'}}};
+ btn:'Quiero el kit por US$ 17,90 →',micro:'Tarjeta o pago local · acceso inmediato por correo · sin mensualidad',all:'Ver todo lo que trae el kit →',sign:'El precio no se adivina, se calcula. ¡Cuenta con Anna! 💖'}}};

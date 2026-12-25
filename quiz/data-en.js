@@ -1,6 +1,6 @@
 window.QZ={lang:'en',loc:'en-US',cur:'$',F:335,FP:0,PER:.05,M:.2,CARD:.03,Sdef:3000,Schips:[1500,3000,5000,8000],Splus:1,email:false,
 name:'The Profit Recipe',avatar:'../../img/anna-320.webp',kit:'../../img/bonus/en-kit.webp',
-checkout:'https://pay.hotmart.com/H109064720V?checkoutMode=10',sales:'../../en/',calc:'../../en/?src=quiz#calc',prices:{lo:7,ao:9},
+checkout:'https://pay.hotmart.com/H109064720V?checkoutMode=10',sales:'../../en/',calc:'../../en/?src=quiz#calc',prices:{lo:17.9,ao:17.9},
 steps:[
 {k:'open',type:'open'},
 {k:'anos',type:'chips',n:1,q:'How long have you been selling cakes and treats?',opts:['Less than a year','1–3 years','3–5 years','5+ years']},
@@ -39,11 +39,11 @@ res:{badge:{A:'Profile: losing money',B:'Profile: profit slipping away',C:'Profi
 offer:{kick:'What fixes this',title:'That was one cake. The Profit Recipe does this math for every recipe you make.',alt:'The Profit Recipe: spreadsheet, PDF guide, price menu on a phone and the 4 bonuses',
  kit:['The Profit Recipe app on your phone + spreadsheet for Excel and Google Sheets','12 recipe costing sheets (3 filled in as examples)','"Money on the table" dashboard + separate delivery-app price','Guide (PDF) + 8 ready-to-send replies'],
  bonL:'4 bonuses',bonus:'Party Order Quote Calculator · Ready-Made Price Menu · 7-Day Price Increase Plan · 30 Captions That Sell',
- price:'<span class="lo">Today $7</span><span class="ao">$9</span>',once:'<span class="lo">one-time payment · $9 from Jan 1</span><span class="ao">one-time payment</span>',
- strip:'Launch price ends Dec 31, 11:59 pm Brasília time (GMT-3) · <span class="cd">—</span>',
- anchor:function(r,o,kp){return r.mode==='full'&&r.gap>kp?'This one cake leaves <b>'+o.gap+'</b> on the table. The whole kit is <span class="lo">$7</span><span class="ao">$9</span>, once.':''},
+ price:'$17.90',once:'one-time payment',
+ strip:'',
+ anchor:function(r,o,kp){return r.mode==='full'&&r.gap>kp?'This one cake leaves <b>'+o.gap+'</b> on the table. The whole kit is $17.90, once.':''},
  garQ:'What if I raise prices and lose customers?',garA:'You don\'t have to raise everything at once; the guide shows you how to do it gently. And you get <b style="display:inline">15 days</b> to try it with your own recipes. If it\'s not for you, Hotmart refunds 100%, no questions asked.',
  lim:'The app won\'t sell for you. It gives you the right number and the words; you decide the price.',
  fit:{yesT:'It\'s for you if you…',noT:'It\'s not for you if you…',yes:['sell cakes and treats from home','price "by gut feeling"','want to stop losing money without losing customers'],no:['want a magic formula without doing the math','don\'t sell yet and only bake for family','already have a complete costing system'],faqT:'Quick answers',
   faq:[['What if I lose customers?','A fair price, well explained, only pushes away people who don\'t value your work. And the kit includes the script for answering "too expensive".'],['Do I need to know Excel?','No. It works as an app on your phone.'],['Does it work for savory food too?','Yes, any recipe, priced per serving.']]},
- btn:'Get the kit for <span class="lo">$7</span><span class="ao">$9</span> →',micro:'Instant access by email · no subscription',all:'See everything in the kit →',sign:'Pricing isn\'t a guess. It\'s math. Count on Anna! 💖'}}};
+ btn:'Get the kit for $17.90 →',micro:'Instant access by email · no subscription',all:'See everything in the kit →',sign:'Pricing isn\'t a guess. It\'s math. Count on Anna! 💖'}}};
