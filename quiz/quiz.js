@@ -217,7 +217,7 @@ R.result=function(d){
   if(FC)h+='<a class="btn" id="free0" href="'+calcHref(prof)+'">'+T.offer.free+'</a><div class="micro">'+T.offer.freeMicro+'</div>';
   /* oferta */
   var of=T.offer,kp=Q.prices[isExp()?'ao':'lo'];
-  h+='<div class="offer"><div class="kick">'+of.kick+'</div><h2>'+of.title+'</h2><img class="kit" src="'+Q.kit+'" width="1200" height="900" loading="lazy" alt="'+of.alt+'"><ul class="kl">'+of.kit.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="bon"><b>'+of.bonL+'</b>'+of.bonus+'</div>';
+  h+='<div class="offer"><div class="kick">'+of.kick+'</div><h2>'+of.title+'</h2><img class="kit" src="'+Q.kit+'" width="1200" height="900" loading="lazy" alt="'+of.alt+'"><ul class="kl">'+of.kit.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="bon"><b>'+of.bonL+'</b>'+of.bonus+'</div>'+(of.gift||'');
   h+='<div class="pr"><div class="now">'+of.price+'</div><small>'+of.once+'</small></div><div class="strip lo">'+of.strip+'</div>';
   var anc=of.anchor&&of.anchor(r,o,kp);if(anc)h+='<p style="margin-top:14px;text-align:center;color:var(--choc);font-weight:600">'+anc+'</p>';
   h+='<div class="gar"><b>'+of.garQ+'</b>'+of.garA+'</div><p class="lim">'+of.lim+'</p>';

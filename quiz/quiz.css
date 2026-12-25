@@ -92,6 +92,7 @@ details p{font-size:14px;margin:8px 0 2px}
 .kl li:before{content:"✓";position:absolute;left:0;top:7px;width:21px;height:21px;border-radius:50%;background:var(--mint);color:#fff;font-size:13px;display:grid;place-items:center}
 .bon{background:#FBF1DE;border:1px solid #EBCB8B;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--choc);margin:8px 0}
 .bon b{color:#8A5A17;display:block;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
+.gift{background:#FFE9ED;border:2px dashed var(--rasp);border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:14.5px;line-height:1.5}.gift b{display:block;color:var(--rasp2);font-size:16px;margin-bottom:3px}
 .pr{text-align:center;margin:16px 0 4px}
 .pr .now{font-family:Fraunces,serif;font-weight:800;font-size:44px;line-height:1.1}
 .pr small{display:block;color:var(--muted);font-size:14px;font-weight:600}
