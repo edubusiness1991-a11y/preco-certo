@@ -384,3 +384,12 @@ body:has(.view.v-inicio):not(.noscroll) #toast{top:auto;bottom:calc(var(--nav) +
 @media (max-width:380px){.card{padding-inline:14px}.rgrid{gap:20px 12px}.hrow .pic{width:72px;height:72px}.result .pic.rph{height:208px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetes{display:none}}
 @media print{#nav,.top,#toast,.confetes{display:none}}
+
+/* foto própria da receita */
+.fotobox{position:relative;margin:0 -14px}
+.result .fotobox .pic.rph{margin:0}
+.result .pic.minha.rph img,.pic.minha.faixa img{object-position:50% 50%}
+.trocafoto{position:absolute;right:12px;bottom:34px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border:2px solid var(--gold);border-radius:999px;background:var(--cream);color:var(--choc);font:800 .9rem/1.2 Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px -6px rgba(59,36,24,.6)}
+.trocafoto svg{width:22px;height:22px}
+.result ul.det span.comfoto{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center}
+.result ul.det span.comfoto .pic.mini{grid-row:span 2;width:44px;height:44px;border-radius:14px}

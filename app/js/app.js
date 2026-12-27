@@ -5,7 +5,7 @@
   var KEY = 'rl_state_v1_' + D.lang, OKKEY = 'rl_ok_' + D.lang;
   var S, view, deferredPrompt = null, lastMsg = "";
   var ANNA = B + 'img/anna-320.webp';
-  var DOCE = window.RLdoce, lastScreen = '';
+  var DOCE = window.RLdoce, FOTOS = window.RLfotos, FT = FOTOS.t, lastScreen = '';
 
   /* ---------- utilidades ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -34,6 +34,7 @@
     copy: svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
     chev: svg('<path d="M9 5l7 7-7 7"/>'),
     check: svg('<path d="M5 12.5 10 17.5 19 7"/>'),
+    cam: svg('<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),
     share: svg('<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')
   };
 
@@ -185,7 +186,7 @@
     return '<a class="aghome" href="#/agenda">' + ICON.cal + '<span class="tx"><b>' + esc(AG.titulo) + '</b><small>' + esc(l.length ? tpl(AG.inicioProx, { c: l[0].cliente || l[0].desc || '', d: fmtShort(l[0].data) + (l[0].hora ? ' ' + l[0].hora : '') }) + ' · ' + tpl(AG.inicioN, { n: n }) : AG.inicioNada) + '</small></span>' + ICON.chev + '</a>';
   }
   function homeRow(r) {
-    return '<article class="card hrow"><a class="nm" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome) + '<span>' + esc(r.nome || T.semNome) + '</span>' + ICON.chev + '</a>' +
+    return '<article class="card hrow"><a class="nm" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome, '', r.id) + '<span>' + esc(r.nome || T.semNome) + '</span>' + ICON.chev + '</a>' +
       '<div class="two">' + field(T.cobraHoje, 'hc-' + r.id, inp(r.cobra, 1), { attrs: 'data-i="rec" data-k="cobra" data-id="' + r.id + '"', suf: D.cur }) +
       field(T.vendeMes, 'hv-' + r.id, inp(r.vende, 1), { attrs: 'data-i="rec" data-k="vende" data-id="' + r.id + '"' }) + '</div><div class="res" id="hr-' + r.id + '"></div></article>';
   }
@@ -210,7 +211,7 @@
   function vReceitas() {
     var h = '<a class="btn pri big" href="#/receita/nova">' + ICON.plus + '<span>' + esc(T.novaRec) + '</span></a><div class="rgrid">' + S.recs.map(function (r) {
       var x = R(r);
-      return '<a class="lrow rcard" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome) + '<span class="tx"><b>' + esc(r.nome || T.semNome) + '</b><small>' + (x.custo ? esc(tpl(T.precoJustoUn, { p: money(x.porUn) })) : esc(T.msgVazio)) + (r.ex ? ' · ' + esc(T.exemplo) : '') + '</small></span></a>';
+      return '<a class="lrow rcard" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome, '', r.id) + '<span class="tx"><b>' + esc(r.nome || T.semNome) + '</b><small>' + (x.custo ? esc(tpl(T.precoJustoUn, { p: money(x.porUn) })) : esc(T.msgVazio)) + (r.ex ? ' · ' + esc(T.exemplo) : '') + '</small></span></a>';
     }).join('') + '</div>';
     if (!S.recs.length) h += DOCE.empty('recs', D.lang, esc(T.semRec));
     return { title: T.receitasT, html: h };
@@ -253,7 +254,7 @@
     $$('[id^=ic-]').forEach(function (e) { var i = +e.id.slice(3); if (x.linhas[i]) e.textContent = money(x.linhas[i].cost); });
     var t = $('#top .ttl'); if (t) t.textContent = rec.nome || T.receitaT;
     var un = rec.unid || D.unidDef;
-    L.innerHTML = '<section class="result preco">' + DOCE.pic(rec.nome, 'rph') + '<p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(T.por, { u: un })) + '</span>' +
+    L.innerHTML = '<section class="result preco"><div class="fotobox">' + DOCE.pic(rec.nome, 'rph', id) + '<button type="button" class="trocafoto" data-a="fotoMenu" data-id="' + esc(id) + '">' + ICON.cam + '<span>' + esc(FT.btn) + '</span></button></div><p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(T.por, { u: un })) + '</span>' +
       '<div class="pill ' + m.c + '">' + esc(m.t) + '</div>' +
       '<dl><div><dt>' + esc(T.custoTotal) + '</dt><dd>' + money(x.custo) + '</dd></div><div><dt>' + esc(T.precoReceita) + '</dt><dd>' + money(x.preco) + '</dd></div>' +
       '<div><dt>' + esc(T.lucroLimpo) + '</dt><dd class="mint">' + money(x.lucro) + '</dd></div><div><dt>' + esc(T.precoApp) + '</dt><dd>' + money(x.app) + '</dd></div></dl>' +
@@ -312,7 +313,7 @@
   }
   function vFesta() {
     var f = S.festa, F = D.festa;
-    var h = DOCE.banner('branco', 'faixa') + '<p class="help">' + esc(F.sub) + '</p><h2>' + esc(F.s1) + '</h2>' +
+    var h = '<div id="fban">' + festaBanner() + '</div><p class="help">' + esc(F.sub) + '</p><h2>' + esc(F.s1) + '</h2>' +
       field(F.cliente, 'fcl', f.cliente, { text: 1, attrs: 'data-i="festa" data-k="cliente"', ph: F.clienteEx }) +
       '<label class="fld"><span class="lb">' + esc(F.data) + '</span><span class="iw"><input id="fdt" type="date" data-i="festa" data-k="data" value="' + esc(f.data) + '"></span></label>' +
       field(F.conv, 'fcv', inp(f.conv, 1), { attrs: 'data-i="festa" data-k="conv"', help: T.convHelp });
@@ -335,11 +336,18 @@
     o.itens.forEach(function (i, k) { if (i.total > 0) { var r = byId(S.recs, i.rec); L.push('• ' + (r ? r.nome : '') + ': ' + (k === 0 ? fixed(i.qtd, 1) : numf(i.qtd, 2)) + ' ' + i.unit + ' = ' + cu + ' ' + fixed(i.total, 2)); } });
     return L.join('\n') + '\n\n' + m.total + cu + ' ' + fixed(o.total, 2) + '\n' + m.sinal1 + Math.round(C.N(f.sinal) * 100) + '%' + m.sinal2 + cu + ' ' + fixed(o.sinal, 2) + '. ' + m.resta + cu + ' ' + fixed(o.resta, 2) + m.resta2 + '\n\n' + m.fim;
   }
+  // foto própria da receita escolhida na festa (bolo primeiro); sem foto própria, a faixa de sempre
+  function festaBanner() {
+    var f = S.festa, ids = [f.bolo, f.doces].concat(f.extras.map(function (e) { return C.N(e.qtd) > 0 ? e.rec : ''; }));
+    for (var i = 0; i < ids.length; i++) if (ids[i] && byId(S.recs, ids[i]) && FOTOS.get(ids[i])) return DOCE.pic('', 'faixa', ids[i]);
+    return DOCE.banner('branco', 'faixa');
+  }
   function updFesta() {
     var el = $('#fres'); if (!el) return;
     var o = C.festa(S), F = D.festa, msg = festaMsg(o);
-    var det = o.itens.filter(function (i) { return i.total > 0; }).map(function (i) { var r = byId(S.recs, i.rec); return '<li><span>' + esc(r ? r.nome : '') + '<small>' + numf(i.qtd, 2) + ' ' + esc(i.unit) + ' × ' + money(i.preco) + '</small></span><b>' + money(i.total) + '</b></li>'; }).join('');
+    var det = o.itens.filter(function (i) { return i.total > 0; }).map(function (i) { var r = byId(S.recs, i.rec); return '<li><span' + (r && FOTOS.get(r.id) ? ' class="comfoto">' + DOCE.pic('', 'mini', r.id) : '>') + esc(r ? r.nome : '') + '<small>' + numf(i.qtd, 2) + ' ' + esc(i.unit) + ' × ' + money(i.preco) + '</small></span><b>' + money(i.total) + '</b></li>'; }).join('');
     lastMsg = msg;
+    var fb = $('#fban'), fh = festaBanner(); if (fb && fb._h !== fh) { fb._h = fh; fb.innerHTML = fh; }
     el.innerHTML = '<section class="result"><span class="k">' + esc(F.total) + (o.itens.some(function (i) { var r = i.total > 0 && byId(S.recs, i.rec); return r && r.ex; }) ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</span><b class="big">' + money(o.total) + '</b>' +
       '<dl><div><dt>' + esc(F.sinalV) + '</dt><dd>' + money(o.sinal) + '</dd></div><div><dt>' + esc(F.resta) + '</dt><dd>' + money(o.resta) + '</dd></div>' +
       '<div><dt>' + esc(F.nBolos) + '</dt><dd>' + numf(o.nBolos, 0) + '</dd></div><div><dt>' + esc(F.centos) + '</dt><dd>' + numf(o.centos, 2) + '</dd></div></dl>' +
@@ -518,19 +526,25 @@
 
   /* ---------- Backup ---------- */
   function vBackup() {
-    var h = '<div class="pill ' + (persistState === 'yes' ? 'g' : 'n') + '">' + esc(persistState === 'yes' ? T.persistYes : T.persistNo) + '</div>' + (isIOS() && !standalone() ? '<div class="box">' + esc(T.instIosData) + '</div>' : '') +
-      '<p class="help">' + esc(T.backP) + '</p><p class="help"><b>' + esc(S.lastBackup ? tpl(T.ultimoBackup, { d: new Date(S.lastBackup).toLocaleDateString(D.locale) }) : T.nuncaBackup) + '</b></p><button class="btn pri big" data-a="expFile">' + ICON.share + '<span>' + esc(T.expArq) + '</span></button><button class="btn ghost" data-a="expCopy">' + ICON.copy + '<span>' + esc(T.expTexto) + '</span></button>' +
+    var h = '<div class="pill ' + (persistState === 'yes' ? 'g' : 'n') + '">' + esc(persistState === 'yes' ? T.persistYes : T.persistNo) + '</div>' + (isIOS() && !standalone() ? '<div class="box">' + esc(T.instIosData) + '<br><br><b>' + esc(T.instIosBack) + '</b></div>' : '') +
+      '<p class="help">' + esc(T.backP) + '</p>' + (temFotos() ? '<div class="note">' + esc(FT.back) + '</div>' : '') + '<p class="help"><b>' + esc(S.lastBackup ? tpl(T.ultimoBackup, { d: new Date(S.lastBackup).toLocaleDateString(D.locale) }) : T.nuncaBackup) + '</b></p><button class="btn pri big" data-a="expFile">' + ICON.share + '<span>' + esc(T.expArq) + '</span></button><button class="btn ghost" data-a="expCopy">' + ICON.copy + '<span>' + esc(T.expTexto) + '</span></button>' +
       '<h2>' + esc(T.impT) + '</h2><label class="btn ghost filebtn"><span>' + esc(T.impArq) + '</span><input type="file" id="bf" accept=".json,application/json,text/plain" hidden></label>' +
       '<label class="fld"><span class="lb">' + esc(T.impTexto) + '</span><span class="iw"><textarea id="bt" rows="4" placeholder="' + esc(T.impPh) + '"></textarea></span></label><button class="btn mint" data-a="impText"><span>' + esc(T.restaurar) + '</span></button>' +
       '<h2>' + esc(T.zerarT) + '</h2><p class="help">' + esc(T.zerarP) + '</p><button class="btn danger-o" data-a="resetAll"><span>' + esc(T.zerar) + '</span></button>';
     return { title: T.mBack, html: h, mount: function () { $('#bf').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { doImport(String(rd.result)); }; rd.readAsText(f); }); } };
   }
-  function backupJSON() { return JSON.stringify({ app: 'receita-do-lucro', lang: D.lang, saved: new Date().toISOString(), state: S }); }
+  // só as fotos de receitas que ainda existem
+  function fotosVivas() { var o = FOTOS.all(), r = {}; S.recs.forEach(function (x) { if (o[x.id]) r[x.id] = o[x.id]; }); return r; }
+  function temFotos() { return Object.keys(fotosVivas()).length > 0; }
+  // o arquivo leva as fotos; o texto para copiar e colar não (ficaria grande demais)
+  function backupJSON(comFotos) { var o = { app: 'receita-do-lucro', lang: D.lang, saved: new Date().toISOString(), state: S }; if (comFotos && temFotos()) o.fotos = fotosVivas(); return JSON.stringify(o); }
   function doImport(txt) {
     try {
       var o = JSON.parse(txt.trim()), st = o.state || o; if (!st.cfg || !st.ings || !st.recs) throw 0;
       if (!st.pedidos) st.pedidos = pedList().slice(); S = migrate(st);
-      saveNow(); toast(T.restaurado); location.hash = '#/inicio'; route();
+      saveNow(); toast(T.restaurado);
+      // backup sem fotos (texto ou versão antiga) mantém as fotos que já estão no aparelho
+      (o.fotos && typeof o.fotos === 'object' ? FOTOS.replace(o.fotos) : Promise.resolve(true)).then(function (ok) { if (!ok) toast(FT.full); location.hash = '#/inicio'; route(); });
     } catch (e) { toast(T.impErro); }
   }
 
@@ -684,10 +698,30 @@
       var id = b.dataset.id;
       confirmBox(T.confExcRec, T.excluir, function () {
         S.recs = S.recs.filter(function (r) { return r.id !== id; }); if (S.festa.bolo === id) S.festa.bolo = ''; if (S.festa.doces === id) S.festa.doces = '';
-        S.festa.extras.forEach(function (e) { if (e.rec === id) e.rec = ''; }); saveNow(); location.hash = '#/receitas';
+        S.festa.extras.forEach(function (e) { if (e.rec === id) e.rec = ''; }); saveNow(); FOTOS.del(id); location.hash = '#/receitas';
       });
     },
-    dupRec: function (b) { var r = byId(S.recs, b.dataset.id), c = JSON.parse(JSON.stringify(r)); c.id = uid('r'); c.nome = (r.nome || '') + ' ' + T.copiaSuf; delete c.ex; S.recs.unshift(c); saveNow(); location.hash = '#/receita/' + c.id; toast(T.duplicada); },
+    dupRec: function (b) { var r = byId(S.recs, b.dataset.id), c = JSON.parse(JSON.stringify(r)); c.id = uid('r'); c.nome = (r.nome || '') + ' ' + T.copiaSuf; delete c.ex; S.recs.unshift(c); saveNow();
+      var ir = function () { location.hash = '#/receita/' + c.id; toast(T.duplicada); };
+      if (FOTOS.get(r.id)) FOTOS.set(c.id, FOTOS.get(r.id)).then(ir); else ir();
+    },
+    fotoMenu: function (b) {
+      var id = b.dataset.id, s = $('#confirm');
+      s.innerHTML = '<div class="cbox"><p>' + esc(FT.t) + '</p><button class="btn pri" data-a="fotoNova" data-id="' + esc(id) + '" data-cam="1">' + ICON.cam + '<span>' + esc(FT.cam) + '</span></button><button class="btn mint" data-a="fotoNova" data-id="' + esc(id) + '"><span>' + esc(FT.gal) + '</span></button>' +
+        (FOTOS.get(id) ? '<button class="btn ghost" data-a="fotoPadrao" data-id="' + esc(id) + '"><span>' + esc(FT.def) + '</span></button>' : '') + '<button class="btn ghost" data-a="cNo">' + esc(T.cancelar) + '</button></div>';
+      s.className = 'open'; s._yes = null;
+    },
+    fotoNova: function (b) {
+      var id = b.dataset.id;
+      FOTOS.escolher(!!b.dataset.cam, function (file) {
+        FOTOS.preparar(file).then(function (url) {
+          if (!byId(S.recs, id)) return;
+          return FOTOS.set(id, url).then(function (ok) { toast(ok ? FT.ok : FT.full); if (ok) { askPersist(); live(); } });
+        }, function () { toast(FT.err); });
+      });
+      A.cNo();
+    },
+    fotoPadrao: function (b) { A.cNo(); FOTOS.del(b.dataset.id).then(function () { toast(FT.voltou); live(); }); },
     shareRec: function (b) {
       var r = byId(S.recs, b.dataset.id), x = R(r), L = [r.nome || T.semNome, ''];
       r.itens.forEach(function (it) { var i = byId(S.ings, it.ing); if (i) L.push('• ' + i.nome + ': ' + numf(it.qtd, 2) + ' ' + uname(i.un)); });
@@ -701,15 +735,15 @@
     closeGuide: function () { closeGuide(); },
     copyLink: function () { copyText(appLink(), IT.linkOk); },
     expFile: function () {
-      var json = backupJSON(), name = 'backup-' + D.lang + '-' + new Date().toISOString().slice(0, 10) + '.json', blob = new Blob([json], { type: 'application/json' });
+      var json = backupJSON(true), name = 'backup-' + D.lang + '-' + new Date().toISOString().slice(0, 10) + '.json', blob = new Blob([json], { type: 'application/json' });
       try { var file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: T.lemT, text: T.shBackup }).then(backedUp, function () {}); return; } } catch (e) {}
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast(T.salvoDown); backedUp();
     },
-    expCopy: function () { copyText(backupJSON(), T.copiadoBackup); backedUp(); },
+    expCopy: function () { copyText(backupJSON(false), temFotos() ? FT.copied : T.copiadoBackup); backedUp(); },
     remLater: function () { S.remindAt = Date.now(); saveNow(); route(); },
     impText: function () { var t = $('#bt').value; if (!t.trim()) { toast(T.impErro); return; } doImport(t); },
-    resetAll: function () { confirmBox(T.confZerar + ' ' + AG.keep, T.zerar, function () { try { localStorage.removeItem(KEY); } catch (e) {} var keep = pedList(); S = seed(); S.pedidos = keep; saveNow(); location.hash = '#/inicio'; route(); wiz(0); }); },
+    resetAll: function () { confirmBox(T.confZerar + ' ' + AG.keep, T.zerar, function () { try { localStorage.removeItem(KEY); } catch (e) {} var keep = pedList(); S = seed(); S.pedidos = keep; saveNow(); FOTOS.replace({}); location.hash = '#/inicio'; route(); wiz(0); }); },
     redoWiz: function () { wiz(0); },
     wizNext: function () { if (wizStep < 2) wiz(wizStep + 1); else wizEnd(); },
     wizBack: function () { wiz(wizStep - 1); },
@@ -752,7 +786,15 @@
   }
 
   /* ---------- início ---------- */
-  function boot() { load(function (st) { S = st; start(); }); }
+  function boot() {
+    var fotos = FOTOS.load(), cedo = false, tarde = false;
+    fotos.then(function () { cedo = true; if (tarde) route(); });
+    load(function (st) {
+      S = st;
+      // espera as fotos (no máximo 1,5 s) antes de desenhar
+      Promise.race([fotos, new Promise(function (ok) { setTimeout(ok, 1500); })]).then(function () { tarde = !cedo; start(); });
+    });
+  }
   function start() {
     view = $('#view'); checkPersist();
     $('#nav').innerHTML = [['inicio', 'home', T.nInicio], ['agenda', 'cal', AG.nav], ['receitas', 'cake', T.nReceitas], ['compras', 'basket', T.nCompras], ['festa', 'party', T.nFesta], ['mais', 'more', T.nMais]].map(function (n) { return '<a href="#/' + n[0] + '" data-t="' + n[0] + '">' + ICON[n[1]] + '<span>' + esc(n[2]) + '</span></a>'; }).join('');

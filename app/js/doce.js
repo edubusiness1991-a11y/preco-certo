@@ -56,7 +56,11 @@
     return '';
   }
   function banner(key, cls) { return '<span class="pic ' + (cls || '') + '"><img src="' + BASE + 'img/doces/' + key + '.webp" alt="" decoding="sync"></span>'; }
-  function pic(nome, cls) { var k = foto(nome); return k && k !== 'pote' ? banner(k, cls) : '<span class="pic jar ' + (cls || '') + '">' + (k ? jar : plain) + '</span>'; }
+  // a foto própria da receita (js/fotos.js) tem prioridade sobre a foto pelo nome
+  function pic(nome, cls, id) {
+    var u = id && window.RLfotos ? window.RLfotos.get(id) : '';
+    if (u) return '<span class="pic minha ' + (cls || '') + '"><img src="' + u + '" alt="" decoding="sync"></span>';
+    var k = foto(nome); return k && k !== 'pote' ? banner(k, cls) : '<span class="pic jar ' + (cls || '') + '">' + (k ? jar : plain) + '</span>'; }
   function hero() { return '<img class="foto" src="' + BASE + 'img/doces/anna.webp" alt="Anna" width="720" height="914">'; }
 
   var PHRASE = {
