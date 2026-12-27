@@ -148,7 +148,7 @@
     var res = r.fn(cur.parts) || { html: '' };
     var top = $('#top');
     if (back) { top.className = 'top sub'; top.innerHTML = '<a class="back" href="' + back + '" aria-label="' + esc(T.voltar) + '">' + ICON.back + '<span>' + esc(T.voltar) + '</span></a><div class="ttl">' + esc(res.title || '') + '</div>'; }
-    else { top.className = 'top'; top.innerHTML = '<span class="avw" title="' + esc(T.ia) + '"><img src="' + ANNA + '" alt="Anna (' + esc(T.ia) + ')" class="av" width="40" height="40"><i class="iab">' + (D.lang === 'en' ? 'AI' : 'IA') + '</i></span><div class="ttl brand">' + esc(res.title || T.titulo) + '</div>'; }
+    else { top.className = 'top'; top.innerHTML = '<img src="' + ANNA + '" alt="Anna" class="av" width="40" height="40"><div class="ttl brand">' + esc(res.title || T.titulo) + '</div>'; }
     view.innerHTML = res.html; view.className = 'view v-' + name;
     $$('#nav a').forEach(function (a) { var on = a.dataset.t === r.tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0); if (res.mount) res.mount();
@@ -169,10 +169,9 @@
   /* ---------- Início (painel) ---------- */
   function vInicio() {
     var hasEx = S.recs.some(function (r) { return r.ex; });
-    var h = '<section class="hero"><img src="' + ANNA + '" alt="Anna" width="84" height="84"><div><p class="hi">' + esc(T.oi) + '</p><p class="hi2">' + esc(T.conta) + '</p><span class="ia">' + esc(T.ia) + '</span></div></section>';
+    var h = installBanner() + '<section class="hero"><img src="' + ANNA + '" alt="Anna" width="84" height="84"><div><p class="hi">' + esc(T.oi) + '</p><p class="hi2">' + esc(T.conta) + '</p></div></section>';
     h += backupReminder() + agHomeCard();
     h += '<h2>' + esc(T.mesaT) + '</h2><p class="help">' + esc(T.mesaP) + '</p><div class="tot" id="tot"></div>';
-    h += installBanner();
     h += '<div id="hrows">' + S.recs.map(homeRow).join('') + '</div>';
     h += '<a class="btn ghost" href="#/receita/nova">' + ICON.plus + '<span>' + esc(T.novaRec) + '</span></a>';
     if (hasEx) h += '<p class="note">' + esc(T.exNote) + '</p>';
@@ -410,7 +409,7 @@
   function vMais() {
     var h = '<div class="list">' + row('#/guia', esc(T.mGuia), esc(T.mGuiaS)) + row('#/respostas', esc(T.mResp), esc(T.mRespS)) + row('#/legendas', esc(T.mLeg), esc(T.mLegS)) +
       row('#/reajuste', esc(T.mRej), esc(T.mRejS)) + row('#/cardapio', esc(T.mCard), esc(T.mCardS)) + row('#/numeros', esc(T.mNum), esc(T.mNumS)) +
-      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + row('#/ia', IAT().n, iaHas() ? IAT().has : IAT().not) + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p>';
+      row('#/backup', esc(T.mBack), esc(T.mBackS)) + row('#/instalar', esc(T.mInst), esc(T.mInstS)) + row('#/ia', IAT().n, iaHas() ? IAT().has : IAT().not) + row('#/extras', esc(T.mExtra), esc(T.mExtraS)) + '</div><p class="note small">' + esc(T.versao) + '</p><p class="note ainote">' + esc(T.ia) + '</p>';
     return { title: T.maisT, html: h };
   }
   /* IA da Confeiteira: o link do mini-app é privado e NÃO está neste app. O atalho só aparece depois que a pessoa abriu o mini-app pelo link dela neste aparelho (mesma origem, flag ia_ok_pt). */
@@ -542,14 +541,66 @@
   function backedUp() { S.lastBackup = Date.now(); saveNow(); if (cur.name === 'inicio' || cur.name === 'backup') route(); }
 
   /* ---------- Instalar ---------- */
-  function standalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
-  function installBanner() {
-    if (standalone() || S.dismiss.install) return '';
-    return '<section class="install"><b>' + esc(T.instT) + '</b><p>' + esc(T.instP) + '</p><div class="two"><a class="btn pri" href="#/instalar">' + esc(T.instComo) + '</a><button class="btn ghost" data-a="dismissInst">' + esc(T.agoraNao) + '</button></div></section>';
+  var installedNow = false;
+  var IT = {
+    pt: { nome: 'Meu Lucro', btn: 'Instalar o app na tela do celular', sub: 'Ícone na tela, abre com um toque', fechar: 'Fechar', iosT: '3 toques e o ícone fica na sua tela',
+      s: [['Toque em <b>Compartilhar</b>', 'O quadrado com a seta para cima, na barra do Safari. Não apareceu? Toque antes nos <b>três pontinhos</b>.'], ['Toque em <b>Adicionar à Tela de Início</b>', 'Role a lista para baixo até achar.'], ['Toque em <b>Adicionar</b>', 'Pronto: daqui para frente, abra sempre pelo ícone.']],
+      aviso: 'Instalar evita perder seus dados: o Safari pode apagar o que fica semanas sem uso.',
+      dados: 'Já preencheu alguma coisa aqui? O app do ícone começa em branco. Copie seus dados agora e, depois de instalar, abra pelo ícone, vá em <b>Mais</b>, <b>Backup</b>, cole e toque em restaurar.', copiarDados: 'Copiar meus dados',
+      safT: 'Abra este app no Safari', safP: 'No iPhone, o caminho é pelo Safari. Copie o link, abra o Safari, cole na barra de endereço e toque no botão de instalar.',
+      chrT: 'Abra este app no Chrome', chrP: 'Você está dentro de outro aplicativo. Copie o link, abra o Chrome, cole na barra de endereço e toque no botão de instalar.', link: 'Copiar link', linkOk: 'Link copiado', manT: 'Instale pelo menu do navegador', ok: 'Pronto! Procure o ícone na tela do celular.' },
+    es: { nome: 'Mi Ganancia', btn: 'Instalar la app en la pantalla del celular', sub: 'Ícono en la pantalla, abre con un toque', fechar: 'Cerrar', iosT: '3 toques y el ícono queda en tu pantalla',
+      s: [['Toca <b>Compartir</b>', 'El cuadrado con una flecha hacia arriba, en la barra de Safari. ¿No aparece? Toca antes los <b>tres puntitos</b>.'], ['Toca <b>Añadir a pantalla de inicio</b>', 'Desliza la lista hacia abajo hasta encontrarlo.'], ['Toca <b>Añadir</b>', 'Listo: de ahora en adelante, abre siempre desde el ícono.']],
+      aviso: 'Instalar evita que pierdas tus datos: Safari puede borrar lo que pasa semanas sin usarse.',
+      dados: '¿Ya llenaste algo aquí? La app del ícono empieza en blanco. Copia tus datos ahora y, después de instalar, abre desde el ícono, entra en <b>Más</b>, <b>Copia de seguridad</b>, pega y toca restaurar.', copiarDados: 'Copiar mis datos',
+      safT: 'Abre esta app en Safari', safP: 'En iPhone, se instala desde Safari. Copia el enlace, abre Safari, pégalo en la barra de direcciones y toca el botón de instalar.',
+      chrT: 'Abre esta app en Chrome', chrP: 'Estás dentro de otra aplicación. Copia el enlace, abre Chrome, pégalo en la barra de direcciones y toca el botón de instalar.', link: 'Copiar enlace', linkOk: 'Enlace copiado', manT: 'Instala desde el menú del navegador', ok: '¡Listo! Busca el ícono en la pantalla del celular.' },
+    en: { nome: 'My Profit', btn: 'Install the app on your home screen', sub: 'Your own icon, opens in one tap', fechar: 'Close', iosT: '3 taps and the icon is on your screen',
+      s: [['Tap <b>Share</b>', 'The square with an arrow pointing up, in the Safari bar. Not there? Tap the <b>three dots</b> first.'], ['Tap <b>Add to Home Screen</b>', 'Scroll down the list until you find it.'], ['Tap <b>Add</b>', 'Done: from now on, always open it from the icon.']],
+      aviso: 'Installing keeps your data from getting lost: Safari may erase sites that go unused for weeks.',
+      dados: 'Already filled something in here? The icon app starts out blank. Copy your data now and, after installing, open it from the icon, go to <b>More</b>, <b>Backup</b>, paste and tap restore.', copiarDados: 'Copy my data',
+      safT: 'Open this app in Safari', safP: 'On iPhone, you install it from Safari. Copy the link, open Safari, paste it in the address bar and tap the install button.',
+      chrT: 'Open this app in Chrome', chrP: 'You are inside another app. Copy the link, open Chrome, paste it in the address bar and tap the install button.', link: 'Copy link', linkOk: 'Link copied', manT: 'Install from the browser menu', ok: 'Done! Look for the icon on your phone screen.' }
+  }[D.lang];
+  function standalone() { return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true; }
+  function inApp() { return /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent); }
+  function iosSafari() { var ua = navigator.userAgent; return /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\//.test(ua) && !inApp(); }
+  // link que abre o app já liberado (o mesmo link da compra)
+  function appLink() { var ok = false; try { ok = localStorage.getItem(OKKEY) === '1'; } catch (e) {} return location.origin + location.pathname + (ok ? '?c=' + D.code : ''); }
+  // iPhone: sem manifest, a Tela de Início guarda o endereço atual (com o código); o app do ícone tem armazenamento separado do Safari
+  function installSetup() {
+    if (isIOS()) { if (!standalone()) history.replaceState(null, '', location.pathname + '?c=' + D.code + location.hash); }
+    else if (!$('link[rel=manifest]')) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }
+    var m = $('meta[name="apple-mobile-web-app-title"]'); if (m) m.content = IT.nome;
   }
+  function installBanner() {
+    if (standalone() || installedNow) return '';
+    return '<button type="button" class="instbar" data-a="install"><img src="' + B + 'icons/icon-192.png" alt="" width="44" height="44"><span><b>' + esc(IT.btn) + '</b><small>' + esc(IT.sub) + '</small></span>' + ICON.chev + '</button>';
+  }
+  var IGICON = [
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.8l4 3.7"/><path d="M8 10H5.5v11h13V10H16"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>'
+  ];
+  function openGuide() {
+    var g = $('#iguide'); if (!g) { g = document.createElement('div'); g.id = 'iguide'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); document.body.appendChild(g); }
+    var h, copy = '<button class="btn pri big" data-a="copyLink">' + ICON.copy + '<span>' + esc(IT.link) + '</span></button>';
+    if (isIOS() && iosSafari()) {
+      h = '<h2>' + esc(IT.iosT) + '</h2><ol class="igs">' + IT.s.map(function (x, i) { return '<li><i>' + IGICON[i] + '</i><span><em>' + (i + 1) + '.</em> ' + x[0] + '<small>' + x[1] + '</small></span></li>'; }).join('') + '</ol><div class="box">' + esc(IT.aviso) + '</div>';
+      if (S && S.savedAt && userItems() + pedList().length > 0) h += '<p class="help">' + IT.dados + '</p><button class="btn ghost" data-a="expCopy">' + ICON.copy + '<span>' + esc(IT.copiarDados) + '</span></button>';
+    } else if (isIOS()) h = '<h2>' + esc(IT.safT) + '</h2><p>' + esc(IT.safP) + '</p>' + copy + '<div class="box">' + esc(IT.aviso) + '</div>';
+    else if (inApp()) h = '<h2>' + esc(IT.chrT) + '</h2><p>' + esc(IT.chrP) + '</p>' + copy;
+    else h = '<h2>' + esc(IT.manT) + '</h2><ol class="bul n">' + T.instAndS.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + copy;
+    g.innerHTML = '<div class="igbox">' + h + '<button class="btn ghost" data-a="closeGuide"><span>' + esc(IT.fechar) + '</span></button></div>'; g.className = 'open';
+  }
+  function closeGuide() { var g = $('#iguide'); if (g) { g.className = ''; g.innerHTML = ''; } }
+  function nativeInstall() {
+    var p = deferredPrompt; deferredPrompt = null; if (!p) { openGuide(); return; }
+    p.prompt(); if (p.userChoice) p.userChoice.then(function () { if (cur.name === 'instalar') route(); });
+  }
+  window.addEventListener('appinstalled', function () { installedNow = true; deferredPrompt = null; $$('.instbar').forEach(function (b) { b.remove(); }); closeGuide(); toast(IT.ok); });
   function vInstalar() {
-    var h = '<p class="help">' + esc(T.instIntro) + '</p>';
-    if (deferredPrompt) h += '<button class="btn pri big" data-a="doInstall"><span>' + esc(T.instBtn) + '</span></button>';
+    var h = installBanner() + '<p class="help">' + esc(T.instIntro) + '</p>';
     h += '<article class="card"><h3>' + esc(T.instAnd) + '</h3><ol class="bul n">' + T.instAndS.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></article>' +
       '<article class="card"><h3>' + esc(T.instIos) + '</h3><ol class="bul n">' + T.instIosS.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><div class="box">' + esc(T.instIosData) + '</div></article><p class="note">' + esc(T.instOff) + '</p>';
     return { title: T.mInst, html: h };
@@ -561,7 +612,7 @@
   function wiz(step) {
     wizStep = step; var h = '', w = $('#wiz');
     var head = '<div class="wtop"><span>' + esc(tpl(T.passo, { n: step + 1 })) + '</span><div class="prog"><i style="width:' + ((step + 1) / 3 * 100) + '%"></i></div></div>';
-    if (step === 0) h = '<div class="wid"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"><span class="ia">' + esc(T.ia) + '</span></div><p class="wsay"><b>' + esc(T.oi) + '</b> ' + esc(T.conta) + '</p><h1>' + esc(T.wOi) + '</h1><p>' + esc(T.wP0) + '</p>' + lucroFields();
+    if (step === 0) h = installBanner() + '<div class="wid"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"></div><p class="wsay"><b>' + esc(T.oi) + '</b> ' + esc(T.conta) + '</p><h1>' + esc(T.wOi) + '</h1><p>' + esc(T.wP0) + '</p>' + lucroFields();
     if (step === 1) h = '<h1>' + esc(T.w1) + '</h1><p class="help">' + esc(T.w1p) + '</p>' + salFields();
     if (step === 2) h = '<h1>' + esc(T.w2) + '</h1><p class="help">' + esc(T.fixosP) + '</p>' + fixFields();
     var nav = '<div class="wnav">' + (step > 0 ? '<button class="btn ghost" data-a="wizBack">' + ICON.back + '<span>' + esc(T.voltar) + '</span></button>' : '<button class="btn ghost" data-a="wizSkip"><span>' + esc(T.pular) + '</span></button>') +
@@ -642,8 +693,9 @@
     copyFesta: function () { copyText(lastMsg || '', T.copiadoWhats); },
     copyMenu: function () { copyText(menuText(), T.copiado); },
     dayDone: function (b) { var k = 'rj' + b.dataset.n; if (S.done[k]) delete S.done[k]; else S.done[k] = 1; saveNow(); route(); },
-    dismissInst: function () { S.dismiss.install = 1; saveNow(); route(); },
-    doInstall: function () { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(function () { deferredPrompt = null; route(); }); } },
+    install: function () { nativeInstall(); },
+    closeGuide: function () { closeGuide(); },
+    copyLink: function () { copyText(appLink(), IT.linkOk); },
     expFile: function () {
       var json = backupJSON(), name = 'backup-' + D.lang + '-' + new Date().toISOString().slice(0, 10) + '.json', blob = new Blob([json], { type: 'application/json' });
       try { var file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: T.lemT, text: T.shBackup }).then(backedUp, function () {}); return; } } catch (e) {}
@@ -692,7 +744,7 @@
   function markOk() { try { localStorage.setItem(OKKEY, '1'); } catch (e) {} idbSet(OKKEY, '1'); }
   function gateShow(done) {
     var g = $('#gate'); g.className = 'open'; document.body.classList.add('noscroll');
-    g.innerHTML = '<div class="gin"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"><span class="ia">' + esc(T.ia) + '</span><h1>' + esc(T.titulo) + '</h1><p>' + esc(T.gateP) + '</p>' +
+    g.innerHTML = '<div class="gin"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"><h1>' + esc(T.titulo) + '</h1><p>' + esc(T.gateP) + '</p>' +
       '<label class="fld"><span class="lb">' + esc(T.gateLb) + '</span><span class="iw"><input id="gc" type="text" autocomplete="off" autocapitalize="characters" placeholder="' + esc(T.gatePh) + '"></span></label><div class="pill r" id="ge" style="display:none">' + esc(T.gateErr) + '</div>' +
       '<button class="btn pri big" id="gb"><span>' + esc(T.entrar) + '</span></button><p class="note small">' + esc(T.gateAj) + '</p></div>';
     function go() { if (norm($('#gc').value) === norm(D.code)) { markOk(); g.className = ''; g.innerHTML = ''; document.body.classList.remove('noscroll'); done(); } else $('#ge').style.display = 'block'; }
@@ -706,6 +758,7 @@
     $('#nav').innerHTML = [['inicio', 'home', T.nInicio], ['agenda', 'cal', AG.nav], ['receitas', 'cake', T.nReceitas], ['compras', 'basket', T.nCompras], ['festa', 'party', T.nFesta], ['mais', 'more', T.nMais]].map(function (n) { return '<a href="#/' + n[0] + '" data-t="' + n[0] + '">' + ICON[n[1]] + '<span>' + esc(n[2]) + '</span></a>'; }).join('');
     window.addEventListener('hashchange', route);
     if (!location.hash) history.replaceState(null, '', location.pathname + '#/inicio');
+    installSetup();
     route();
     if (!S.onboarded) wiz(0);
     if (S.savedAt) askPersist();

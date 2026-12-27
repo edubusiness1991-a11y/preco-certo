@@ -153,7 +153,7 @@ noscript p{padding:30px;font-weight:700}
 .result .rnm .tag{font-family:Manrope,sans-serif;font-style:normal;vertical-align:middle}
 .install.rem{border-style:solid;border-color:var(--mint)}.install.rem .btn+.btn{margin-top:10px}
 #toast{box-shadow:0 6px 24px rgba(0,0,0,.28);border:2px solid var(--gold)}
-.avw{position:relative;display:inline-flex;flex:none}.iab{position:absolute;right:-6px;bottom:-4px;font:800 11px/1 Manrope,sans-serif;font-style:normal;background:#FFF1D6;color:#8A5A12;border-radius:6px;padding:2px 4px}
+.ainote{font-size:.8rem;text-align:center;opacity:.75;margin-top:4px}
 
 /* Agenda de encomendas (T136) */
 #nav{grid-template-columns:repeat(6,1fr)}#nav a{font-size:13px;letter-spacing:-.2px;padding-left:0;padding-right:0;min-width:0}#nav a span{white-space:nowrap}
@@ -174,3 +174,13 @@ noscript p{padding:30px;font-weight:700}
 .agsum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.agsum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.agsum span{display:block;color:var(--mut);font-weight:700;font-size:.95rem}.agsum b{display:block;font:800 1.2rem Fraunces,Georgia,serif;overflow-wrap:anywhere}.agsum b.g{color:var(--mintd)}.agsum b.r{color:var(--raspd)}
 .aghome{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;margin:12px 0;background:#fff;border:2px solid var(--raspd);border-radius:16px;text-decoration:none;color:var(--choc)}.aghome>svg:first-child{width:34px;height:34px;flex:none;color:var(--raspd);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.aghome .tx{flex:1;min-width:0}.aghome b{display:block;font-weight:800}.aghome small{display:block;color:var(--mut);font-size:1rem}.aghome>svg:last-child{width:22px;height:22px;flex:none}
 .iw input[type=date],.iw input[type=time]{min-height:44px}
+
+/* Instalar na tela do celular */
+.instbar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px;border:0;border-radius:16px;background:var(--choc);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(59,36,24,.25)}
+.instbar img{width:44px;height:44px;border-radius:11px;flex:none}.instbar span{flex:1;min-width:0}.instbar b{display:block;font-weight:800;line-height:1.25}.instbar small{display:block;font-size:.9rem;color:#FFF1D6}
+.instbar svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#iguide{display:none;position:fixed;inset:0;z-index:90;overflow-y:auto;background:rgba(59,36,24,.6);padding:16px}
+#iguide.open{display:flex}.igbox{margin:auto;width:100%;max-width:440px;background:var(--cream);border-radius:22px;padding:18px}.igbox h2{margin:0 0 12px}.igbox .btn{margin-top:10px}
+.igs{list-style:none;margin:0 0 12px;padding:0}.igs li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.igs i{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sand);display:flex;align-items:center;justify-content:center}.igs i svg{width:30px;height:30px;fill:none;stroke:#0A6CD6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.igs span{flex:1;min-width:0}.igs em{font-style:normal;font-weight:800;color:var(--raspd)}.igs small{display:block;color:var(--mut);font-size:.95rem;margin-top:2px}
