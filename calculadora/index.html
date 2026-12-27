@@ -70,7 +70,8 @@ ul{padding-left:20px}li{margin-bottom:6px}
 <a class="sec" id="lsec" href="../#oferta">Ver tudo que vem no kit</a></div>
 
 <div class="card" id="card">
-<label for="c0">Quanto gastou de ingredientes e embalagem (R$)</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="43">
+<p class="n" style="margin:0 0 12px">Já vem preenchida com um EXEMPLO (bolo de chocolate de 2 kg): troque pelos números da sua receita.</p>
+<label for="c0">Quanto gastou de ingredientes e embalagem (R$)</label><input id="c0" type="number" inputmode="decimal" min="0" step="any" value="51.51">
 <div class="g2"><div><label for="c1">Tempo total, com limpeza (min)</label><input id="c1" type="number" inputmode="numeric" min="0" value="180"></div>
 <div><label for="c2">Quantas unidades ou fatias rende</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div></div>
 <label for="c3">Quanto você cobra hoje por unidade (R$)</label><input id="c3" type="number" inputmode="decimal" min="0" step="any" value="90">
@@ -132,7 +133,7 @@ function run(ev){
  var cost=ingr+tempo+fixo,den=Math.max(.05,1-M-CARD),unit=cost/den/un;
  $('o1').textContent=cost>0?fmt(unit):'—';
  var bx=$('bx');
- if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent='Ficando na mesa';$('o2').textContent=fmt(unit-now);$('o3').textContent='em cada unidade';var n=8*un;$('xt').innerHTML='Estimativa com os números que você digitou: se vender '+n.toLocaleString('pt-BR')+' por mês, são <b>'+fmt((unit-now)*n)+'</b> que poderiam ficar com você.';}
+ if(now>0&&cost>0&&now<unit){bx.className='b';$('o2l').textContent='Ficando na mesa';$('o2').textContent=fmt(unit-now);$('o3').textContent='em cada unidade';var n=8*un;$('xt').innerHTML='Estimativa com os números que você digitou: se vender '+n.toLocaleString('pt-BR')+' por mês, são <b>'+fmt(Math.round((unit-now)*100)/100*n)+'</b> que poderiam ficar com você.';}
  else if(now>0&&cost>0){bx.className='b ok';$('o2l').textContent='';$('o2').textContent='Saudável';$('o3').textContent='paga custos, tempo e lucro';$('xt').textContent='Ótimo sinal! Confira também os outros doces: é comum um deles esconder prejuízo.';}
  else{bx.className='b';$('o2').textContent='—';$('xt').textContent='';}
  $('br').innerHTML=cost>0?'De onde vem o preço (total): ingredientes <b>'+fmt(ingr)+'</b> · seu tempo <b>'+fmt(tempo)+'</b> · gás, luz e fixos <b>'+fmt(fixo)+'</b> · lucro e maquininha <b>'+fmt(unit*un-cost)+'</b>':'';
