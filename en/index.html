@@ -610,7 +610,7 @@ document.addEventListener('input',function(ev){if(!calc&&ev.target.closest&&ev.t
     var s=Math.floor(ms/1000),p=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
     var txt=p[0]+U[0]+' '+pad(p[1])+U[1]+' '+pad(p[2])+U[2]+' '+pad(p[3])+U[3];
     cds.forEach(function(e){e.textContent=txt});cbs.forEach(function(e){var i=+e.dataset.u;e.textContent=i?pad(p[i]):p[0]});}
-  var ci=setInterval(cd,1000);cd();
+  var ci;if(window.DL){ci=setInterval(cd,1000);cd();}
   // calculadora
   var g=function(i){var v=parseFloat(String($('c'+i).value).replace(',','.'));return isFinite(v)?v:0};
   var T=["Right price per piece","Left on the table","on every piece","Your price is healthy","it covers costs, your time and profit"],X={"month":"Estimate based on the numbers you entered: sell {n} a month and that’s {v} that could stay with you.","nextStep":"That was one bake. The app runs this math for every recipe you make. <a href=\"#oferta\" style=\"color:var(--rasp);font-weight:800\">See what’s in the kit ↓</a>","healthyNext":"Good sign. Now check your other bakes: one of them is often hiding the gap."};
