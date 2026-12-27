@@ -5,6 +5,7 @@
   var KEY = 'rl_state_v1_' + D.lang, OKKEY = 'rl_ok_' + D.lang;
   var S, view, deferredPrompt = null, lastMsg = "";
   var ANNA = B + 'img/anna-320.webp';
+  var DOCE = window.RLdoce, lastScreen = '';
 
   /* ---------- utilidades ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -149,7 +150,8 @@
     var top = $('#top');
     if (back) { top.className = 'top sub'; top.innerHTML = '<a class="back" href="' + back + '" aria-label="' + esc(T.voltar) + '">' + ICON.back + '<span>' + esc(T.voltar) + '</span></a><div class="ttl">' + esc(res.title || '') + '</div>'; }
     else { top.className = 'top'; top.innerHTML = '<img src="' + ANNA + '" alt="Anna" class="av" width="40" height="40"><div class="ttl brand">' + esc(res.title || T.titulo) + '</div>'; }
-    view.innerHTML = res.html; view.className = 'view v-' + name;
+    var screen = name + '/' + cur.parts.join('/'), fresh = screen !== lastScreen; lastScreen = screen; if (fresh) DOCE.leave();
+    view.innerHTML = res.html; view.className = 'view v-' + name + (fresh ? ' enter' : '');
     $$('#nav a').forEach(function (a) { var on = a.dataset.t === r.tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0); if (res.mount) res.mount();
     live();
@@ -164,12 +166,12 @@
   function copyBlock(title, text, extra) {
     return '<article class="card copy"><h3>' + esc(title) + '</h3>' + (extra ? '<p class="tip">' + esc(extra) + '</p>' : '') + '<p class="msg">' + esc(text) + '</p><button class="btn pri" data-a="copy" data-t="' + esc(text) + '">' + ICON.copy + '<span>' + esc(T.copiar) + '</span></button></article>';
   }
-  function row(href, title, sub) { return '<a class="lrow" href="' + href + '"><span class="tx"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + ICON.chev + '</a>'; }
+  function row(href, title, sub) { var ic = DOCE.menu[href.slice(2)]; return '<a class="lrow" href="' + href + '">' + (ic ? '<span class="mi">' + ic + '</span>' : '') + '<span class="tx"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + ICON.chev + '</a>'; }
 
   /* ---------- Início (painel) ---------- */
   function vInicio() {
     var hasEx = S.recs.some(function (r) { return r.ex; });
-    var h = installBanner() + '<section class="hero"><img src="' + ANNA + '" alt="Anna" width="84" height="84"><div><p class="hi">' + esc(T.oi) + '</p><p class="hi2">' + esc(T.conta) + '</p></div></section>';
+    var h = installBanner() + '<section class="hero">' + DOCE.hero() + '<div class="hicard">' + DOCE.bow + '<p class="hi">' + esc(T.oi) + '</p><p class="hi2">' + esc(T.conta) + '</p></div></section>';
     h += backupReminder() + agHomeCard();
     h += '<h2>' + esc(T.mesaT) + '</h2><p class="help">' + esc(T.mesaP) + '</p><div class="tot" id="tot"></div>';
     h += '<div id="hrows">' + S.recs.map(homeRow).join('') + '</div>';
@@ -183,7 +185,7 @@
     return '<a class="aghome" href="#/agenda">' + ICON.cal + '<span class="tx"><b>' + esc(AG.titulo) + '</b><small>' + esc(l.length ? tpl(AG.inicioProx, { c: l[0].cliente || l[0].desc || '', d: fmtShort(l[0].data) + (l[0].hora ? ' ' + l[0].hora : '') }) + ' · ' + tpl(AG.inicioN, { n: n }) : AG.inicioNada) + '</small></span>' + ICON.chev + '</a>';
   }
   function homeRow(r) {
-    return '<article class="card hrow"><a class="nm" href="#/receita/' + r.id + '">' + esc(r.nome || T.semNome) + ICON.chev + '</a>' +
+    return '<article class="card hrow"><a class="nm" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome) + '<span>' + esc(r.nome || T.semNome) + '</span>' + ICON.chev + '</a>' +
       '<div class="two">' + field(T.cobraHoje, 'hc-' + r.id, inp(r.cobra, 1), { attrs: 'data-i="rec" data-k="cobra" data-id="' + r.id + '"', suf: D.cur }) +
       field(T.vendeMes, 'hv-' + r.id, inp(r.vende, 1), { attrs: 'data-i="rec" data-k="vende" data-id="' + r.id + '"' }) + '</div><div class="res" id="hr-' + r.id + '"></div></article>';
   }
@@ -201,16 +203,16 @@
       el.innerHTML = '<div class="pill ' + m.c + '">' + esc(m.t) + '</div>' + (x.extra > 0 ? '<div class="extra">' + esc(tpl(T.extraMes, { v: money(x.extra) })) + '</div>' : '');
     });
     var t = $('#tot');
-    if (t) t.innerHTML = '<span>' + esc(T.totLabel) + '</span><b class="' + (tot > 0.005 ? 'neg' : '') + '">' + money(tot) + '</b><small>' + esc(tot > 0.005 ? T.totRed : T.totHelp) + '</small>';
+    if (t) t.innerHTML = '<span>' + esc(T.totLabel) + (S.recs.some(function (r) { return r.ex && R(r).extra > 0; }) ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</span><b class="' + (tot > 0.005 ? 'neg' : '') + '">' + money(tot) + '</b><small>' + esc(tot > 0.005 ? T.totRed : T.totHelp) + '</small>';
   }
 
   /* ---------- Receitas ---------- */
   function vReceitas() {
-    var h = '<a class="btn pri big" href="#/receita/nova">' + ICON.plus + '<span>' + esc(T.novaRec) + '</span></a><div class="list">' + S.recs.map(function (r) {
+    var h = '<a class="btn pri big" href="#/receita/nova">' + ICON.plus + '<span>' + esc(T.novaRec) + '</span></a><div class="rgrid">' + S.recs.map(function (r) {
       var x = R(r);
-      return '<a class="lrow" href="#/receita/' + r.id + '"><span class="tx"><b>' + esc(r.nome || T.semNome) + '</b><small>' + (x.custo ? esc(tpl(T.precoJustoUn, { p: money(x.porUn) })) : esc(T.msgVazio)) + (r.ex ? ' · ' + esc(T.exemplo) : '') + '</small></span>' + ICON.chev + '</a>';
+      return '<a class="lrow rcard" href="#/receita/' + r.id + '">' + DOCE.pic(r.nome) + '<span class="tx"><b>' + esc(r.nome || T.semNome) + '</b><small>' + (x.custo ? esc(tpl(T.precoJustoUn, { p: money(x.porUn) })) : esc(T.msgVazio)) + (r.ex ? ' · ' + esc(T.exemplo) : '') + '</small></span></a>';
     }).join('') + '</div>';
-    if (!S.recs.length) h += '<p class="note">' + esc(T.semRec) + '</p>';
+    if (!S.recs.length) h += DOCE.empty('recs', D.lang, esc(T.semRec));
     return { title: T.receitasT, html: h };
   }
   function vReceita(p) {
@@ -237,7 +239,7 @@
   }
   function renderItems(id) {
     var rec = byId(S.recs, id), el = $('#items'); if (!rec || !el) return;
-    if (!rec.itens.length) { el.innerHTML = '<p class="note">' + esc(T.semIngs) + '</p>'; return; }
+    if (!rec.itens.length) { el.innerHTML = DOCE.empty('ings', D.lang, esc(T.semIngs)); return; }
     el.innerHTML = rec.itens.map(function (it, i) {
       var ing = byId(S.ings, it.ing);
       return '<div class="item"><div class="nm"><b>' + esc(ing ? ing.nome : T.removido) + '</b><small id="ic-' + i + '"></small></div>' +
@@ -251,11 +253,12 @@
     $$('[id^=ic-]').forEach(function (e) { var i = +e.id.slice(3); if (x.linhas[i]) e.textContent = money(x.linhas[i].cost); });
     var t = $('#top .ttl'); if (t) t.textContent = rec.nome || T.receitaT;
     var un = rec.unid || D.unidDef;
-    L.innerHTML = '<section class="result"><p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(T.por, { u: un })) + '</span>' +
+    L.innerHTML = '<section class="result preco">' + DOCE.pic(rec.nome, 'rph') + '<p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(T.por, { u: un })) + '</span>' +
       '<div class="pill ' + m.c + '">' + esc(m.t) + '</div>' +
       '<dl><div><dt>' + esc(T.custoTotal) + '</dt><dd>' + money(x.custo) + '</dd></div><div><dt>' + esc(T.precoReceita) + '</dt><dd>' + money(x.preco) + '</dd></div>' +
       '<div><dt>' + esc(T.lucroLimpo) + '</dt><dd class="mint">' + money(x.lucro) + '</dd></div><div><dt>' + esc(T.precoApp) + '</dt><dd>' + money(x.app) + '</dd></div></dl>' +
       '<details><summary>' + esc(T.vejaConta) + '</summary><dl class="sm"><div><dt>' + esc(T.rIng) + '</dt><dd>' + money(x.ing) + '</dd></div><div><dt>' + esc(T.rPerdas) + '</dt><dd>' + money(x.perdas) + '</dd></div><div><dt>' + esc(T.rMao) + '</dt><dd>' + money(x.mao) + '</dd></div><div><dt>' + esc(T.rFixos) + '</dt><dd>' + money(x.fixos) + '</dd></div></dl></details></section>';
+    DOCE.bake($('.big', L), x.porUn, money, 'rec/' + id, rec.itens.length > 0);
   }
 
   function pickIng(recId) {
@@ -309,7 +312,7 @@
   }
   function vFesta() {
     var f = S.festa, F = D.festa;
-    var h = '<p class="help">' + esc(F.sub) + '</p><h2>' + esc(F.s1) + '</h2>' +
+    var h = DOCE.banner('branco', 'faixa') + '<p class="help">' + esc(F.sub) + '</p><h2>' + esc(F.s1) + '</h2>' +
       field(F.cliente, 'fcl', f.cliente, { text: 1, attrs: 'data-i="festa" data-k="cliente"', ph: F.clienteEx }) +
       '<label class="fld"><span class="lb">' + esc(F.data) + '</span><span class="iw"><input id="fdt" type="date" data-i="festa" data-k="data" value="' + esc(f.data) + '"></span></label>' +
       field(F.conv, 'fcv', inp(f.conv, 1), { attrs: 'data-i="festa" data-k="conv"', help: T.convHelp });
@@ -337,17 +340,18 @@
     var o = C.festa(S), F = D.festa, msg = festaMsg(o);
     var det = o.itens.filter(function (i) { return i.total > 0; }).map(function (i) { var r = byId(S.recs, i.rec); return '<li><span>' + esc(r ? r.nome : '') + '<small>' + numf(i.qtd, 2) + ' ' + esc(i.unit) + ' × ' + money(i.preco) + '</small></span><b>' + money(i.total) + '</b></li>'; }).join('');
     lastMsg = msg;
-    el.innerHTML = '<section class="result"><span class="k">' + esc(F.total) + '</span><b class="big">' + money(o.total) + '</b>' +
+    el.innerHTML = '<section class="result"><span class="k">' + esc(F.total) + (o.itens.some(function (i) { var r = i.total > 0 && byId(S.recs, i.rec); return r && r.ex; }) ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</span><b class="big">' + money(o.total) + '</b>' +
       '<dl><div><dt>' + esc(F.sinalV) + '</dt><dd>' + money(o.sinal) + '</dd></div><div><dt>' + esc(F.resta) + '</dt><dd>' + money(o.resta) + '</dd></div>' +
       '<div><dt>' + esc(F.nBolos) + '</dt><dd>' + numf(o.nBolos, 0) + '</dd></div><div><dt>' + esc(F.centos) + '</dt><dd>' + numf(o.centos, 2) + '</dd></div></dl>' +
       (det ? '<ul class="det">' + det + '</ul>' : '') + '</section>' +
       '<button class="btn mint" data-a="festaToAg">' + ICON.cal + '<span>' + esc(AG.daFesta) + '</span></button><h2>' + esc(T.msgWhats) + '</h2><div class="card"><p class="msg pre">' + esc(msg) + '</p><button class="btn pri big" data-a="copyFesta">' + ICON.copy + '<span>' + esc(T.copiarWhats) + '</span></button></div>';
+    DOCE.bake($('.big', el), o.total, money, 'festa', false);
   }
 
   /* ---------- Agenda de encomendas (calendário) ---------- */
   var AG = (window.RL_AG || {})[D.lang] || window.RL_AG.pt;
   var agY = 0, agM = 0, agSel = '';
-  ICON.cal = svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/>');
+  Object.assign(ICON, DOCE.icons);
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(y, m, d) { return y + '-' + p2(m + 1) + '-' + p2(d); }
   function todayStr() { var n = new Date(); return ymd(n.getFullYear(), n.getMonth(), n.getDate()); }
@@ -378,7 +382,7 @@
     var h = '<p class="help">' + esc(AG.sub) + '</p><button class="btn pri big" data-a="agNew">' + ICON.plus + '<span>' + esc(AG.novo) + '</span></button>' +
       '<section class="cal"><div class="calh"><button class="ic" data-a="agPrev" aria-label="' + esc(AG.ant) + '">' + ICON.back + '</button><h2>' + esc(title) + '</h2><button class="ic" data-a="agNext" aria-label="' + esc(AG.prox) + '">' + ICON.chev + '</button></div>' +
       '<div class="calw">' + wd + '</div><div class="calg">' + cells + '</div><button class="btn ghost agtoday" data-a="agToday">' + esc(AG.hoje) + '</button></section>' +
-      '<h2 class="agsec">' + esc(AG.diaT) + ': ' + esc(fmtDay(agSel)) + '</h2>' + (day.length ? day.map(orderCard).join('') : '<p class="note">' + esc(AG.diaVazio) + '</p>') +
+      '<h2 class="agsec">' + esc(AG.diaT) + ': ' + esc(fmtDay(agSel)) + '</h2>' + (day.length ? day.map(orderCard).join('') : DOCE.empty('day', D.lang, esc(AG.diaVazio))) +
       '<h2 class="agsec">' + esc(AG.resumo) + '</h2><section class="agsum"><div><span>' + esc(AG.nEnc) + '</span><b>' + mon.length + '</b></div><div><span>' + esc(AG.prev) + '</span><b>' + money(prev) + '</b></div><div><span>' + esc(AG.rec) + '</span><b class="g">' + money(rec) + '</b></div><div><span>' + esc(AG.falta) + '</span><b class="r">' + money(Math.max(0, prev - rec)) + '</b></div></section><p class="help small">' + esc(AG.resNota) + '</p>';
     return { title: AG.titulo, html: h };
   }
@@ -613,8 +617,8 @@
     wizStep = step; var h = '', w = $('#wiz');
     var head = '<div class="wtop"><span>' + esc(tpl(T.passo, { n: step + 1 })) + '</span><div class="prog"><i style="width:' + ((step + 1) / 3 * 100) + '%"></i></div></div>';
     if (step === 0) h = installBanner() + '<div class="wid"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"></div><p class="wsay"><b>' + esc(T.oi) + '</b> ' + esc(T.conta) + '</p><h1>' + esc(T.wOi) + '</h1><p>' + esc(T.wP0) + '</p>' + lucroFields();
-    if (step === 1) h = '<h1>' + esc(T.w1) + '</h1><p class="help">' + esc(T.w1p) + '</p>' + salFields();
-    if (step === 2) h = '<h1>' + esc(T.w2) + '</h1><p class="help">' + esc(T.fixosP) + '</p>' + fixFields();
+    if (step === 1) h = DOCE.banner('bolo', 'faixa') + '<h1>' + esc(T.w1) + '</h1><p class="help">' + esc(T.w1p) + '</p>' + salFields();
+    if (step === 2) h = DOCE.banner('brigadeiro', 'faixa') + '<h1>' + esc(T.w2) + '</h1><p class="help">' + esc(T.fixosP) + '</p>' + fixFields();
     var nav = '<div class="wnav">' + (step > 0 ? '<button class="btn ghost" data-a="wizBack">' + ICON.back + '<span>' + esc(T.voltar) + '</span></button>' : '<button class="btn ghost" data-a="wizSkip"><span>' + esc(T.pular) + '</span></button>') +
       '<button class="btn pri" data-a="wizNext"><span>' + esc(step === 2 ? T.concluir : T.continuar) + '</span>' + ICON.chev + '</button></div>';
     w.innerHTML = '<div class="win">' + head + '<div class="wbody">' + h + '</div>' + nav + '</div>'; w.className = 'open'; w.scrollTop = 0; document.body.classList.add('noscroll'); updNums();
@@ -641,7 +645,7 @@
       var data = { cliente: cl, data: ds, hora: $('#ag-h').value, desc: desc, valor: v, sinalPago: sp, sinalValor: sv, status: $('#ag-s').value, obs: $('#ag-ob').value.trim() };
       var o = b.dataset.id ? byId(pedList(), b.dataset.id) : null;
       if (o) { for (var k in data) o[k] = data[k]; o.editado = Date.now(); } else { data.id = uid('p'); data.criado = Date.now(); pedList().push(data); }
-      agSel = ds; agY = +ds.slice(0, 4); agM = +ds.slice(5, 7) - 1; saveNow(); closeSheet(); toast(AG.salvo);
+      agSel = ds; agY = +ds.slice(0, 4); agM = +ds.slice(5, 7) - 1; saveNow(); closeSheet(); toast(AG.salvo); if (!o) DOCE.confetti();
       if (cur.name === 'agenda') route(); else location.hash = '#/agenda';
     },
     agDel: function (b) { var id = b.dataset.id; confirmBox(AG.conf, AG.excluir, function () { S.pedidos = pedList().filter(function (o) { return o.id !== id; }); saveNow(); closeSheet(); toast(AG.apagada); agRefresh(); }); },
@@ -656,7 +660,7 @@
     pickQty: function (b) { pickQty(b.dataset.id, b.dataset.ing); },
     confirmQty: function (b) {
       var q = C.parse($('#pq').value); if (!(q > 0)) { toast(T.digiteQtd); return; }
-      var rec = byId(S.recs, b.dataset.id); rec.itens.push({ ing: b.dataset.ing, qtd: q }); delete rec.ex; saveNow(); closeSheet(); renderItems(rec.id); live();
+      var rec = byId(S.recs, b.dataset.id); rec.itens.push({ ing: b.dataset.ing, qtd: q }); delete rec.ex; saveNow(); DOCE.celebrate(); closeSheet(); renderItems(rec.id); live();
     },
     delItem: function (b) { var rec = byId(S.recs, b.dataset.id); rec.itens.splice(+b.dataset.n, 1); delete rec.ex; save(); renderItems(rec.id); live(); },
     newIngFromRec: function (b) { var rid = b.dataset.id; editIng('', function (newId) { if (newId) pickQty(rid, newId); }); },
