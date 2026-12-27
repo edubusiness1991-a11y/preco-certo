@@ -734,21 +734,17 @@
   document.addEventListener('focusin', function (e) { var t = e.target; if (t.matches && t.matches('input[inputmode=decimal]')) setTimeout(function () { try { t.select(); } catch (x) {} }, 30); });
 
   /* ---------- acesso (só desestimula compartilhar; não é segurança) ---------- */
-  function norm(s) { return String(s || '').toUpperCase().replace(/[\s\-_]/g, ''); }
+  // o desbloqueio fica em localStorage + IndexedDB + cookie (js/acesso.js): quem abriu uma vez pelo link não vê mais esta tela
+  var AC = window.AnnaAcesso;
   function gate(done) {
-    var q = new URLSearchParams(location.search).get('c'), ok = false;
-    try { ok = localStorage.getItem(OKKEY) === '1'; } catch (e) {}
-    if (ok || (q && norm(q) === norm(D.code))) { markOk(); if (q) history.replaceState(null, '', location.pathname + location.hash); done(); return; }
-    idbGet(OKKEY).then(function (v) { if (v === '1') { markOk(); done(); } else gateShow(done); });
-  }
-  function markOk() { try { localStorage.setItem(OKKEY, '1'); } catch (e) {} idbSet(OKKEY, '1'); }
-  function gateShow(done) {
-    var g = $('#gate'); g.className = 'open'; document.body.classList.add('noscroll');
-    g.innerHTML = '<div class="gin"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"><h1>' + esc(T.titulo) + '</h1><p>' + esc(T.gateP) + '</p>' +
-      '<label class="fld"><span class="lb">' + esc(T.gateLb) + '</span><span class="iw"><input id="gc" type="text" autocomplete="off" autocapitalize="characters" placeholder="' + esc(T.gatePh) + '"></span></label><div class="pill r" id="ge" style="display:none">' + esc(T.gateErr) + '</div>' +
-      '<button class="btn pri big" id="gb"><span>' + esc(T.entrar) + '</span></button><p class="note small">' + esc(T.gateAj) + '</p></div>';
-    function go() { if (norm($('#gc').value) === norm(D.code)) { markOk(); g.className = ''; g.innerHTML = ''; document.body.classList.remove('noscroll'); done(); } else $('#ge').style.display = 'block'; }
-    $('#gb').addEventListener('click', go); $('#gc').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    var q = new URLSearchParams(location.search).get('c');
+    function good(c) { return AC.norm(c) === AC.norm(D.code); }
+    function enter() { AC.save(OKKEY, D.code); if (q) history.replaceState(null, '', location.pathname + location.hash); done(); }
+    if (q && good(AC.extract(q))) { enter(); return; }
+    AC.has(OKKEY).then(function (ok) { return ok || idbGet(OKKEY).then(function (v) { return v === '1'; }); }).then(function (ok) {
+      if (ok) enter();
+      else AC.screen({ el: $('#gate'), lang: D.lang, name: T.titulo, product: T.titulo, img: ANNA, check: function (c) { return Promise.resolve(good(c)); }, ok: enter });
+    });
   }
 
   /* ---------- início ---------- */

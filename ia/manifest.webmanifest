@@ -3,6 +3,7 @@
   "short_name": "IA da Confeiteira",
   "description": "50 comandos prontos para ChatGPT e Gemini.",
   "lang": "pt-BR",
+  "id": "/preco-certo/ia/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

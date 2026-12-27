@@ -3,6 +3,7 @@
   "short_name": "IA de la Repostera",
   "description": "50 comandos listos para ChatGPT y Gemini.",
   "lang": "es",
+  "id": "/preco-certo/ia-es/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

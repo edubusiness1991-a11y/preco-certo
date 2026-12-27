@@ -3,6 +3,7 @@
   "short_name": "The Baker's AI Kit",
   "description": "50 ready-made prompts for ChatGPT and Gemini.",
   "lang": "en",
+  "id": "/preco-certo/ia-en/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

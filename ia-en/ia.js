@@ -36,26 +36,32 @@
   }
 
   /* ---------- acesso: só desestimula compartilhar; o link tem um código que não aparece no código do app ---------- */
-  function norm(s) { return String(s || '').toUpperCase().replace(/[\s\-_]/g, ''); }
+  function norm(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function sha(s) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); });
   }
   function check(code) { return sha(norm(code)).then(function (h) { return h === window.IA_HASH; }).catch(function () { return false; }); }
-  function markOk() { try { localStorage.setItem(OKKEY, '1'); } catch (e) {} }
-  function gate(done) {
-    var q = new URLSearchParams(location.search).get('c'), ok = false;
-    try { ok = localStorage.getItem(OKKEY) === '1'; } catch (e) {}
-    if (ok) { if (q) history.replaceState(null, '', location.pathname + location.hash); done(); return; }
-    var p = q ? check(q) : Promise.resolve(false);
-    p.then(function (good) { if (good) { markOk(); history.replaceState(null, '', location.pathname + location.hash); done(); } else gateShow(done); });
+  // o desbloqueio fica em localStorage + IndexedDB + cookie (../app/js/acesso.js): quem abriu uma vez pelo link não vê mais a tela de código
+  var AC = window.AnnaAcesso;
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function standalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+  // Android: manifest (o app instalado usa o mesmo armazenamento do Chrome). iPhone: sem manifest, o ícone guarda o endereço atual, com o ?c=
+  function installSetup() {
+    var c = AC.code(OKKEY);
+    if (isIOS()) { if (!standalone() && c) history.replaceState(null, '', location.pathname + '?c=' + encodeURIComponent(c) + location.hash); }
+    else if (!$('link[rel=manifest]')) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }
   }
-  function gateShow(done) {
-    var g = $('#gate'); g.className = 'open'; document.body.classList.add('noscroll');
-    g.innerHTML = '<div class="gin"><img class="av big" src="' + ANNA + '" alt="Anna" width="96" height="96"><h1>' + esc(U.gTitle) + '</h1><p>' + esc(U.gP) + '</p>' +
-      '<label class="fld"><span class="lb">' + esc(U.gLab) + '</span><span class="iw"><input id="gc" type="text" autocomplete="off" autocapitalize="characters" placeholder="' + esc(U.gPh) + '"></span></label><div class="pill r" id="ge" style="display:none">' + esc(U.gErr) + '</div>' +
-      '<button class="btn pri big" id="gb"><span>' + esc(U.gBtn) + '</span></button></div>';
-    function go() { check($('#gc').value).then(function (good) { if (good) { markOk(); g.className = ''; g.innerHTML = ''; document.body.classList.remove('noscroll'); done(); } else $('#ge').style.display = 'block'; }); }
-    $('#gb').addEventListener('click', go); $('#gc').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  function gate(done) {
+    var q = new URLSearchParams(location.search).get('c');
+    function enter(c) { AC.save(OKKEY, c); if (q) history.replaceState(null, '', location.pathname + location.hash); done(); installSetup(); }
+    var p = q ? check(AC.extract(q)) : Promise.resolve(false);
+    p.then(function (good) {
+      if (good) { enter(AC.extract(q)); return; }
+      AC.has(OKKEY).then(function (ok) {
+        if (ok) enter('');
+        else AC.screen({ el: $('#gate'), lang: 'en', name: U.gTitle, product: 'The Baker’s AI Kit or The Profit Recipe', img: ANNA, check: check, ok: enter });
+      });
+    });
   }
 
   /* ---------- telas ---------- */
