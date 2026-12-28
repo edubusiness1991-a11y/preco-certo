@@ -1,0 +1,7 @@
+.git
+.github
+wrangler.jsonc
+.assetsignore
+README.md
+index-v-auditoria*.html
+index-antes-*.html

@@ -1,0 +1,9 @@
+{
+  // Site estático da Bolo e Boleto no Cloudflare Workers (assets).
+  "name": "boloeboleto",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "none"
+  }
+}
