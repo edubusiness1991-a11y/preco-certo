@@ -60,11 +60,12 @@ R.chips=function(d,s){
   s.opts.forEach(function(t,ix){
     var b=document.createElement('button');b.className='chip'+(A[s.k]===ix?' on':'');b.type='button';b.textContent=t;
     b.onclick=function(){
-      if(b.dataset.done)return;
+      if(box.dataset.adv)return;
       [].forEach.call(box.children,function(c){c.classList.remove('on')});b.classList.add('on');
-      A[s.k]=ix;if(MAP[s.k])for(var mk in MAP[s.k])A[mk]=MAP[s.k][mk][ix];fb('trackCustom','QuizPergunta',{n:s.n,src:origSrc||'direto'});
+      A[s.k]=ix;if(MAP[s.k])for(var mk in MAP[s.k])A[mk]=MAP[s.k][mk][ix];
+      if(!box.dataset.ev){box.dataset.ev=1;fb('trackCustom','QuizPergunta',{n:s.n,src:origSrc||'direto'})}
       var rt=s.react&&(s.react[ix]||s.react.def);
-      [].forEach.call(box.children,function(c){c.dataset.done=1});
+      if(!rt)box.dataset.adv=1;
       if(rt){var gl=(s.go&&(s.go[ix]||s.go.def))||T.cont;$('#rx',d).innerHTML='<div class="react"><img src="'+Q.avatar+'" alt=""><span>'+rt+'<small style="display:block;font-size:10px;color:var(--muted);font-weight:700">'+T.ia+'</small></span></div><button class="btn go" id="ct" type="button">'+gl+'</button>';$('#ct',d).onclick=next;try{$('#ct',d).scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
       else later(next,260);
     };box.appendChild(b);
@@ -226,7 +227,7 @@ R.result=function(d){
   if(!anc&&of.obj){var ob=of.obj(r,o,Q.prices.ao,r.P);if(ob)h+='<p style="margin-top:14px;text-align:center;color:var(--choc);font-weight:600">'+ob+'</p>';}
   if(FC)h+='<a class="btn" id="free1" href="'+calcHref(prof)+'">'+of.free+'</a><div class="micro">'+of.freeMicro+'</div><a class="btn sec" id="buy" href="'+buyHref(prof)+'">'+of.buy2+'</a><div class="micro">'+of.micro+'</div>';else h+='<a class="btn" id="buy" href="'+buyHref(prof)+'">'+of.btn+'</a><div class="micro">'+of.micro+'</div><a class="lnk" id="all" href="'+salesHref()+'#story">'+of.all+'</a><div class="sign">'+of.sign+'</div></div>';
   d.innerHTML=h;
-  $('#buy',d).addEventListener('click',function(){fb('track','InitiateCheckout',{content_name:Q.name,src:'quiz',perfil:prof})});
+  $('#buy',d).addEventListener('click',function(){fb('trackCustom','CliqueCheckout',{content_name:Q.name,src:'quiz',perfil:prof})});
   ['free0','free1'].forEach(function(id){var e=$('#'+id,d);if(e)e.addEventListener('click',function(){fb('trackCustom','QuizParaCalculadora',{perfil:prof,src:origSrc||'direto'})})});
   if(!fired.res){fired.res=1;fb('trackCustom','QuizComplete',{perfil:prof,pontos:r.pts,src:origSrc||'direto'})}
   tick();
