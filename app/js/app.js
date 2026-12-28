@@ -19,6 +19,8 @@
   function pct(x) { return inp(Math.round(C.N(x) * 10000) / 100, true); }
   function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
   function uname(u) { return D.units[u] || u; }
+  // inglês: "per each" / "per unit" vira só "each" (PT/ES não têm "per {u}" e não mudam)
+  function porTpl(t, u) { return /^\s*(each|unit)\s*$/i.test(u) ? t.replace('per {u}', 'each') : t; }
   function tpl(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? '' : o[k]; }); }
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function svg(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
@@ -254,7 +256,7 @@
     $$('[id^=ic-]').forEach(function (e) { var i = +e.id.slice(3); if (x.linhas[i]) e.textContent = money(x.linhas[i].cost); });
     var t = $('#top .ttl'); if (t) t.textContent = rec.nome || T.receitaT;
     var un = rec.unid || D.unidDef;
-    L.innerHTML = '<section class="result preco"><div class="fotobox">' + DOCE.pic(rec.nome, 'rph', id) + '<button type="button" class="trocafoto" data-a="fotoMenu" data-id="' + esc(id) + '">' + ICON.cam + '<span>' + esc(FT.btn) + '</span></button></div><p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(T.por, { u: un })) + '</span>' +
+    L.innerHTML = '<section class="result preco"><div class="fotobox">' + DOCE.pic(rec.nome, 'rph', id) + '<button type="button" class="trocafoto" data-a="fotoMenu" data-id="' + esc(id) + '">' + ICON.cam + '<span>' + esc(FT.btn) + '</span></button></div><p class="rnm">' + esc(rec.nome || T.semNome) + (rec.ex ? ' <em class="tag">' + esc(T.exemplo) + '</em>' : '') + '</p><span class="k">' + esc(T.precoJusto) + '</span><b class="big">' + money(x.porUn) + '</b><span class="per">' + esc(tpl(porTpl(T.por, un), { u: un })) + '</span>' +
       '<div class="pill ' + m.c + '">' + esc(m.t) + '</div>' +
       '<dl><div><dt>' + esc(T.custoTotal) + '</dt><dd>' + money(x.custo) + '</dd></div><div><dt>' + esc(T.precoReceita) + '</dt><dd>' + money(x.preco) + '</dd></div>' +
       '<div><dt>' + esc(T.lucroLimpo) + '</dt><dd class="mint">' + money(x.lucro) + '</dd></div><div><dt>' + esc(T.precoApp) + '</dt><dd>' + money(x.app) + '</dd></div></dl>' +
@@ -725,7 +727,7 @@
     shareRec: function (b) {
       var r = byId(S.recs, b.dataset.id), x = R(r), L = [r.nome || T.semNome, ''];
       r.itens.forEach(function (it) { var i = byId(S.ings, it.ing); if (i) L.push('• ' + i.nome + ': ' + numf(it.qtd, 2) + ' ' + uname(i.un)); });
-      L.push('', tpl(T.shCusto, { v: money(x.custo) }), tpl(T.shPreco, { v: money(x.porUn), n: numf(x.rende, 2), u: r.unid || D.unidDef }), '', T.shAssina);
+      L.push('', tpl(T.shCusto, { v: money(x.custo) }), tpl(porTpl(T.shPreco, r.unid || D.unidDef), { v: money(x.porUn), n: numf(x.rende, 2), u: r.unid || D.unidDef }), '', T.shAssina);
       shareText(L.join('\n'), r.nome);
     },
     copyFesta: function () { copyText(lastMsg || '', T.copiadoWhats); },
